@@ -1,0 +1,9 @@
+<div class="sd-card">
+  <div class="sd-card-head"><span class="small muted" anvil:dom-node="label"></span>
+    <anvil-component type="Button" name="remove_button" prop:text="" prop:tooltip="Remove this risk" prop:role='["btn", "btn-ghost", "btn-icon", "btn-sm", "ic-x"]'></anvil-component>
+  </div>
+  <label class="ui-field"><span>What could go wrong</span><anvil-component type="TextArea" name="risk_box" prop:placeholder="A failure, for someone: 'a retry pays twice'" prop:role='["sd-ta-sm"]'></anvil-component></label>
+  <label class="ui-field"><span>How we test it</span><anvil-component type="TextArea" name="test_box" prop:placeholder="Technique and level" prop:role='["sd-ta-sm"]'></anvil-component></label>
+  <label class="ui-field"><span>Why this level</span><anvil-component type="TextArea" name="why_box" prop:placeholder="Likelihood and impact: who is hurt, how much" prop:role='["sd-ta-sm"]'></anvil-component></label>
+  <label class="ui-field"><span>How we'd know</span><anvil-component type="TextArea" name="signal_box" prop:placeholder="Exit criterion, or the alert in production" prop:role='["sd-ta-sm"]'></anvil-component></label>
+</div>

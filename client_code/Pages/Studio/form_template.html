@@ -1,0 +1,143 @@
+<anvil-form layout="QA_Mastery.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="sd">
+      <div class="no-print"><anvil-component type="QA_Mastery.Components.Hero" name="hero"></anvil-component></div>
+      <div class="ui-wrap">
+
+        <div class="sd-index" anvil:name="index_part">
+          <section class="sd-sec">
+            <h2>Practice briefs</h2>
+            <p class="muted">A realistic situation and a teammate&rsquo;s hurried first draft. Red-pen it, rewrite it, then save it to compare with the model answer.</p>
+            <anvil-component type="RepeatingPanel" name="briefs_panel" prop:item_template="QA_Mastery.Items.StudioBrief" prop:role='["sd-briefs"]'></anvil-component>
+            <p class="muted small" anvil:name="briefs_error">The practice briefs couldn&rsquo;t load. Refresh the page to try again.</p>
+          </section>
+          <section class="sd-sec">
+            <h2>Your own document</h2>
+            <p class="muted">Paste a real bug report or test plan. <b>It stays in this browser: nothing is sent to us.</b></p>
+            <div class="sd-own">
+              <a class="ui-card sd-own-card" href="#studio/own/bug">
+                <i class="ic ic-bug"></i>
+                <span><b>Bug report</b><small>Title, steps, expected and actual, environment, impact and evidence.</small></span>
+              </a>
+              <a class="ui-card sd-own-card" href="#studio/own/plan">
+                <i class="ic ic-columns"></i>
+                <span><b>Risk-based test plan</b><small>Test deep, test light, accept and watch: each risk with its test, reason and signal.</small></span>
+              </a>
+            </div>
+          </section>
+          <section class="sd-sec" anvil:name="mine_part">
+            <h2>Your saved practice documents</h2>
+            <anvil-component type="RepeatingPanel" name="docs_panel" prop:item_template="QA_Mastery.Items.StudioDocRow" prop:role='["sd-docs"]'></anvil-component>
+            <p class="muted small" anvil:name="no_docs">Nothing saved yet. Save a practice brief to see the model answer and earn 10 XP the first time you reach a B.</p>
+          </section>
+          <section class="sd-sec ui-card sd-how">
+            <h2 class="px-ph">What the red pen checks</h2>
+            <ul class="px-ul">
+              <li>Bug reports: titles nobody can triage, fewer than three steps, no test data, &ldquo;it should work&rdquo; as the expected result, no build, a bare &ldquo;critical&rdquo;, no evidence, blame, two bugs in one, &ldquo;sometimes&rdquo; with no rate (Mozilla, Simon Tatham, Cem Kaner, Michael Bolton).</li>
+              <li>Test plans: promises to test everything, features listed instead of failures, no reason for a risk level, &ldquo;regression&rdquo; as the whole approach, accepted risks with no production tripwire (James Bach, ISTQB, Google SRE).</li>
+              <li>Every note links its source. It&rsquo;s rule-based, not AI: it catches the classic mistakes, not whether you found the right bug.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="sd-edit" anvil:name="edit_part">
+          <div class="ui-card sd-brief no-print" anvil:name="brief_box">
+            <h2 class="px-ph" anvil:dom-node="brief_title"></h2>
+            <p anvil:dom-node="brief_situation"></p>
+            <p class="ask" anvil:dom-node="brief_ask"></p>
+            <div class="ui-row">
+              <anvil-component type="Button" name="draft_button" prop:text="Load the first draft" prop:role='["btn", "btn-sm", "ic-copy"]'></anvil-component>
+              <anvil-component type="Button" name="blank_button" prop:text="Blank page" prop:role='["btn", "btn-sm", "btn-ghost", "ic-edit"]'></anvil-component>
+            </div>
+          </div>
+          <div class="ui-note sd-local no-print" anvil:name="local_note"><i class="ic ic-lock"></i> <span anvil:dom-node="local_text">My own mode: this document stays in this browser. Nothing is sent to us.</span></div>
+
+          <div class="sd-layout no-print">
+            <div class="sd-doc">
+              <label class="ui-field sd-title"><span>Save as</span>
+                <anvil-component type="TextBox" name="title_box" prop:placeholder="Untitled"></anvil-component>
+              </label>
+              <div class="sd-strategy ui-stack" anvil:name="bug_part">
+                <label class="ui-field"><span>Bug title <em anvil:dom-node="h_title"></em></span>
+                  <anvil-component type="TextArea" name="f_title" prop:role='["sd-ta-xs"]'></anvil-component></label>
+                <label class="ui-field"><span>Steps to reproduce <em anvil:dom-node="h_steps"></em></span>
+                  <anvil-component type="TextArea" name="f_steps" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span>Expected result <em anvil:dom-node="h_expected"></em></span>
+                  <anvil-component type="TextArea" name="f_expected" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span>Actual result <em anvil:dom-node="h_actual"></em></span>
+                  <anvil-component type="TextArea" name="f_actual" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span>Environment <em anvil:dom-node="h_environment"></em></span>
+                  <anvil-component type="TextArea" name="f_environment" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span>Impact and severity <em anvil:dom-node="h_impact"></em></span>
+                  <anvil-component type="TextArea" name="f_impact" prop:role='["sd-ta"]'></anvil-component></label>
+                <label class="ui-field"><span>Evidence <em anvil:dom-node="h_evidence"></em></span>
+                  <anvil-component type="TextArea" name="f_evidence" prop:role='["sd-ta"]'></anvil-component></label>
+              </div>
+              <div class="sd-roadmap" anvil:name="plan_part">
+                <section class="sd-col sd-col-deep">
+                  <h3>Test deep <small>the failures that would hurt most</small></h3>
+                  <anvil-component type="RepeatingPanel" name="deep_panel" prop:item_template="QA_Mastery.Items.RiskCard" prop:role='["sd-cards"]'></anvil-component>
+                  <anvil-component type="Button" name="add_deep" prop:text="Add a risk" prop:role='["btn", "btn-sm", "btn-ghost", "ic-plus"]'></anvil-component>
+                </section>
+                <section class="sd-col sd-col-light">
+                  <h3>Test light <small>worth a quick look</small></h3>
+                  <anvil-component type="RepeatingPanel" name="light_panel" prop:item_template="QA_Mastery.Items.RiskCard" prop:role='["sd-cards"]'></anvil-component>
+                  <anvil-component type="Button" name="add_light" prop:text="Add a risk" prop:role='["btn", "btn-sm", "btn-ghost", "ic-plus"]'></anvil-component>
+                </section>
+                <section class="sd-col sd-col-accept">
+                  <h3>Accept and watch <small>not tested, but watched</small></h3>
+                  <anvil-component type="RepeatingPanel" name="accept_panel" prop:item_template="QA_Mastery.Items.RiskCard" prop:role='["sd-cards"]'></anvil-component>
+                  <anvil-component type="Button" name="add_accept" prop:text="Add a risk" prop:role='["btn", "btn-sm", "btn-ghost", "ic-plus"]'></anvil-component>
+                </section>
+              </div>
+              <div class="sd-actions">
+                <anvil-component type="Button" name="pen_button" prop:text="Red pen it" prop:role='["btn", "btn-primary", "btn-lg", "ic-pen"]'></anvil-component>
+                <anvil-component type="Button" name="save_button" prop:text="Save and see the model answer" prop:role='["btn", "btn-lg", "ic-check"]'></anvil-component>
+                <a class="ui-btn lg" anvil:dom-node="signin_link" href="#auth/signup"><i class="ic ic-lock"></i>Sign up to save</a>
+                <anvil-component type="Button" name="download_button" prop:text=".md" prop:tooltip="Download as Markdown" prop:role='["btn", "btn-ghost", "ic-download"]'></anvil-component>
+                <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "btn-ghost", "ic-print"]'></anvil-component>
+                <anvil-component type="Button" name="clear_button" prop:text="Start over" prop:role='["btn", "btn-ghost", "btn-danger", "ic-trash"]'></anvil-component>
+              </div>
+            </div>
+
+            <aside class="sd-margin" aria-label="Red pen notes">
+              <div class="sd-mark" anvil:name="mark_box">
+                <div class="sd-stamp" anvil:dom-node="stamp"><b anvil:dom-node="grade"></b><span anvil:dom-node="score"></span></div>
+                <div>
+                  <h2 class="px-ph" anvil:dom-node="mark_head" aria-live="polite"></h2>
+                  <p class="small muted" anvil:dom-node="mark_sub"></p>
+                </div>
+              </div>
+              <anvil-component type="RepeatingPanel" name="notes_panel" prop:item_template="QA_Mastery.Items.PenNote" prop:role='["sd-notes"]'></anvil-component>
+              <div class="sd-empty" anvil:name="no_notes">
+                <i class="ic ic-pen"></i>
+                <p>Write your draft, then press <b>Red pen it</b>. Notes appear here in a second, each with its source.</p>
+              </div>
+            </aside>
+          </div>
+
+          <section class="ui-card sd-model no-print" anvil:name="model_box">
+            <div class="ui-row between">
+              <h2 class="px-ph">The model answer</h2>
+              <span class="ui-badge good" anvil:dom-node="model_grade"></span>
+            </div>
+            <p class="small muted">One strong answer, not the only one. Compare the choices, not the wording.</p>
+            <anvil-component type="RichText" name="model_text" prop:format="markdown" prop:enable_slots="false" prop:role='["sd-md"]'></anvil-component>
+            <p class="small"><a anvil:dom-node="model_ch">Study the module</a></p>
+          </section>
+
+          <div class="sd-print" aria-hidden="true">
+            <anvil-component type="RichText" name="print_text" prop:format="markdown" prop:enable_slots="false"></anvil-component>
+          </div>
+        </div>
+
+        <div class="ui-narrow" anvil:name="missing_part">
+          <div class="ui-empty"><i class="ic ic-alert"></i><h2 anvil:dom-node="missing_head">That document isn&rsquo;t here</h2>
+            <p>It may have been deleted, or it belongs to someone else.</p>
+            <a class="ui-btn primary" href="#studio">Bug Report Clinic</a></div>
+        </div>
+
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

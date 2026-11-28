@@ -1,0 +1,191 @@
+<anvil-form layout="QA_Mastery.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="lp">
+      <section class="lp-hero">
+        <div class="ui-wrap lp-hero-in">
+          <div class="lp-pitch">
+            <h1>Catch every kind of bug. Even the ones AI writes.</h1>
+            <p class="lead">Free, deeply researched training and certificates for testers and quality engineers: risk-based and exploratory testing, automation that stays green, AI-assisted testing, evals and red teaming for LLM products, performance, security, accessibility, and leading quality. Every basic fits in one module. The other 31 go deep.</p>
+            <div class="lp-cta" anvil:name="guest_cta">
+              <a class="ui-btn primary lg" href="#auth/signup">Start free <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Take the 3-minute check</a>
+            </div>
+            <div class="lp-cta" anvil:name="member_cta">
+              <a class="ui-btn primary lg" href="#home">Your dashboard <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Bug Sense Check</a>
+            </div>
+          </div>
+          <div class="lp-diagram">
+            <anvil-component type="QA_Mastery.Components.BugBoard" name="bugboard"></anvil-component>
+          </div>
+        </div>
+        <div class="ui-wrap">
+          <dl class="lp-facts">
+            <div><dt>Programs</dt><dd anvil:dom-node="n_tracks">8</dd></div>
+            <div><dt>Modules</dt><dd anvil:dom-node="n_modules">32</dd></div>
+            <div><dt>Drills</dt><dd anvil:dom-node="n_items">288</dd></div>
+            <div><dt>Case files</dt><dd anvil:dom-node="n_cases">24</dd></div>
+            <div><dt>Price</dt><dd>$0</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="lp-section lp-practice" id="practice">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Practise the job, not just the theory</h2>
+          <p class="lp-sub">Three ways to test yourself the way hiring panels, developers and incident reviews will.</p>
+          <div class="lp-pr-grid">
+            <a class="lp-pr" href="#check">
+              <i class="ic ic-target"></i>
+              <b>Bug Sense Check</b>
+              <span>16 &ldquo;green or red?&rdquo; calls in about three minutes, no account needed. A score, a radar of your eight programs and the modules that close your gaps.</span>
+              <span class="go">Take the check <i class="ic ic-arrow"></i></span>
+            </a>
+            <a class="lp-pr" href="#studio">
+              <i class="ic ic-bug"></i>
+              <b>Bug Report Clinic</b>
+              <span>Write a bug report or a risk-based test plan and get sourced margin notes in a second: titles nobody can triage, &ldquo;it should work&rdquo; as an oracle, accepted risks with no tripwire.</span>
+              <span class="go">Open the clinic <i class="ic ic-arrow"></i></span>
+            </a>
+            <a class="lp-pr" href="#loop">
+              <i class="ic ic-clock"></i>
+              <b>Interview Day</b>
+              <span>A timed four-round mock senior QA interview: a test strategy case, an automation and AI deep dive, a release call under pressure and eight minutes with the CTO.</span>
+              <span class="go">Plan your loop <i class="ic ic-arrow"></i></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="vs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">From running tests to owning quality</h2>
+          <p class="lp-sub">Testers get hired for the left column. The people teams can&rsquo;t ship without are judged on the right one.</p>
+          <div class="lp-vs" role="table" aria-label="What a test executor does versus what a quality engineer does">
+            <div class="lp-vs-row head" role="row"><span role="columnheader">Running tests</span><span role="columnheader">Owning quality</span><span role="columnheader" class="ui-sr">Where we teach it</span></div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Runs the regression suite before every release.</span>
+              <span role="cell" class="prod">Knows which three risks would hurt most this release, tests those deep, and says out loud which risks are accepted.</span>
+              <span role="cell"><a href="#tracks/core">Quality Foundations</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Adds retries until the pipeline goes green.</span>
+              <span role="cell" class="prod">Measures flake rate, quarantines with an owner, and refuses to let a retry hide the intermittent bug a customer will hit.</span>
+              <span role="cell"><a href="#tracks/aut">Test Automation</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Lets an AI tool generate 400 tests and reports the coverage.</span>
+              <span role="cell" class="prod">Judges AI-written tests by the mutants they kill, and reviews AI-written code like code from a fast, confident stranger.</span>
+              <span role="cell"><a href="#tracks/aia">AI-Assisted Testing</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Tries a few prompts on the chatbot and says it looks fine.</span>
+              <span role="cell" class="prod">Builds an eval set from real failures, calibrates the LLM judge against human labels, and red-teams for prompt injection.</span>
+              <span role="cell"><a href="#tracks/llm">Testing AI Products</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Reports the number of test cases executed.</span>
+              <span role="cell" class="prod">Reports escaped defects, change failure rate and time to restore, and makes the case finance and the CTO act on.</span>
+              <span role="cell"><a href="#tracks/lead">Quality Leadership</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="how">
+        <div class="ui-wrap lp-how">
+          <div>
+            <h2 class="lp-h">How you learn here</h2>
+            <p class="lp-sub">Reading about testing doesn&rsquo;t make you good at it. Every module makes you recall, judge and decide.</p>
+            <ol class="lp-steps">
+              <li><b>Read a short briefing</b><span>The idea, the evidence, what strong quality engineers do and avoid, with sources you can check.</span></li>
+              <li><b>Drill it</b><span>Recall cards and &ldquo;green or red?&rdquo; judgements, scheduled by spaced repetition so you keep them for months.</span></li>
+              <li><b>Take the challenge</b><span>A realistic situation with real numbers. Write your plan, compare it with a model answer, score yourself on the rubric.</span></li>
+              <li><b>Pass the exam, get the certificate</b><span>Each program ends in a recall round and a capstone case. Certificates have a public verification link.</span></li>
+            </ol>
+          </div>
+          <figure class="lp-callcard" aria-label="Example drill">
+            <div class="cc-top"><span class="ui-badge accent"><i class="ic ic-bug"></i>Green or red?</span><span class="small muted">Test Automation · Flaky tests</span></div>
+            <p class="cc-q">&ldquo;Our end-to-end tests retry three times on failure, so the pipeline stays green and nobody gets blocked.&rdquo;</p>
+            <div class="cc-a"><span class="ui-badge bad"><i class="ic ic-x"></i>Red: a red flag</span>
+              <p>Blanket retries turn real intermittent bugs into silent passes. Track each test&rsquo;s flake rate, quarantine with an owner and a deadline, and fix the cause.</p></div>
+            <figcaption class="small muted">One of 96 judgement calls across the programs.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lp-section" id="programs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Eight programs, one craft</h2>
+          <p class="lp-sub">Start with Foundations: every testing basic in one module, then risk, exploration and bug advocacy. Take the specialist programs in the order your next role needs. Foundations plus any four earns the Quality Architect credential.</p>
+          <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="QA_Mastery.Items.TrackCard" prop:role='["lp-programs"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="labs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Labs you can play with right now</h2>
+          <p class="lp-sub">No account, nothing to install. Shape a test suite, watch flaky tests turn a pipeline red, hunt mutants, size an eval set, and estimate how many bugs are still hiding.</p>
+          <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="QA_Mastery.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section" id="incidents">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Learn from other teams&rsquo; bugs</h2>
+          <p class="lp-sub">Publicly reported failures, from Therac-25 to AI chatbots that invented policies, each with the testing lesson, checked against the sources.</p>
+          <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="QA_Mastery.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
+          <a class="ui-btn" href="#cases"><i class="ic ic-alert"></i>All case files</a>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="certificate">
+        <div class="ui-wrap lp-cert">
+          <div class="lp-cert-txt">
+            <h2 class="lp-h">A certificate that says what you did</h2>
+            <p class="lp-sub">Every module, every drill learned, every challenge passed, and a final exam. Each certificate lists its modules and has a public verification page anyone can check.</p>
+            <label class="ui-field lp-verify"><span>Check a credential ID</span>
+              <div class="ui-row">
+                <anvil-component type="TextBox" name="code_box" prop:placeholder="e.g. QAM-AUT-2026-T4WX9N" prop:role='["lp-code"]'></anvil-component>
+                <anvil-component type="Button" name="verify_button" prop:text="Verify" prop:role='["btn", "btn-primary", "ic-shield"]'></anvil-component>
+              </div>
+            </label>
+            <p class="small muted">Honest note: QA Mastery certificates are issued on our own authority. They aren&rsquo;t ISTQB certifications or university credits; their value is that they&rsquo;re hard to earn and easy to check.</p>
+          </div>
+          <div class="lp-cert-img">
+            <anvil-component type="QA_Mastery.Components.Certificate" name="sample_cert" prop:decorative="true"></anvil-component>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="honour">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Recently certified</h2>
+          <anvil-component type="RepeatingPanel" name="honour_panel" prop:item_template="QA_Mastery.Items.HonourCard" prop:role='["lp-honour"]'></anvil-component>
+          <p class="muted" anvil:name="no_honour">The first graduates will appear here.</p>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="faq">
+        <div class="ui-wrap ui-narrow">
+          <h2 class="lp-h">Questions</h2>
+          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
+          <details class="lp-faq"><summary>Who is it for?</summary><p>Manual and exploratory testers who want to go further, automation engineers and SDETs, developers who own quality on their team, people testing AI features for the first time, and QA leads stepping up to Head of Quality.</p></details>
+          <details class="lp-faq"><summary>I already know the ISTQB basics. Will this bore me?</summary><p>No. Test levels, techniques like boundary values and decision tables, the seven principles and the vocabulary all fit in one module, with the senior critique of each. The other 31 modules cover what the job demands now: flaky suites, contract tests, AI-generated tests, LLM evals and judges, prompt injection, progressive delivery, observability, performance, security, accessibility law, metrics, building a quality org and regulated software.</p></details>
+          <details class="lp-faq"><summary>Will AI replace testers?</summary><p>AI already writes tests, heals locators and explores apps. It also writes plausible code nobody has verified, confidently invents answers and opens new attack surfaces. The work moves toward judgement: deciding what to test, judging whether a test means anything, evaluating AI systems and owning the release decision. That is what this course trains.</p></details>
+          <details class="lp-faq"><summary>How long does it take?</summary><p>Each module is about an hour with drills and the challenge; each program is a few evenings. With five hours a week, all eight programs take about four months. Make a plan after you sign up and it&rsquo;ll give you dates.</p></details>
+          <details class="lp-faq"><summary>Where does the content come from?</summary><p>From primary sources and the practitioners who shaped the field: ISTQB syllabi, Kaner, Bach and Bolton, Crispin and Gregory, Google&rsquo;s testing research, the SRE books, OWASP, W3C, NIST and the EU AI Act, papers on LLM evaluation, and public postmortems for the case files. Every module lists its sources and the Library links to the originals.</p></details>
+          <details class="lp-faq"><summary>Is the certificate accredited?</summary><p>No. It&rsquo;s issued by QA Mastery on its own authority, says exactly what you completed, and can be verified by anyone with the link. Treat it as evidence of work, not a licence.</p></details>
+        </div>
+      </section>
+
+      <section class="lp-section lp-last">
+        <div class="ui-wrap lp-band">
+          <div><h2>Every bug you learn to catch turns green.</h2><p>Start with Foundations: four modules, a few evenings.</p></div>
+          <a class="ui-btn primary lg" href="#auth/signup" anvil:name="band_guest">Start free</a>
+          <a class="ui-btn primary lg" href="#tracks/core" anvil:name="band_member">Open Foundations</a>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

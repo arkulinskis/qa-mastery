@@ -1,0 +1,111 @@
+# QA Mastery
+
+**QA Mastery** is a free, deeply researched training and certification site for software testers and quality
+engineers in the AI era: from a first bug report to testing LLM agents and leading a quality organisation. Every testing
+basic (levels, techniques, ISTQB vocabulary, the oracle problem) is packed into one module; the other 31 go deep on
+risk, exploration, automation that stays green, AI-assisted testing, evals and red teaming for LLM products, delivery and
+production, performance, security, accessibility, leadership and regulated software. It teaches through short sourced
+briefings, spaced-repetition drills, "Green or red?" judgement calls, written scenarios with rubrics, in-browser labs,
+24 real case files and self-assessed final exams with verifiable certificates. Theme: green bugs (a caught bug turns
+green). Built on [Anvil](https://anvil.works) as native Anvil Forms (Python + HTML templates, a layout, custom
+components, RepeatingPanels).
+
+- **App repo:** github.com/arkulinskis/qa-mastery (branch `master`). Anvil pulls `master`.
+- **Live:** https://qamastery.anvil.app (expected address; set the real one once published)
+- **Siblings:** Product Expert (productexpert) and AI Expert (aiexpert). The learning engine (Learning/Exams/
+  Credentials, Check, Studio, Loops, Plan, Drill/Rubric components, the labs frame) was ported from Product Expert;
+  content, look, hero, labs, clinic rules, cases and Library are new.
+
+## What it does
+
+**For everyone (no account needed):**
+- **Landing page** (`#landing`): the hero is a specimen tray: twelve bug species pinned in a collector's box (off-by-one,
+  race condition, flaky wait, prompt injection, invented policy, double charge, timezone drift, missing alt text, retry
+  storm, stale cache, unit mix-up, healed-over bug) that a test run turns from bug red to beetle green; each links to the
+  module that teaches how to catch it. Then "running tests vs owning quality", how learning works, the 8 programs, the 5
+  labs, 3 case files, a sample certificate with a credential lookup, the Honour Roll and an honest FAQ.
+- **Programs** (`#tracks`, `#tracks/<id>`): 8 programs x 4 modules + a capstone each:
+  1. *Quality Foundations* (core): the whole testing toolkit in one sitting; risk-based testing; exploratory testing
+     with charters and sessions; bug advocacy.
+  2. *Test Automation Engineering* (aut): suite shape (pyramid, trophy, honeycomb); modern browser and API automation;
+     flaky tests; test data, environments and contracts.
+  3. *AI-Assisted Testing* (aia): LLMs that write tests and who judges them; agentic testing; self-healing locators and AI
+     visual checks; verifying AI-written code at volume.
+  4. *Testing LLM and AI Products* (llm): evals; LLM-as-a-judge; testing RAG pipelines and agents; red teaming and prompt
+     injection.
+  5. *Quality in Delivery and Production* (ops): CI that tests fast; progressive delivery; testing in production with
+     SLOs; chaos and resilience engineering.
+  6. *Performance, Security and Accessibility* (nfr): performance testing; security testing and the supply chain;
+     accessibility beyond the scanner; mobile, compatibility and localization.
+  7. *Quality Leadership* (lead): test strategy and whole-team quality; metrics that matter; building the quality org;
+     leading quality through the AI shift.
+  8. *High-Stakes and Regulated Quality* (reg): safety-critical assurance; testing AI under regulation (EU AI Act as of
+     Nov 2026); validation with critical thinking; learning from failure.
+  Foundations + any four specialist certificates earns the **Quality Architect** credential (code QAR).
+- **Module briefings** (`#module/<id>`): briefing, Do / Avoid, case files, sources, further reading, and the lab where
+  there is one.
+- **Labs** (`#labs`, `#labs/<id>`), all in the browser (theme/assets/px-labs.js):
+  - *Suite shape lab* (pyramid): spend a budget across unit, API and end-to-end tests; goal 36 of 40 seeded bugs, a
+    pipeline under 15 minutes, under one flaky red run a day. Starts as an ice-cream cone.
+  - *Flaky suite simulator* (flaky): 400 tests at 0.5% flake give about 13% green runs; retries go green but hide a
+    real race-condition bug; quarantine + fixing waits reaches 97% with the bug still visible.
+  - *Mutant hunt* (mutant): a shipping-fee function and 8 mutants; kill them all with six tests or fewer (three boundary
+    tests can); line coverage hits 100% long before.
+  - *Eval set sizer* (evals): 86% vs 81% pass rate needs about 870 cases per version for 80% power at 5% false alarms.
+  - *Bug census* (census): Lincoln-Petersen capture-recapture on three releases; estimate the hidden bugs within 20%.
+- **Case files** (`#cases`): 24 sourced cases (CrowdStrike, Knight Capital, Therac-25, Ariane 5, Post Office Horizon,
+  Mars Climate Orbiter, Air Canada's chatbot, Chevrolet dealer bot, Google AI Overviews, Cloudflare 2019, AWS S3 2017,
+  Facebook 2021, TSB, HealthCare.gov, Sonos, xz utils, Replit's agent, Cursor's support bot, Tay, Netflix chaos, Google
+  flaky tests, DPD, NYC MyCity, Rogers 2022).
+- **The Library** (`#library`): 100+ checked resources (books, standards, tools, papers, courses), filter and search.
+- **Bug Sense Check** (`#check`): 16 "green or red?" statements, two per program; a score, a radar, the modules that
+  close the gaps; results get a public code.
+- **Bug Report Clinic** (`#studio`): rule-based margin notes (client_code/redpen.py, no AI) on a bug report (title,
+  steps, expected, actual, environment, impact, evidence) or a risk-based test plan (Test deep / Test light / Accept and
+  watch). Three practice briefs (a stacked discount, an AI assistant inventing a refund policy, instant payouts); "My
+  own" mode never leaves the browser.
+- **Verify** (`#verify`, `#certificate/<code>`): anyone can check a credential code.
+
+**For members:** dashboard (`#home`: streak, due drills, next module, plan week), drills (`#study`), challenges
+(`#challenge`), final exams (`#exam`), credentials (`#credentials`), a study plan by background and goal (`#plan`),
+**Interview Day** (`#loop`: three timed four-round mock senior QA interviews: scale-up, AI startup, regulated
+enterprise), XP and ranks (Bug Spotter to Head of Quality), Honour Roll opt-in, profile.
+
+**For admins** (`#admin`): overview, credentials register (revoke), old feedback, users, demo data. New feedback goes to
+Prepsto (link `74jgzfe`). Payments (lifetime/subscription/items) come from the template and stay off until a Stripe
+secret is set.
+
+## Tables
+
+users (+ xp, streak, last_study, job_title, honour_roll, plan), card_state, module_progress, attempts, exams,
+credentials, bookmarks, lab_runs, checks, studio_docs, loops, feedback, app_settings, error_log, plus the template's
+payment tables (lifetime_purchases, subscriptions, item_purchases).
+
+## Content
+
+server_code/content_<program>.py (PACK + FIGS), content_cases.py, content_library.py. Brief: tools/CONTENT_BRIEF.md;
+checker: `python -I tools/content_check.py`; diagrams: `python -I tools/build_figs.py` (writes theme/assets/qa-figs.js),
+then `python tools/assets.py`. Facts were checked against the linked sources in Nov 2026; regulatory dates (EU AI Act
+Digital Omnibus) are "as of November 2026".
+
+## Checks
+
+`python tools/check.py` -> ALL CHECKS PASSED; `python -I tools/ui_test.py` (Docker Desktop) -> ALL UI TESTS PASSED.
+
+<!-- libraries:start -->
+## Libraries and outside services
+
+What this project uses besides its own code. Generated by `APP_MAKER/tools/libraries.py`; to change it, edit `APP_MAKER/libraries/catalog.py` and re-run the script.
+
+| Name | How it gets in | Used here for |
+|---|---|---|
+| [Stripe Payment Links](https://stripe.com/payments/payment-links) | Outside web service | A ready-made Stripe checkout page for one product or price, shared as a link. |
+| [Google Fonts](https://fonts.google.com) | Loaded from a CDN | Bricolage Grotesque, Figtree, JetBrains Mono |
+
+**Built into the browser:** localStorage, Clipboard.
+
+**Anvil platform:** Anvil, Anvil Data Tables, Anvil JS bridge (anvil.js), Anvil Secrets, Anvil Users, Anvil Google service, Anvil HTTP, Anvil Media.
+
+**Build and test tools (not shipped):** axe-core, Node.js, Headless Chrome (DevTools Protocol), PyYAML, Playwright.
+
+<!-- libraries:end -->
