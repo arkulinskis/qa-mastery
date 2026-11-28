@@ -22,7 +22,8 @@ components, RepeatingPanels).
 - **Landing page** (`#landing`): the hero is a specimen tray: twelve bug species pinned in a collector's box (off-by-one,
   race condition, flaky wait, prompt injection, invented policy, double charge, timezone drift, missing alt text, retry
   storm, stale cache, unit mix-up, healed-over bug) that a test run turns from bug red to beetle green; each links to the
-  module that teaches how to catch it. Then "running tests vs owning quality", how learning works, the 8 programs, the 5
+  module that teaches how to catch it. Then a Watch section (the pitch video https://youtu.be/IpJGW0sR5jI: local cover
+  `yt-cover.jpg`, youtube-nocookie loads only on press, legal-kit provider `youtube_play`), then "running tests vs owning quality", how learning works, the 8 programs, the 5
   labs, 3 case files, a sample certificate with a credential lookup, the Honour Roll and an honest FAQ.
 - **Programs** (`#tracks`, `#tracks/<id>`): 8 programs x 4 modules + a capstone each:
   1. *Quality Foundations* (core): the whole testing toolkit in one sitting; risk-based testing; exploratory testing

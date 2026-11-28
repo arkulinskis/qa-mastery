@@ -894,13 +894,14 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Free QA training with certificates: test automation, flaky tests, AI-assisted testing, LLM evals and red teaming, security, accessibility and QA leadership."
-  logo_img: "asset:icon-512.png"
-  title: "QA Mastery: free QA and software testing training"
+  description: 'Free QA training with certificates: test automation, flaky tests, AI-assisted testing, LLM evals and red teaming,
+    security, accessibility and QA leadership.'
+  logo_img: asset:icon-512.png
+  title: 'QA Mastery: free QA and software testing training'
 name: QA Mastery
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=49e60fab0f"></script>
+    <script src="_/theme/legal-kit.js?v=2fac6c9dd8"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/qamastery.json and run seo.py, not here) -->
     <link rel="canonical" href="https://qa-mastery.anvil.app/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -957,9 +958,9 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="74jgzfe" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=2f48104c97">
-    <link rel="stylesheet" href="_/theme/app.css?v=c15d84ba92">
+    <link rel="stylesheet" href="_/theme/app.css?v=33bcc9b65a">
     <script src="_/theme/qa-figs.js?v=9115830e5b"></script>
-    <script src="_/theme/px-kit.js?v=768d42a71c"></script>
+    <script src="_/theme/px-kit.js?v=7f8979f936"></script>
     <script src="_/theme/px-labs.js?v=cddb125f29"></script>
     <script src="_/theme/app-kit.js?v=df4ecf0baa"></script>
 package_name: QA_Mastery

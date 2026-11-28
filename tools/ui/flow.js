@@ -44,6 +44,7 @@
     await until(() => $$('.lp-hero .bbd-spec').length === 12, 'specimen tray hero');
     await until(() => $$('.lp-hero .bbd-spec.caught').length === 12 && /ship it/.test($('.lp-hero .bbd-state').textContent), 'every bug caught green', 15000);
     ok($('.lp-hero .bbd-spec[href="#module/llm-redteam"]'), 'landing: the specimen tray turns all twelve bugs green, each links to its module');
+    ok($('#watch .ytf-cover[data-yt-film="IpJGW0sR5jI"] img') && !$('#watch iframe'), 'landing: Watch section with a local cover, nothing loaded from YouTube before the press');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
     ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 8 programs, 5 labs and 3 case files from the server');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: running tests vs owning quality table and Privacy & Terms link');
