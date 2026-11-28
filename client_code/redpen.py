@@ -552,5 +552,5 @@ def to_markdown(kind, title, doc, result, brief=None):
             if n.get("source"):
                 line += " Source: [%s](%s)" % (n["source"]["label"], n["source"]["url"])
             out.append(line)
-        out += ["", "Marked by QA Mastery's Bug Report Clinic (rule-based, no AI): https://qamastery.anvil.app/#studio"]
+        out += ["", "Marked by QA Mastery's Bug Report Clinic (rule-based, no AI): https://qa-mastery.anvil.app/#studio"]
     return "\n".join(out) + "\n"

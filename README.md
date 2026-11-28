@@ -11,7 +11,7 @@ green). Built on [Anvil](https://anvil.works) as native Anvil Forms (Python + HT
 components, RepeatingPanels).
 
 - **App repo:** github.com/arkulinskis/qa-mastery (branch `master`). Anvil pulls `master`.
-- **Live:** https://qamastery.anvil.app (expected address; set the real one once published)
+- **Live:** https://qa-mastery.anvil.app (Anvil editor: https://anvil.works/build/apps/YBCIPAHCLH6YX6RK)
 - **Siblings:** Product Expert (productexpert) and AI Expert (aiexpert). The learning engine (Learning/Exams/
   Credentials, Check, Studio, Loops, Plan, Drill/Rubric components, the labs frame) was ported from Product Expert;
   content, look, hero, labs, clinic rules, cases and Library are new.
