@@ -33,6 +33,16 @@ PACK = {
                      "Treating generated tests that mirror current behavior as requirements-based evidence.",
                      "Treating a draft standard edition as the basis for a conformity claim.",
                      "Treating reused, previously certified code as safe in a new context."],
+            "example": {
+                "title": "Deriving an MC/DC test set for three conditions",
+                "setup": "Altair Avionics is verifying a Level A flap-extension function. The code contains the decision extend = (A and B) or C, where A is airspeed below 180 knots, B is pilot command active and C is ground test mode. Exhaustive testing needs 2 to the power 3 = 8 cases; MC/DC needs as few as N+1 = 4.",
+                "steps": ["Write the truth table as (A, B, C) to outcome: TTT true, TTF true, TFT true, TFF false, FTT true, FTF false, FFT true, FFF false. The decision is false only when C is false and A and B are not both true.",
+                          "Find an independence pair for each condition, two rows differing in that condition only, with different outcomes. A: TTF true versus FTF false. B: TTF true versus TFF false. C: TFF false versus TFT true.",
+                          "Merge the pairs and reuse rows: {TTF, FTF, TFF, TFT}. Check each condition: A by TTF and FTF, B by TTF and TFF, C by TFF and TFT. Four tests show each condition changing the outcome on its own.",
+                          "Trace each test to a requirement: TTF to extend on pilot command below 180 knots, FTF to inhibit above 180 knots, TFF to no extension without a command, TFT to ground test mode extends. A test with no requirement behind it is a finding.",
+                          "Run them with the structural coverage tool and confirm 100 percent MC/DC for this decision. Resolve any gap as a missing requirement, missing test, dead code or justified deactivated code, and have an independent reviewer check the test cases."],
+                "result": "Four requirements-based tests replace eight combinations and prove that airspeed, command and test mode each change the result alone. The lesson: MC/DC comes from independence pairs, and it scales well: 10 conditions need as few as 11 tests instead of 1,024.",
+            },
             "cases": ["therac", "ariane5", "mco"],
             "cards": [
                 ("Name the DO-178C design assurance levels and their failure conditions.", "A catastrophic, B hazardous, C major, D minor, E no safety effect.", "RTCA DO-178C."),
@@ -46,6 +56,7 @@ PACK = {
                 ("We hit 100% MC/DC on the Level A module, so I'm confident the requirements are right.", False, "Coverage measures the tests against the code. It cannot reveal a wrong or missing requirement."),
                 ("The 3% of uncovered code turned out to be a feature nobody specified, so we raised a requirements change instead of adding tests.", True, "A coverage gap that exposes an unspecified function is exactly what the analysis is for."),
                 ("We let the AI assistant generate unit tests from the current code to close the coverage gap before the audit.", False, "Tests derived from code confirm existing behavior, bugs included. Evidence must trace to requirements."),
+                ("For the ASIL B braking module we planned branch coverage, not MC/DC, and recorded the reasoning in the safety plan.", True, "ISO 26262 Part 6 recommends branch coverage from ASIL B and highly recommends MC/DC only at ASIL D. A documented, level-appropriate choice is sound."),
             ],
             "challenge": {
                 "id": "ch-reg-safety", "title": "Coverage Before the Audit", "fig": "reg-safety",
@@ -81,6 +92,16 @@ PACK = {
                      "Treating ISO/IEC 42001 certification as proof that a model is safe or fair.",
                      "Treating one overall accuracy figure as meeting Article 15.",
                      "Treating harmonised standards still in draft as published requirements."],
+            "example": {
+                "title": "Classifying a credit scorer and mapping its duties",
+                "setup": "Varnum Lending, a lender in Portugal, Spain and Ireland, built a model that scores loan applicants and suggests approve, refer or decline, plus a chatbot that answers applicants' questions. Launch is March 2027. In November 2026 the compliance lead asks the test lead to classify each component under the EU AI Act and list the evidence needed.",
+                "steps": ["Classify the scorer: credit decisions about people are an Annex III high-risk area. As amended by the Digital Omnibus, Annex III obligations apply from 2 December 2027, nine months after launch. Treat it as high-risk from day one rather than retesting a live system later.",
+                          "Classify the chatbot: not high-risk, but Article 50 transparency duties have applied since 2 August 2026, so applicants must know they are talking to an AI. Test that the disclosure appears on the first message in all three languages.",
+                          "Map Article 9 into the test plan with thresholds written before testing: on 6,000 held-out applications, an approval-rate ratio between age bands of at least 0.8 and false declines under 4 percent in every band, each with a 95 percent confidence interval.",
+                          "Map the rest: Article 10, check training data covers all three countries and age bands; Article 15, publish declared accuracy and test robustness to missing fields and income typos; human oversight, a loan officer sees reasons and can override; Article 72, a monitoring plan.",
+                          "Record once, reuse many times: every test and result goes into one evidence register tagged to AI Act articles, NIST AI RMF Measure and Manage, and ISO/IEC 42001 controls, structured around EN 18286, and stamped 'as of November 2026'."],
+                "result": "One product, two classifications: a high-risk scorer whose duties start in December 2027 and a chatbot whose transparency duty already applies. The lesson: classify each component separately, declare thresholds before testing, and date-stamp every regulatory claim, because the dates have moved once already.",
+            },
             "cases": ["aircanada", "mycity", "overviews"],
             "cards": [
                 ("As of November 2026, when do EU AI Act high-risk rules apply for Annex III and Annex I systems?", "Annex III stand-alone systems from 2 December 2027; Annex I product-embedded systems from 2 August 2028.", "AI Act as amended by the Digital Omnibus."),
@@ -94,6 +115,7 @@ PACK = {
                 ("High-risk rules moved to December 2027, so we've parked the bias testing work until 2027.", False, "Buyers ask for evidence now, transparency applies already, and building eval sets takes months."),
                 ("Before the test run, we wrote the false-negative threshold, sample size and confidence level into the test plan.", True, "That is what 'prior defined metrics and probabilistic thresholds' looks like in practice."),
                 ("We're ISO/IEC 42001 certified, so our hiring model's fairness is covered.", False, "42001 certifies the management system, not any model's behavior. Fairness still needs testing."),
+                ("Our support chatbot is not high-risk, so the AI Act puts no obligations on it before 2027.", False, "Article 50 transparency has applied since 2 August 2026: users must be told they are talking to an AI, and that disclosure deserves a test."),
             ],
             "challenge": {
                 "id": "ch-reg-aiact", "title": "The CV Screener", "fig": "reg-aiact",
@@ -129,6 +151,16 @@ PACK = {
                      "Treating every feature of a validated system as equally risky.",
                      "Treating draft GMP annexes as final requirements, or ignoring them.",
                      "Treating an AI tool inside the quality system as exempt from intended-use assessment."],
+            "example": {
+                "title": "A CSA assurance decision for one QMS feature",
+                "setup": "Brackwater Devices, a medical device maker, is adding a feature to its quality management software: an email reminder to owners when a corrective and preventive action (CAPA) is 7 days from its due date. The validation lead must choose the assurance approach under FDA's Computer Software Assurance guidance and write the record.",
+                "steps": ["Identify the intended use: the reminder prompts CAPA owners; it does not change CAPA records, dates or approvals, which stay in the validated core. The due date in the system remains the source of truth.",
+                          "Determine the risk: a failed reminder could let a CAPA slip, but overdue CAPAs already appear on the weekly management review report. Failure would not foreseeably compromise safety, so the feature is not high process risk.",
+                          "Choose assurance activities: one 90-minute unscripted session using scenario testing and error guessing, covering due dates 6, 7 and 8 days out, weekends, owners who have left, time zones and daylight saving, plus the vendor's test evidence for the email service.",
+                          "Probe what would raise the risk: confirm the feature has no write access to CAPA records and that each reminder leaves an audit trail entry. If it could change due dates, it would become high risk and get scripted tests.",
+                          "Establish the record in half a page: intended use, risk decision and rationale, what was tested, 2 issues found (no reminder for deactivated owners, wrong send time on the daylight saving date) with fixes, conclusion, tester and date. Screenshots only for the two defects."],
+                "result": "The feature was assured in about a day instead of a two-week scripted protocol, and the session found two real defects. The lesson: the risk decision sets the rigor, and the record shows the thinking behind it rather than a page count.",
+            },
             "cases": ["horizon"],
             "cards": [
                 ("What does 21 CFR 11.10(e) require of audit trails?", "Secure, computer-generated, time-stamped trails recording operator entries and actions that create, modify or delete records, without obscuring earlier entries.", "21 CFR Part 11."),
@@ -142,6 +174,7 @@ PACK = {
                 ("For the report-layout change we ran a one-hour exploratory session and wrote a half-page summary with issues and sign-off.", True, "Low process risk justifies unscripted testing with a concise record, exactly as CSA describes."),
                 ("Our admins can correct audit-trail entries when users make typos, so the trail stays clean.", False, "An editable audit trail is a data integrity failure. Corrections must be new entries, not edits."),
                 ("We validate every SaaS release with the same 600-page scripted pack so nothing is missed.", False, "Uniform rigor wastes effort on low-risk features and starves high-risk ones of attention."),
+                ("We relied on the cloud vendor's own test evidence for the platform after assessing the supplier, and tested only our configured workflows ourselves.", True, "Leveraging assessed supplier evidence is what GAMP 5 and CSA encourage; your own effort goes to the configuration and intended use only you control."),
             ],
             "challenge": {
                 "id": "ch-reg-validation", "title": "Two Releases Behind", "fig": "reg-validation",
@@ -176,6 +209,16 @@ PACK = {
                      "Treating one chain of five whys as the full causal story.",
                      "Treating a filed postmortem document as proof that learning happened.",
                      "Treating AI agent incidents as model failures instead of failures of permissions and feedback."],
+            "example": {
+                "title": "A CAST analysis that goes beyond five whys",
+                "setup": "At Pell Payments, an engineer switched off a fraud-check feature flag in production, believing the console pointed at staging. For 52 minutes, 31,000 transactions skipped fraud checks and 140 fraudulent ones went through, costing about $96,000. The first-draft review used five whys and ended at 'engineer did not check the environment'.",
+                "steps": ["Show the limit of the chain: checks stopped, because the flag was off, because the engineer flipped it, because they thought it was staging, because they did not check. A second team's chain ended at 'console design', equally plausible.",
+                          "Map the control structure: engineer, flag console, change approval rule, fraud-rate monitoring, on-call team and the platform manager who sets tooling priorities. State the safety constraint: fraud checks are never off for live traffic without an approved emergency change.",
+                          "Ask the CAST questions of the console and engineer. The console had to show the environment, but staging and production looked identical apart from a grey label, with no confirmation step. The engineer's process model was wrong because the last 40 sessions had been staging.",
+                          "Continue up the structure. Monitoring averaged fraud rate over an hour, so the alert fired after 45 minutes. Change approval exempted kill-switch flags so they could move fast. Management had deferred a production-confirmation ticket for three quarters in favor of features.",
+                          "Write recommendations against controls, each with an owner and date: a distinct production color and typed confirmation for safety flags, two-person approval to disable fraud checks, a 5-minute fraud alert window, quarterly review of deferred safety tickets, and a test that the confirmation cannot be bypassed."],
+                "result": "Five whys found one hurried engineer; CAST found four failed controls, including a management decision deferred for nine months. The lesson: map controls and feedback, ask why each process model was wrong, and fix the structure rather than the last person to touch it.",
+            },
             "cases": ["crowdstrike", "cloudflare19", "replit"],
             "cards": [
                 ("How does the Google SRE book define a blameless postmortem?", "One that identifies contributing causes without indicting any individual or team for bad or inappropriate behavior.", "SRE book, ch. 15."),
@@ -189,6 +232,7 @@ PACK = {
                 ("The postmortem concluded: root cause, engineer error; action, retrain the engineer.", False, "This stops where learning starts. Ask why the system let one slip reach production."),
                 ("We ran a full control-structure analysis because this was the third config outage this year, but only a light template for the others.", True, "Scaling analysis to severity and repetition spends effort where systemic fixes are likely."),
                 ("Each month we pick an old postmortem and walk new hires through it, including the decisions that looked wrong afterwards.", True, "Reading clubs spread learning and teach hindsight bias awareness, as Google SRE describes."),
+                ("The postmortem lists 14 action items, and we put them in the backlog without owners so teams can pick them up when they have time.", False, "Unowned actions rarely ship. Each needs an owner, a date and a completion report, or the review changes nothing."),
             ],
             "challenge": {
                 "id": "ch-reg-incident", "title": "Third Time, Same Outage", "fig": "reg-incident",

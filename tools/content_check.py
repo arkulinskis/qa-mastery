@@ -22,16 +22,18 @@ PROGRAMS = {
     "content_nfr": ("nfr", ["nfr-perf", "nfr-sec", "nfr-a11y", "nfr-mobile"]),
     "content_leadership": ("lead", ["lead-strategy", "lead-metrics", "lead-org", "lead-ai"]),
     "content_regulated": ("reg", ["reg-safety", "reg-aiact", "reg-validation", "reg-incident"]),
+    "content_data": ("dat", ["dat-pipeline", "dat-model", "dat-drift", "dat-fair"]),
+    "content_systems": ("sys", ["sys-api", "sys-fuzz", "sys-embedded", "sys-games"]),
 }
 LABS = {"aut-shape": "pyramid", "aut-flaky": "flaky", "aia-gen": "mutant", "llm-evals": "evals", "lead-metrics": "census"}
 CASE_IDS = set("""crowdstrike knight therac ariane5 horizon mco aircanada chevy overviews cloudflare19 s3 facebook21 tsb
-healthcaregov sonos xz replit cursorbot tay netflix googleflaky dpd mycity rogers""".split())
+healthcaregov sonos xz replit cursorbot tay netflix googleflaky dpd mycity rogers zillow phe toyota cyberpunk heartbleed""".split())
 TRACK_IDS = {v[0] for v in PROGRAMS.values()} | {"start"}
 BANNED = ["—", "–", "‘", "’", "“", "”"]
 BUZZ = ["streamline", "empower", "supercharge", "unlock", "elevate", "seamless", "cutting-edge", "game-changer",
         "game changer", "revolutioni"]
 MODULE_KEYS = {"id", "title", "minutes", "fig", "summary", "briefing", "do", "dont", "cases", "cards", "calls",
-               "challenge", "sources", "lab"}
+               "challenge", "sources", "lab", "example"}
 CH_KEYS = {"id", "title", "fig", "situation", "ask", "model", "rubric"}
 
 problems = []
@@ -92,6 +94,33 @@ def check_challenge(where, ch, fig, capstone=False):
         bad(where, "rubric needs exactly 5 criteria")
     if len(ch.get("title", "")) > 36:
         bad(where, "challenge title too long")
+
+
+EX_KEYS = {"title", "setup", "steps", "result"}
+
+
+def check_example(where, ex):
+    """The worked example: a concrete situation solved step by step (shown under the briefing)."""
+    if not isinstance(ex, dict):
+        return bad(where, "example must be a dict {title, setup, steps, result}")
+    if set(ex) != EX_KEYS:
+        return bad(where, "example keys %s" % sorted(set(ex) ^ EX_KEYS))
+    if not 8 <= len(ex["title"]) <= 64:
+        bad(where, "example title 8 to 60 chars")
+    w = words(ex["setup"])
+    if not 25 <= w <= 85:
+        bad(where, "example setup is %d words (want 30 to 80)" % w)
+    steps = ex["steps"]
+    if not isinstance(steps, list) or not 4 <= len(steps) <= 6:
+        return bad(where, "example needs 4 to 6 steps")
+    for st in steps:
+        if not 10 <= words(st) <= 55:
+            bad(where, "example step is %d words (want 12 to 50): %s" % (words(st), st[:40]))
+        if re.match(r"^\s*(\d+[.)]|step\b)", st, re.I):
+            bad(where, "example steps are numbered by the page: drop the prefix")
+    w = words(ex["result"])
+    if not 15 <= w <= 60:
+        bad(where, "example result is %d words (want 20 to 55)" % w)
 
 
 def check_fig(where, spec):
@@ -178,12 +207,13 @@ def check_program(name):
             if len(c) == 3 and words(c[1]) > 40:
                 bad(w, "card answer over 35 words: %s" % c[0][:50])
         calls = m.get("calls", [])
-        if len(calls) != 3 or any(len(c) != 3 for c in calls):
-            bad(w, "exactly 3 calls (statement, is_green, why)")
+        if len(calls) != 4 or any(len(c) != 3 for c in calls):
+            bad(w, "exactly 4 calls (statement, is_green, why)")
         else:
             flags = [c[1] for c in calls]
             if not all(isinstance(f, bool) for f in flags) or all(flags) or not any(flags):
                 bad(w, "calls need at least one True and one False (real bools)")
+        check_example(w, m.get("example"))
         check_challenge(w, m.get("challenge"), w)
         if m.get("challenge", {}).get("id") != "ch-" + w:
             bad(w, "challenge id should be ch-%s" % w)

@@ -13,6 +13,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import content_core, content_automation, content_aitesting, content_llm, content_delivery, content_nfr, content_leadership, content_regulated
+from . import content_data, content_systems
 from . import content_library as LIB
 from .content_cases import CASES, CASE_BY_ID
 
@@ -53,7 +54,8 @@ def _add_track(track, modules, capstone):
 
 
 for _pack in [content_core.PACK, content_automation.PACK, content_aitesting.PACK, content_llm.PACK, content_delivery.PACK,
-              content_nfr.PACK, content_leadership.PACK, content_regulated.PACK]:
+              content_nfr.PACK, content_leadership.PACK, content_regulated.PACK,
+              content_data.PACK, content_systems.PACK]:
     _add_track(_pack["track"], _pack["modules"], _pack["capstone"])
 TRACKS.sort(key=lambda t: t["order"])
 
@@ -115,7 +117,7 @@ def module_full(m):
     idx = t["modules"].index(m["id"])
     nxt = t["modules"][idx + 1] if idx + 1 < len(t["modules"]) else None
     return {"id": m["id"], "n": m["n"], "title": m["title"], "minutes": m["minutes"], "fig": m["fig"], "summary": m["summary"],
-            "briefing": m["briefing"], "do": m["do"], "dont": m["dont"], "sources": [{"label": s[0], "url": s[1]} for s in m["sources"]],
+            "briefing": m["briefing"], "example": m.get("example"), "do": m["do"], "dont": m["dont"], "sources": [{"label": s[0], "url": s[1]} for s in m["sources"]],
             "cases": [case_brief(CASE_BY_ID[c]) for c in m["cases"] if c in CASE_BY_ID],
             "track": {"id": t["id"], "title": t["title"], "code": t["code"], "count": len(t["modules"])},
             "next": {"id": nxt, "title": MODULES[nxt]["title"]} if nxt else None,

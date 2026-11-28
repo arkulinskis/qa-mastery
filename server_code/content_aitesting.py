@@ -29,6 +29,16 @@ PACK = {
                      "Accepting tests whose expected values were copied from the code under test.",
                      "Merging generated tests in bulk without a reliability rerun.",
                      "Letting the same model write the code and the only tests for it unreviewed."],
+            "example": {
+                "title": "Judging 30 AI-written tests with mutants",
+                "setup": "At Brightcart, an assistant wrote 30 unit tests for shipping_fee(weight_kg, member), a 40-line Python function: a base fee, a price step above 5 kg, a 10% member discount and free shipping over a cart threshold. All 30 pass and line coverage is 100%. The reviewer runs mutmut before approving.",
+                "steps": ["Run mutmut on the function: 40 mutants, 22 killed, 18 survived. Three survivors are equivalent mutants, confirmed by reading them, so the score is 22 / (40 - 3) = about 59%, despite 100% line coverage.",
+                          "Read the 15 real survivors. Eight change > to >= at the 5 kg step and survive because tests use only 2 kg and 10 kg. Five change the discount and survive because 9 tests only assert the result is not None. Two touch the free-shipping threshold.",
+                          "Write 4 tests with expected values from the rate card, not the code: 4.99 kg at $7.00, 5.00 kg at $7.00, 5.01 kg at $9.50, and a member at 5.01 kg at $8.55. Rerun: they kill 13 of the 15, so the score is 35 / 37, about 95%.",
+                          "Delete the 9 tests that assert nothing but 'not None'. They killed no mutant the others missed, so the score stays at about 95% while the suite shrinks from 34 to 25 tests.",
+                          "Rerun the 25 tests ten times to check for flakiness: no failures. The 2 remaining survivors sit in the free-shipping rounding, so ask product which rounding rule is correct before writing their tests."],
+                "result": "Line coverage said 100% all along; the mutants showed that 15 plausible faults would have shipped. Fewer tests now catch more. Judge generated tests by the faults they detect, and take expected values from the spec.",
+            },
             "cases": [],
             "cards": [
                 ("What three filters did Meta's TestGen-LLM apply to every candidate test?", "It must build, pass reliably on repeated runs, and increase coverage beyond the existing suite.", "Alshahwan et al., FSE 2024."),
@@ -42,6 +52,7 @@ PACK = {
                 ("The assistant raised coverage from 61% to 84% overnight, so I'm reporting the payment module as well tested.", False, "Coverage shows execution, not checking. Run mutants on the payment code before claiming anything."),
                 ("I deleted half the generated tests because none of them killed a mutant the existing suite missed.", True, "Tests that add no fault detection cost maintenance and slow CI for nothing."),
                 ("For the legacy pricing engine we let AI generate tests that pin today's output, tagged as characterization tests, before refactoring.", True, "Pinning behavior for a refactor is legitimate when it is labelled, not passed off as the spec."),
+                ("The generated test failed against the current code, so I had the assistant update the expected value to the actual output, since that code passed review last year.", False, "That turns a possible bug into the assertion. A failing test needs its expected value from the spec or a person, not from the code."),
             ],
             "challenge": {
                 "id": "ch-aia-gen", "title": "The 2,000-Test Weekend", "fig": "aia-gen",
@@ -77,6 +88,16 @@ PACK = {
                      "Giving an exploratory agent production credentials or write access to real data.",
                      "Accepting 'task completed' without checking the end state the user cares about.",
                      "Letting agents explore pages that contain untrusted text without injection safeguards."],
+            "example": {
+                "title": "Scoping an overnight agent run",
+                "setup": "Roomly, a hotel booking site, built group bookings for 2 to 9 rooms, with a 10% discount from 5 rooms. QA wants an agent to explore it overnight through Playwright MCP. The team's model costs $3 per million input tokens and $15 per million output tokens. A human exploratory session costs about $140 (two hours at $70).",
+                "steps": ["Write the charter and the sandbox: explore group bookings for 2 to 9 rooms with seeded test accounts and 50 seeded hotels, staging only, an egress allowlist of staging plus the payment mock, and no production credentials.",
+                          "Estimate the budget: 10 journeys x 60 steps = 600 steps; at about 8,000 input and 300 output tokens per step that is 4.8 million input ($14.40) plus 180,000 output ($2.70), about $17 per pass. Three passes cost about $51, so cap it at $60 and two hours.",
+                          "Decide the oracle in advance: a journey passes only if the API shows a booking record with the right room count and a total of rooms x rate, minus 10% from 5 rooms. Typing URLs to skip steps is forbidden, and the agent's own success claim is ignored.",
+                          "Read the results: 30 journey runs, 24 passed, 6 failed. Four failures are 9-room bookings that fail in all three passes, with the discount applied twice. Two are one-off misclicks by the agent, so they are false alarms.",
+                          "Convert the finding: the 9-room case becomes a reviewed, deterministic Playwright spec with the API assertion, and runs on every pull request. Actual spend was $48 for one confirmed bug, against a $140 human session."],
+                "result": "A capped, sandboxed run found a real pricing bug for about a third of the cost of a human session, and only the bug that repeated across passes was trusted. Scope the run, fix the oracle first, and keep the agent as author, not gate.",
+            },
             "cases": ["replit"],
             "cards": [
                 ("What does Playwright MCP use to describe a page to the model?", "Structured accessibility snapshots from the accessibility tree, not screenshots; vision tools are opt-in.", "microsoft/playwright-mcp README."),
@@ -90,6 +111,7 @@ PACK = {
                 ("Our nightly agent run is the regression suite now. It passed last night, so the release is good.", False, "One nondeterministic run is weak evidence. Agents should author repeatable specs, not replace them."),
                 ("The agent couldn't find the 'Apply coupon' control from the accessibility tree, so I filed it as an accessibility bug.", True, "What an accessibility-tree agent cannot reach, assistive technology often cannot reach either."),
                 ("I gave the exploratory agent a read-only replica and a $20 cap, and it still found three broken flows overnight.", True, "Least privilege plus a budget makes agent exploration cheap and safe."),
+                ("We let the exploratory agent browse our public product reviews with its account tools enabled, since the reviews are on our own site.", False, "Reviews are user-written, untrusted text. A planted instruction can steer an agent that holds account tools; read them with tools stripped or sandboxed."),
             ],
             "challenge": {
                 "id": "ch-aia-agents", "title": "The Agent That Always Passes", "fig": "aia-agents",
@@ -124,6 +146,16 @@ PACK = {
                      "Letting a healer skip failing tests without a human seeing the skip.",
                      "Setting a whole page to layout-only matching to silence noisy diffs.",
                      "Approving new visual baselines in bulk without looking at them."],
+            "example": {
+                "title": "Triaging a week of heal events",
+                "setup": "Larkspur Travel runs 220 Selenium UI tests with Healenium. Last week the review queue collected 48 heal events after a front-end release. Each item shows the old and new locator, the match score, a screenshot and the step's intent. One tester has the morning to clear the queue before Friday's release.",
+                "steps": ["Sort the 48 heals by flow and score: 30 on low-risk screens (help, profile) with scores above 0.9 where only an id changed, 12 on search where class names changed, and 6 on payment and cancellation flows.",
+                          "Sample 6 of the 30 low-risk heals, 20%, against their screenshots. All six are correct, so accept the batch, and move those steps to role or test-id locators so they stop needing heals.",
+                          "Check the 12 search heals: the filter button moved into a drawer. Product confirms the redesign, so accept them, but rewrite the steps with getByRole so the next redesign does not depend on the healer.",
+                          "Open all 6 critical heals one by one. Four follow renamed test ids and are fine. Two re-bound 'Cancel booking' to 'Change booking' at a score of 0.71, because the release dropped the cancel button's accessible name. Reject both and file a bug.",
+                          "Tune and track: raise the score-cap for the payment suite from 0.6 to 0.8, and log the heal rate, 48 heals across 220 tests, with the payment screen flagged as the spike to watch."],
+                "result": "Forty-six heals were accepted in about 70 minutes and two were rejected, exposing a real bug that the suite would have reported as green. A heal is a claim that the product changed acceptably; a person signs off on it.",
+            },
             "cases": [],
             "cards": [
                 ("How does a self-healing locator choose a replacement element?", "It scores candidates against a stored fingerprint (attributes, text, DOM position, neighbors) and picks the best above a threshold.", ""),
@@ -137,6 +169,7 @@ PACK = {
                 ("The tool healed 140 locators last sprint and everything stayed green, so maintenance is solved.", False, "140 unreviewed heals are 140 unexamined product changes. Some may be bugs."),
                 ("A healed run shows amber on our dashboard and opens a PR with the old and new locator for a tester to approve.", True, "Heals stay visible as proposals and a person owns the decision."),
                 ("We set the checkout page to layout-only visual matching because prices kept changing.", False, "Layout-only hides wrong text and images. Mask the price region and keep strict matching elsewhere."),
+                ("Heal events on the account screen tripled this week, so I asked the release manager what changed before approving any of them.", True, "A heal spike signals UI churn or a broken release. Knowing which one decides whether the heals are maintenance or hidden bugs."),
             ],
             "challenge": {
                 "id": "ch-aia-heal", "title": "Green Until It Wasn't", "fig": "aia-heal",
@@ -171,6 +204,16 @@ PACK = {
                      "Installing whatever package the assistant suggests without checking it exists and is legitimate.",
                      "Letting AI raise change volume while test and review capacity stay flat.",
                      "Assuming newer, larger models write secure code by default."],
+            "example": {
+                "title": "Reviewing an AI PR with a suspect package",
+                "setup": "At Fernhill Clinics, a coding agent opens a 420-line pull request adding CSV export of appointments for clinic managers. It touches patient data, so it falls in the strict review tier. The PR adds a dependency, pandas-csvguard 1.0.2, and calls csvguard.sanitize_cells() on every row. All 12 new tests pass.",
+                "steps": ["Set the review depth from risk: patient data means line-by-line review. Ask the agent to split the PR into three under 200 lines each: the query, the CSV writer and the endpoint.",
+                          "Check the dependency in the registry proxy: published 4 days ago, one maintainer, 11 downloads, no source repository, not on the approved list. Treat it as a likely hallucinated name someone registered. Block it and report it to security.",
+                          "Replace it with the standard library csv module and an explicit rule from OWASP's CSV injection guidance: cells starting with =, +, - or @ get a leading single quote. Ask for a test that fails without the rule and passes with it.",
+                          "Review authorization: the query takes clinic_id from a request parameter, not the session, so a manager could export another clinic's appointments by changing one number. Require the session's clinic and a test that a cross-clinic request returns 403.",
+                          "Run mutation testing on the changed lines: 26 mutants, 19 killed, about 73%. After the escaping, authorization and empty-export tests are added, 25 of 26 are killed, about 96%. Approve once the split PRs pass."],
+                "result": "Two blocking problems, a suspect package and a cross-clinic data leak, were caught before merge in about 90 minutes of review. Twelve green tests had proved neither. Scale review with risk and check every new dependency exists and is legitimate.",
+            },
             "cases": ["xz"],
             "cards": [
                 ("What did METR's July 2025 trial find?", "Experienced developers took 19% longer with AI allowed, despite forecasting a 24% speedup and later believing they were 20% faster.", "METR, 16 developers, 246 issues."),
@@ -184,6 +227,7 @@ PACK = {
                 ("The team says AI made them 30% faster, so we're cutting the test budget to match.", False, "Self-reported speed was wrong by about 40 points in METR's trial. Measure delivery and stability first."),
                 ("Our CI fails any PR that adds a dependency not seen in our registry proxy until someone signs it off.", True, "A cheap gate that stops hallucinated and malicious packages before install."),
                 ("We review AI-written changes to payments line by line but only sample AI-written internal tooling changes.", True, "Review effort follows risk, which scales when volume rises."),
+                ("We measure the AI rollout by the share of merged code that is AI-written, which rose from 20% to 55% this quarter.", False, "That measures activity, not outcomes. DORA links rising AI use to lower stability; track change failure rate and rework instead."),
             ],
             "challenge": {
                 "id": "ch-aia-review", "title": "Twice the PRs, Same Testers", "fig": "aia-review",

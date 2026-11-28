@@ -1,6 +1,6 @@
 ---
 name: qamastery
-description: Context, workflow and recipes for QA Mastery (folder qa-mastery), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). QA Mastery is a free, deeply researched software-testing and QA training and certification site for the AI era (8 programs, drills, green-or-red calls, labs, case files, the Bug Sense Check, the Bug Report Clinic, Interview Day, exams, verifiable certificates). Load this before any feature request, bug fix, restyle, content change or deploy for this app.
+description: Context, workflow and recipes for QA Mastery (folder qa-mastery), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). QA Mastery is a free, deeply researched software-testing and QA training and certification site for the AI era (10 programs, worked examples, drills, green-or-red calls, labs, case files, the Bug Sense Check, the Bug Report Clinic, Interview Day, exams, verifiable certificates). Load this before any feature request, bug fix, restyle, content change or deploy for this app.
 ---
 
 # QA Mastery: working on the app
@@ -8,11 +8,12 @@ description: Context, workflow and recipes for QA Mastery (folder qa-mastery), t
 **What it is:** free training + certification for software testers and quality engineers in the AI era. The user's
 brief (2026-11-27): "Research everything there is to know about QA in the modern AI era, and create a course just like
 we did with c-suite, caf learning, ai and so on. Theme is green bugs, be creative and assume things." Foundations module
-1 (`core-toolkit`) holds every testing basic with the senior critique; the other 31 modules are advanced and current.
-Core loop per module: read a sourced briefing -> drill (recall cards + "Green or red?" judgement calls, Leitner boxes)
+1 (`core-toolkit`) holds every testing basic with the senior critique; the other 39 modules are advanced and current
+(programs 9 Data and ML Model Quality and 10 Testing Specialist Systems added 2026-11-28).
+Core loop per module: read a sourced briefing and its worked example -> drill (recall cards + "Green or red?" judgement calls, Leitner boxes)
 -> challenge with a rubric -> module complete; a program's final exam issues a `QAM-...` certificate; Foundations + 4
 specialist certificates = Quality Architect (track id "fellow", code QAR). Around it: 5 in-browser labs, the Library,
-24 case files, the Bug Sense Check, the Bug Report Clinic, Interview Day, study plans. The engine was ported from
+29 case files, the Bug Sense Check, the Bug Report Clinic, Interview Day, study plans. The engine was ported from
 Product Expert (productexpert); content, look, hero, labs, clinic rules, cases and Library are new.
 
 **Where it lives:**
@@ -130,9 +131,13 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 
 - **Content** lives in server_code/content_<program>.py: `PACK = {"track", "modules" (4), "capstone"}` and `FIGS`
   (one diagram per module id and per track id). Module shape: id, title, minutes, fig (= module id), lab (optional),
-  summary, briefing[], do[4], dont[4], cases[], cards[(q, a, note)] (6), calls[(statement, is_green, why)] (exactly 3,
+  summary, briefing[], do[4], dont[4], example{title, setup, steps[4 to 6], result} (the worked example, rendered by
+  Pages/Module + Items/ExStep), cases[], cards[(q, a, note)] (6), calls[(statement, is_green, why)] (exactly 4,
   at least one of each; True = a strong quality engineer would do this), challenge{id, title, fig, situation, ask, model,
-  rubric[5]}, sources[]. Program ids: core, aut, aia, llm, ops, nfr, lead, reg. The brief for writers is
+  rubric[5]}, sources[]. Program ids: core, aut, aia, llm, ops, nfr, lead, reg, dat (content_data.py), sys (content_systems.py).
+  Totals (2026-11-28): 10 programs, 40 modules, 40 worked examples, 400 drill items, 50 challenges, 29 cases, 120
+  Library resources. Changing a count: also the landing facts (Pages/Landing), seo/apps/qamastery.json (then
+  `python seo/seo.py build qamastery` in APP_MAKER and copy head + seo_routes), README and test_server.py. The brief for writers is
   tools/CONTENT_BRIEF.md; `python -I tools/content_check.py` checks every file (counts, word ranges, ids, case ids, labs,
   figure geometry, no em/en dashes or curly quotes, no buzzwords). After a FIGS change: `python -I tools/build_figs.py`
   (writes theme/assets/qa-figs.js, which px-kit.js merges into its FIGS) and `python tools/assets.py`.
@@ -157,7 +162,7 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   per background); stored on users.plan.
 - **Quality Architect rule**: Curriculum.FELLOW_NEED (4) + Exams.maybe_fellow. Ranks: Learning.RANKS (Bug Spotter ->
   Head of Quality).
-- **Bug Sense Check** (#check): server_code/Check.py (ITEM_IDS = 16 call items, one green and one red per program;
+- **Bug Sense Check** (#check): server_code/Check.py (ITEM_IDS = 16 call items, one green and one red per core program (the first eight; the radar shows only those);
   BANDS), Pages/Check, Components/Radar, table `checks`. Answers are recorded server-side before the verdict shows;
   changing ITEM_IDS changes what old codes mean: append, don't reorder.
 - **Bug Report Clinic** (#studio): rules in client_code/redpen.py (pure Python, no re: Skulpt-safe; the server imports it

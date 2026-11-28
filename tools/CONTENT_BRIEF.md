@@ -132,3 +132,25 @@ def public(r):
 ```
 80 to 100 resources; every program id (core aut aia llm ops nfr lead reg) in at least 8; about 12 marked "start".
 Link only official pages (publisher, author, journal, official docs, GitHub repo of a tool). Open every URL to confirm it works.
+
+## Expansion round (2026-11-28): worked examples, a 4th call, two new programs
+
+Every module (old and new) now also has:
+
+- `calls`: exactly **4** tuples (was 3), still at least one True and one False.
+- `example`: the worked example, shown under the briefing as numbered steps:
+  `{"title": "8 to 60 chars", "setup": "30 to 80 words: a concrete situation with real-looking numbers (fictional
+  company)", "steps": ["4 to 6 strings, 12 to 50 words each, no '1.' or 'Step' prefix: what you do and the numbers
+  you get at that step"], "result": "20 to 55 words: the outcome and the one lesson to keep"}`. Do the actual work in
+  the steps (compute the boundaries, size the sample, write the assertion, rank the risks); don't just describe it.
+  Different from the module's challenge: the example shows the move, the challenge asks the learner to make it.
+
+New programs (same rules as the others):
+
+| file | track id | code | order | title | modules (id: topic) |
+|---|---|---|---|---|---|
+| content_data.py | dat | DAT | 9 | Data and ML Model Quality | dat-pipeline: testing data pipelines and ETL (data quality dimensions, dbt tests, Great Expectations, Soda, data contracts, schema drift, reconciliation, freshness and volume checks) · dat-model: testing ML models, not only LLMs (offline metrics vs product metrics, slice-based evaluation, data leakage, Google's ML Test Score, CheckList behavioral tests, metamorphic tests for ML) · dat-drift: ML in production (data and concept drift, training-serving skew, shadow and canary model releases, monitoring, hidden technical debt in ML systems) · dat-fair: fairness and robustness testing (bias metrics and their trade-offs, Gender Shades, NIST FRVT demographic effects, adversarial robustness, model cards and datasheets) |
+| content_systems.py | sys | SYS | 10 | Testing Specialist Systems | sys-api: API testing in depth (REST, GraphQL, gRPC, OpenAPI schema checks, idempotency, pagination, auth, OWASP API Security Top 10 2023, schema-driven tools like Schemathesis) · sys-fuzz: property-based testing, fuzzing and metamorphic testing (QuickCheck, Hypothesis, coverage-guided fuzzing with libFuzzer and AFL++, OSS-Fuzz, shrinking, invariants) · sys-embedded: embedded and IoT testing (MIL, SIL, HIL, simulators, timing and concurrency, static analysis and MISRA, OTA updates) · sys-games: game testing (functional QA vs playtesting, platform certification, soak and compatibility, automation in Unity and Unreal, live-service and economy testing) |
+
+New case ids: zillow (Zillow Offers 2021), phe (Public Health England Excel row limit 2020), toyota (Toyota unintended
+acceleration and the 2013 Bookout trial), cyberpunk (Cyberpunk 2077 launch 2020), heartbleed (OpenSSL Heartbleed 2014).

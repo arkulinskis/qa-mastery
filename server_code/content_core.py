@@ -30,6 +30,16 @@ PACK = {
                      "Testing only valid partitions because invalid input 'should never happen'.",
                      "Treating a passing automated check as the same thing as having tested the feature.",
                      "Testing every combination by hand when a pairwise set would find the same interaction bugs."],
+            "example": {
+                "title": "Boundaries and a pairwise set for a booking form",
+                "setup": "Fitloop, a gym chain, lets members book group classes. The rules: the member must be 16 to 80 years old, a booking holds 1 to 6 people, and four settings vary: device (iOS, Android, web), plan (basic, plus, premium), payment (card, wallet, voucher) and language (EN, FR, ES). The old suite has 140 hand-written rows and still missed a 6-person booking bug.",
+                "steps": ["Partition the inputs. Age: invalid below 16, valid 16 to 80, invalid above 80, plus non-numeric. Group size: invalid 0 or less, valid 1 to 6, invalid 7 or more. That is seven partitions, each needing at least one test.",
+                          "Apply 3-value BVA at each edge. Age: 15, 16, 17 and 79, 80, 81. Group size: 0, 1, 2 and 5, 6, 7. Twelve values in all; 2-value BVA would need only eight (15, 16, 80, 81, 0, 1, 6, 7).",
+                          "Combine valid values freely, but test each invalid value alone, so one rejection cannot mask another. The twelve boundary values plus one non-numeric age become 13 focused tests, and the 6-person edge is now covered explicitly.",
+                          "Size the combinations: 4 settings with 3 values each give 3 x 3 x 3 x 3 = 81 configurations. There are 6 setting pairs times 9 value pairs, so 54 pairs; each test covers 6 pairs, so at least 9 tests. An orthogonal array hits exactly 9.",
+                          "Write the oracle for every row before running it: accepted or rejected, the exact error message, and the price from the rate card computed in a separate sheet, never copied from the app's own output."],
+                "result": "About 22 tests (13 boundary and invalid cases plus 9 pairwise rows) replace 140 rows, and every one names the rule it covers and how a wrong answer would look. Choose the technique from the shape of the rule, then write the oracle.",
+            },
             "cases": ["ariane5", "mco"],
             "cards": [
                 ("What are the five test levels in ISTQB CTFL v4?", "Component, component integration, system, system integration and acceptance testing.", "CTFL v4.0.1 syllabus, 2024."),
@@ -43,6 +53,7 @@ PACK = {
                 ("For the discount rule with four yes/no conditions, I built the full decision table first, then merged columns where a condition did not change the outcome.", True, "The full table exposes missing rules; collapsing afterwards keeps the suite small without losing logic coverage."),
                 ("We hit 100% branch coverage on the pricing module, so I am skipping boundary tests there.", False, "Coverage shows code ran, not that results were checked. A misplaced boundary can pass every branch."),
                 ("Checkout has 9 settings with 3 values each. I use a pairwise set instead of all 19,683 combinations, then add a few risky triples by hand.", True, "Most failures need one or two interacting parameters; pairwise plus targeted higher-strength cases is the efficient mix."),
+                ("The story says usernames can be 'up to 50 characters', so before writing boundary tests I asked whether 50 is allowed and how accented letters are counted.", True, "BVA is only as good as the boundary. 'Up to' and character counting decide which values sit on the edge, so clarify before testing."),
             ],
             "challenge": {
                 "id": "ch-core-toolkit", "title": "The 400-Row Spreadsheet", "fig": "core-toolkit",
@@ -79,6 +90,16 @@ PACK = {
                      "Treating diff size as a proxy for risk in money or data paths.",
                      "Building the risk list once at kickoff and never revisiting it.",
                      "Treating 'all planned tests passed' as a release recommendation."],
+            "example": {
+                "title": "Scoring six risks and choosing the order",
+                "setup": "Shopwell, a pharmacy delivery app, ships in five days with one tester, so about 40 testing hours. The release has six changes: prescription refill logic (340 lines, two incidents last year), a payment SDK upgrade, address autocomplete, a promo banner, order history pagination and dark mode. The team scores likelihood and impact from 1 to 5.",
+                "steps": ["Score likelihood from evidence: refills 4 (big change, incident history), payment SDK 3, address autocomplete 3 (new vendor), pagination 2, promo banner 2, dark mode 2. Score impact from harm: refills 5 (wrong medication quantity), payment 4, address 3, pagination 2, promo 2, dark mode 1.",
+                          "Multiply to open the discussion: refills 20, payment 12, address 9, pagination 4, promo 4, dark mode 2. Treat the numbers as a first sort, not a measurement.",
+                          "Adjust with data and judgment. Support says a wrong address means a failed delivery costing $25, on about 400 orders a day, and it fails silently, while a payment error is loud. Address impact goes to 4 (score 12) and moves ahead of payment.",
+                          "Split the 40 hours by risk: refills 16 (decision tables on refill intervals, date boundaries, an independent dosage oracle), address 9, payment 9, pagination and promo 4 in one exploratory session, dark mode 2 for a smoke check.",
+                          "Write the residual risk down: dark mode only smoke-checked, pagination and promo explored for one session, payment covered by tests plus a new alert on failed charges. The product owner accepts it in writing before release."],
+                "result": "The order became refills, address, payment, then the rest, and the release report lists what was tested deeply, lightly and not at all. Scores start the conversation; silent failures and real costs finish it.",
+            },
             "cases": ["knight", "tsb"],
             "cards": [
                 ("What two factors define a risk's level in CTFL v4?", "Likelihood (probability of occurrence) and impact (the harm if it occurs). Calculated as likelihood times impact, or read from a risk matrix.", "CTFL section 5.2.1."),
@@ -92,6 +113,7 @@ PACK = {
                 ("We scored every risk 1 to 5 for likelihood and impact, multiplied them, and test strictly in score order down to 12.", False, "Multiplied ordinal scores give false precision. Use scores to open the discussion, then adjust with data and judgment."),
                 ("Refunds changed in only 20 lines, but I moved them to the top of the risk list.", True, "Impact and history matter more than diff size. Small changes in money paths deserve deep testing."),
                 ("We accepted the risk on the admin export, told the product owner in writing, and added an alert for export failures.", True, "Explicit acceptance with an owner and a monitor is a legitimate risk response, not a gap."),
+                ("The new payout logic ships behind a feature flag at 1% of users, so I rated it low risk and skipped testing it until the rollout widens.", False, "A flag limits exposure, not likelihood. One percent of users can still lose money, and flags often get turned up without anyone retesting."),
             ],
             "challenge": {
                 "id": "ch-core-risk", "title": "Ten Changes, Eight Days", "fig": "core-risk",
@@ -127,6 +149,16 @@ PACK = {
                      "Writing charters so broad that any activity would satisfy them.",
                      "Treating session metrics as productivity targets for individual testers.",
                      "Treating an AI agent's walkthrough as a substitute for human judgment of value."],
+            "example": {
+                "title": "One charter, one session sheet, one debrief",
+                "setup": "Tidepool, a recipe app, adds a feature that scales a recipe from 1 to 100 servings and switches between metric and imperial units. Nobody has written rules for rounding. A tester has a 90-minute session this afternoon and a 10-minute debrief with the lead tomorrow morning.",
+                "steps": ["Write the charter: explore serving scaling with fractional amounts, unit switches and very large servings to discover how ingredient quantities are rounded and displayed. It targets the Data and Operations parts of SFDIPOT.",
+                          "Run the session and keep the sheet: start 14:00, areas covered (1, 3, 7 and 100 servings; cups, grams, teaspoons; switching units after scaling), notes, bugs and issues as they appear.",
+                          "Record the TBS split of the 90 minutes: 18 minutes of setup (the seeded test recipes were missing and had to be reloaded), 27 minutes of bug investigation and reporting, 45 minutes of test design and execution. That is 20%, 30% and 50%.",
+                          "Log the findings: three bugs (one third of a cup times 3 shows 0.99 cups; 100 servings shows '100 pinches of salt'; switching units resets the serving count) and two issues (no rounding rule exists; test data reseeding is manual).",
+                          "Debrief with PROOF: past (charter done), results (three bugs), obstacles (18 minutes lost to data), outlook (two new charters: imported recipes and very small servings), feelings (confident on metric, uneasy about imperial fractions)."],
+                "result": "The lead gets coverage, bugs and a visible cost: a fifth of the session went to setup, so fixing the seed script buys time back on every session. One cheap unit check now guards the one-third-cup rounding.",
+            },
             "cases": ["sonos"],
             "cards": [
                 ("What is Hendrickson's three-part charter template?", "Explore (a target) with (resources) to discover (information).", "Explore It!, 2013."),
@@ -140,6 +172,7 @@ PACK = {
                 ("I logged three sessions today: two charters done, one cut short because the test environment was down, and I recorded the setup time.", True, "Recording setup time and obstacles makes the cost of a broken environment visible to managers."),
                 ("Exploratory testing means no preparation: I just click around until something breaks.", False, "That is ad hoc testing. Exploration has a charter, a time box, notes and a debrief."),
                 ("We stopped exploring the billing module because its automated suite reached 92% coverage.", False, "Coverage measures code executed, not questions asked. Billing is exactly where surprises cost money."),
+                ("When my session kept turning up bugs outside its charter, I logged that time as opportunity work and chartered a follow-up session instead of drifting.", True, "Session sheets separate on-charter from opportunity time. A new charter keeps the coverage claim honest and still follows the bugs."),
             ],
             "challenge": {
                 "id": "ch-core-explore", "title": "No Test Cases, No Proof?", "fig": "core-explore",
@@ -175,6 +208,16 @@ PACK = {
                      "Bundling several unrelated failures into one report.",
                      "Treating 'cannot reproduce' as the end of the investigation.",
                      "Letting a backlog of hundreds of untriaged bugs grow unchallenged."],
+            "example": {
+                "title": "Rewriting a weak crash report",
+                "setup": "Bookwise, an e-book library app, gets this report: 'App crashes sometimes on download. Please fix ASAP!!' Severity: critical. No steps, no device, no logs. Developers have bounced it as 'cannot reproduce'. The release is in two weeks and the app sees about 30,000 Android downloads a day.",
+                "steps": ["Replicate: try 20 downloads on three devices. The app crashes on 6 of 20 attempts on Android and none on iOS. Isolate: every crash involves a book over 200 MB on a phone with less than 1 GB free.",
+                          "Maximize: with a 300 MB book and 500 MB free, the crash also leaves a partial file, and the library shows the book as downloaded but it will not open. Generalize: the same on Android 13 and 14, for any book larger than half the free space.",
+                          "Externalize with data: analytics show about 4% of Android users have under 1 GB free, so roughly 1,200 of the 30,000 daily downloads are exposed. The workaround is deleting and downloading again, which most users will not guess.",
+                          "Rewrite the title consequence first: 'Android: downloading a book larger than half the free storage crashes the app and leaves a book that will not open'. Add numbered steps, expected and actual results, device list, logs and a 20-second recording.",
+                          "Set severity high: a crash plus a corrupted library item, with an obscure workaround. Leave priority to product, with the 1,200-a-day estimate attached; they schedule it for this sprint, ahead of a cosmetic store-listing typo that is low severity but high priority for launch."],
+                "result": "The same failure went from bounced to scheduled because the report now shows how to trigger it and what it costs. Investigate before filing, lead with the consequence, and keep severity and priority as separate decisions.",
+            },
             "cases": ["horizon", "therac"],
             "cards": [
                 ("What does RIMGEA stand for?", "Replicate, Isolate, Maximize, Generalize, Externalize, And say it clearly and dispassionately.", "Cem Kaner, BBST Bug Advocacy."),
@@ -188,6 +231,7 @@ PACK = {
                 ("I filed one report for the five unrelated layout glitches on the settings page so the developer can fix them together.", False, "Bundled reports get half-fixed and closed. One failure per report keeps triage, status and retesting clear."),
                 ("Before filing, I spent 20 minutes checking whether the crash also happens with larger files and on Android.", True, "Maximizing and generalizing turns an odd crash into a clear, high-impact report that gets fixed."),
                 ("We rate testers partly on how many bugs they file each sprint.", False, "Bug counts reward trivial and split reports and punish prevention work. Goodhart's law applies."),
+                ("Before closing 240 bugs untouched for six months, I posted the list for a week so anyone could argue one back into the backlog.", True, "Stale backlogs hide the important reports. A time-boxed chance to object keeps the cleanup explicit instead of silent."),
             ],
             "challenge": {
                 "id": "ch-core-bugs", "title": "Closed as Won't Fix", "fig": "core-bugs",

@@ -7,6 +7,15 @@
           <article>
             <h2 class="md-h">The briefing</h2>
             <anvil-component type="RepeatingPanel" name="brief_panel" prop:item_template="QA_Mastery.Items.Para" prop:role='["md-brief"]'></anvil-component>
+            <section class="md-sec" anvil:name="example_sec">
+              <h2>Worked example</h2>
+              <div class="ex-card">
+                <h3 class="ex-title" anvil:dom-node="ex_title"></h3>
+                <p class="ex-setup" anvil:dom-node="ex_setup"></p>
+                <anvil-component type="RepeatingPanel" name="ex_panel" prop:item_template="QA_Mastery.Items.ExStep" prop:role='["ex-steps"]'></anvil-component>
+                <div class="ex-result"><b>Result</b><p anvil:dom-node="ex_result"></p></div>
+              </div>
+            </section>
             <section class="md-sec">
               <h2>What strong quality engineers do, and what they avoid</h2>
               <div class="px-dd">

@@ -30,6 +30,16 @@ PACK = {
                      "Mocking so much in unit tests that they pass while the integrated system fails.",
                      "Treating the 70/20/10 split as a rule instead of a first guess.",
                      "Accepting AI-generated end-to-end tests nobody on the team can explain."],
+            "example": {
+                "title": "Runtime and cost per test layer",
+                "setup": "Cartwheel, a meal-kit company, has 1,800 unit tests at 0.05 s each, 300 API tests at 1.5 s and 250 UI tests at 40 s. CI runs 60 times a day on runners costing $0.008 per minute. Engineers log monthly maintenance at $80 an hour: unit 6 hours, API 8, UI 30. Last quarter the layers caught 14, 9 and 3 bugs.",
+                "steps": ["Compute serial runtime per run: unit 1,800 x 0.05 = 90 s, API 300 x 1.5 = 450 s, UI 250 x 40 = 10,000 s. That is 1.5, 7.5 and about 167 minutes, so the UI layer is 95% of the compute.",
+                          "Price a working day of 60 runs: unit 90 minutes ($0.72), API 450 minutes ($3.60), UI 10,000 minutes ($80). Over 22 working days that is about $16, $79 and $1,760 a month.",
+                          "Add maintenance: unit $480, API $640, UI $2,400 a month. Total monthly cost: unit about $496, API about $719, UI about $4,160.",
+                          "Divide a quarter's cost by bugs caught: unit $1,488 / 14 = about $106 per bug, API $2,158 / 9 = about $240, UI $12,480 / 3 = about $4,160. Sharding the UI tests over 10 workers cuts wall time to about 17 minutes but not the bill.",
+                          "Move the 150 UI tests that check pricing and stock rules down to the API layer: 150 x 40 s = 100 minutes of UI time removed per run, 150 x 1.5 s = about 4 minutes of API time added. Keep 100 UI tests for real journeys."],
+                "result": "UI compute drops by about 60% and the slowest layer keeps only what it alone can check. The shape argument ends when each layer has a runtime, a bill and a bug count; push tests down until the numbers balance.",
+            },
             "cases": ["googleflaky"],
             "cards": [
                 ("Who introduced the test automation pyramid, and where?", "Mike Cohn, in Succeeding with Agile (2009); he first sketched it with Lisa Crispin around 2003 to 2004.", "Martin Fowler, TestPyramid, 2012."),
@@ -43,6 +53,7 @@ PACK = {
                 ("When an end-to-end test catches a bug, I also write the unit or integration test that would have caught it, then ask whether the e2e test still earns its place.", True, "Pushing tests down keeps feedback fast and isolated; the end-to-end test stays only if it covers something unique."),
                 ("Our goal is 1,000 Cypress UI tests by Q3, because UI tests are closest to the user.", False, "A count target on the slowest, flakiest layer builds an ice-cream cone. Target risks covered and feedback time."),
                 ("In our React app, most new tests render components with real children and a faked network, not shallow mocks.", True, "Trophy-style integration tests check what users see and survive refactors better than implementation-detail tests."),
+                ("Our pyramid looks healthy: 85% of our tests are unit tests, counting every test written in Jest.", False, "Tool is not size. Jest tests that start servers or hit a database are medium or large. Classify by resources and by what is faked."),
             ],
             "challenge": {
                 "id": "ch-aut-shape", "title": "The Four-Hour Pipeline", "fig": "aut-shape",
@@ -79,6 +90,16 @@ PACK = {
                      "Treating XPath copied from dev tools as a stable locator.",
                      "Choosing a framework on popularity before checking languages, browsers and team skills.",
                      "Letting an AI healer merge assertion changes without human review."],
+            "example": {
+                "title": "Fixing a brittle checkout test",
+                "setup": "Greenmarket's checkout test fails on 6% of CI runs. It finds the order button with the XPath //div[3]/div/button[2] and calls page.waitForTimeout(3000) four times. CI logs show the promotions API, a third-party service, answers in 3.4 s at the 95th percentile. The test takes 31 seconds.",
+                "steps": ["Diagnose both faults. A banner added last sprint shifted the div positions, so the XPath now points at the wrong button on some layouts. The fixed 3-second waits lose the race whenever promotions take longer, which happens on about 5% of calls.",
+                          "Replace the locator with page.getByRole('button', { name: 'Place order' }). Confirm it resolves to exactly one element; if the button had no accessible name, the test would fail, and that failure would be an accessibility bug to file.",
+                          "Delete all four waitForTimeout calls. Rely on Playwright's actionability checks before the click, and end with a web-first assertion: await expect(page.getByRole('status')).toHaveText('Order confirmed'), which retries until it passes or times out.",
+                          "Stub the promotions service with page.route, returning a fixed JSON discount, so the pull request test controls latency and data. Add a scheduled nightly check against the vendor's real sandbox to catch contract drift.",
+                          "Measure: 12 seconds of sleeps removed, runtime down from 31 to 17 seconds, and 0 failures in 200 CI runs, compared with about 12 failures in the previous 200."],
+                "result": "One role locator, one retrying assertion and one stub turned a 6% flake into a stable, faster test. Locate the way users do, wait on the real condition, and control what you do not own.",
+            },
             "cases": [],
             "cards": [
                 ("Which checks does Playwright run before a click?", "Visible, stable, receives events, enabled and not inert; the locator must also resolve to exactly one element.", "playwright.dev, Actionability."),
@@ -92,6 +113,7 @@ PACK = {
                 ("I replaced our CSS selectors with getByRole and getByLabel, and three tests failed because buttons had no accessible name.", True, "User-facing locators make tests sturdier and expose real accessibility defects. Those failures are findings."),
                 ("The test was flaky on CI, so I added a 3-second wait before the assertion.", False, "Fixed sleeps slow the suite and still race. Use auto-waiting actions and retrying assertions on the real condition."),
                 ("Our end-to-end tests call the real payment provider's sandbox on every pull request.", False, "Only test what you control. Mock the provider in PR runs and keep a few scheduled sandbox or contract checks."),
+                ("I approved new screenshot baselines generated on my Mac so the visual tests, which run in Linux containers on CI, have fresh images.", False, "Rendering differs by platform. Baselines must come from the CI image, or tests fail constantly or need loose thresholds that hide real changes."),
             ],
             "challenge": {
                 "id": "ch-aut-ui", "title": "Migrate or Modernize?", "fig": "aut-ui",
@@ -128,6 +150,16 @@ PACK = {
                      "Treating quarantine as a place where tests can stay forever.",
                      "Deleting flaky tests without checking for a real concurrency bug.",
                      "Letting an AI healer resolve flakiness by weakening assertions."],
+            "example": {
+                "title": "From flake rates to a quarantine decision",
+                "setup": "Skyrail's merge gate runs 400 tests. Builds go green on the first try only about 59% of the time, and developers have started merging on red. Two weeks of reruns on the same commit give per-test flip rates: 380 tests at 0.02%, 15 tests at 1% and 5 tests at 6%.",
+                "steps": ["Start with the warning arithmetic: if all 400 tests flaked at only 0.5%, a fully green run would have probability 0.995 to the power 400, about 13%. Small rates compound fast.",
+                          "Compute the real suite: 0.9998^380 x 0.99^15 x 0.94^5 = 0.927 x 0.860 x 0.734 = about 0.585. So 41% of builds fail with no code defect, which matches what developers see.",
+                          "Quarantine the 5 worst tests: they leave the merge gate, keep running in a separate job, and each gets an owner and a ten-day deadline. First-time green rises to 0.927 x 0.860 = about 80%.",
+                          "Fix or quarantine the 15 tests at 1% next; green then rises to about 93%. Set a budget: 95% green across 400 tests needs an average flake rate of 1 minus 0.95^(1/400), about 0.013% per test.",
+                          "Investigate the 5 before blaming them: three are async waits in the test, one shares an account with another test, and one is a real race in the seat-hold code. That one becomes a product bug, not a test fix."],
+                "result": "Twenty tests caused almost all the red, and one of them was hiding a production race. Measure flip rates, quarantine with owners while still running the tests, and treat every flake as a possible bug until proven otherwise.",
+            },
             "cases": ["googleflaky"],
             "cards": [
                 ("How does Google define a flaky test result?", "A test that shows both a passing and a failing result with the same code.", "Google Testing Blog, 2016."),
@@ -141,6 +173,7 @@ PACK = {
                 ("We turned on three retries in CI and the pipeline is green again, so the flaky test problem is solved.", False, "Retries hide the signal, including real race conditions. Report flaky results separately and fix or quarantine with an owner."),
                 ("A test failed once in 200 runs; I traced it to a race in our cache code and filed a product bug, not a test bug.", True, "Flakiness can be a real defect. In Luo's study, most fixes that changed the code under test fixed real bugs."),
                 ("New tests run 50 times in a loop on CI before they can join the merge-blocking suite.", True, "Most flaky tests are flaky from day one (78% in Luo's study), so burn-in catches them when they are cheapest to fix."),
+                ("I quarantined the checkout test with an owner and a deadline, and since it no longer blocks merges we stopped running it until the fix lands.", False, "Quarantined tests should keep running outside the gate. Otherwise you lose the data showing whether the fix worked or a real bug is present."),
             ],
             "challenge": {
                 "id": "ch-aut-flaky", "title": "Green After Three Tries", "fig": "aut-flaky",
@@ -177,6 +210,16 @@ PACK = {
                      "Sharing one 'test_user_1' account across parallel tests.",
                      "Treating stubs as truth without contract tests or real sandbox checks.",
                      "Blaming flaky code when the shared staging environment is the cause."],
+            "example": {
+                "title": "A Pact consumer test, step by step",
+                "setup": "Mintleaf, a budgeting app, has a mobile backend (the consumer) that calls the Accounts service (the provider) at GET /accounts/42. Last month the provider renamed the field balance to currentBalance, and the app showed blank balances for three hours. The teams agree to add a consumer-driven contract with Pact and a Pact Broker.",
+                "steps": ["Write the consumer test: given the provider state 'account 42 exists with balance 120.50', upon GET /accounts/42, expect 200 with id, balance and currency. Use type matchers, so the values may vary but the field names and types must match.",
+                          "Run it against the Pact mock server. The consumer's real client code parses the response and the test passes, writing a pact file with one interaction. Publish it to the broker tagged with the consumer's git commit and branch.",
+                          "Verify on the provider side: the Accounts pipeline fetches pacts for consumer versions on main and in production, runs a state handler that creates account 42, replays the request against the real service and compares the response.",
+                          "Replay last month's mistake on a branch: renaming balance makes verification fail with the balance key missing from the response, and the provider's pull request is blocked before merge, not discovered by users.",
+                          "Gate the release: before deploying, the provider runs can-i-deploy for its version to production. It exits non-zero until a verified pact exists for every consumer version already there, and 0 once the field is restored."],
+                "result": "The rename that caused a three-hour outage now fails a pull request in minutes. Because the pact holds only the three fields the app uses, the provider stays free to change everything else.",
+            },
             "cases": ["tsb", "healthcaregov"],
             "cards": [
                 ("What does Testcontainers provide?", "Throwaway, lightweight instances of real dependencies, such as databases, message brokers and browsers, created when tests run and removed afterwards.", "testcontainers.com"),
@@ -190,6 +233,7 @@ PACK = {
                 ("We copy last night's production database into staging and mask the email column, so the data is anonymous.", False, "Masking one field is pseudonymisation at best; the rest can re-identify people. It is still personal data under GDPR."),
                 ("Our pipeline runs can-i-deploy before every release and blocks if the provider has not verified the consumer's latest pact.", True, "That is the point of contract testing: integration safety checked per version without a shared end-to-end environment."),
                 ("Each test creates its own customer with a unique ID through the API instead of using the shared test account.", True, "Per-test data removes order dependency and collisions in parallel runs, a leading cause of flakiness."),
+                ("We asked the consumer team to write Pact expectations for every field the provider returns, so the contract is complete.", False, "Contracts should hold only what the consumer uses. Asserting every field freezes the provider and causes failures for changes nobody depends on."),
             ],
             "challenge": {
                 "id": "ch-aut-data", "title": "Staging Is Always Broken", "fig": "aut-data",

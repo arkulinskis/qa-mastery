@@ -28,19 +28,21 @@ SEO = {
   "flaky tests",
   "AI in software testing",
   "QA lead training",
-  "exploratory testing course"
+  "exploratory testing course",
+  "ML model testing course",
+  "API testing course"
  ],
  "type": "Service",
  "category": "EducationalApplication",
  "audience": "Manual and exploratory testers, automation engineers and SDETs, developers who own quality, people testing AI features, and QA leads stepping up to Head of Quality",
  "about": [
-  "QA Mastery is a free training and certification site for software testers and quality engineers in the AI era. Eight programs (Quality Foundations, Test Automation Engineering, AI-Assisted Testing, Testing LLM and AI Products, Quality in Delivery and Production, Performance Security and Accessibility, Quality Leadership, High-Stakes and Regulated Quality) take you from your first bug report to testing LLM agents and leading a quality organisation. Every testing basic fits in one module; the rest is advanced and current.",
-  "Each module has a short, sourced briefing, spaced-repetition drills, 'Green or red?' judgement calls and a written scenario with real numbers, scored on a rubric. In-browser labs cover test suite shape, flaky tests and retries, mutation testing, eval set sizes and capture-recapture bug estimates; 24 case files cover failures from Therac-25 and Knight Capital to CrowdStrike 2024 and AI chatbots that invented policies. The Bug Report Clinic marks bug reports and test plans with sourced, rule-based notes. Final exams issue certificates with public verification codes. QA Mastery is its own authority, not an accredited body, and the certificates say so."
+  "QA Mastery is a free training and certification site for software testers and quality engineers in the AI era. Ten programs (Quality Foundations, Test Automation Engineering, AI-Assisted Testing, Testing LLM and AI Products, Quality in Delivery and Production, Performance Security and Accessibility, Quality Leadership, High-Stakes and Regulated Quality, Data and ML Model Quality, Testing Specialist Systems) take you from your first bug report to testing LLM agents, ML models, APIs, embedded devices and games, and leading a quality organisation. Every testing basic fits in one module; the rest is advanced and current.",
+  "Each module has a short, sourced briefing, a step-by-step worked example, spaced-repetition drills, 'Green or red?' judgement calls and a written scenario with real numbers, scored on a rubric. In-browser labs cover test suite shape, flaky tests and retries, mutation testing, eval set sizes and capture-recapture bug estimates; 29 case files cover failures from Therac-25 and Knight Capital to CrowdStrike 2024 and AI chatbots that invented policies. The Bug Report Clinic marks bug reports and test plans with sourced, rule-based notes. Final exams issue certificates with public verification codes. QA Mastery is its own authority, not an accredited body, and the certificates say so."
  ],
  "features": [
-  "Eight programs, 32 modules, 288 drills and 40 challenges",
+  "Ten programs, 40 modules with worked examples, 400 drills and 50 challenges",
   "Labs: suite shape, flaky suite simulator, mutant hunt, eval set sizer, bug census",
-  "24 sourced case files on software and AI failures",
+  "29 sourced case files on software and AI failures",
   "Bug Report Clinic: rule-based margin notes on bug reports and risk-based test plans",
   "Bug Sense Check and timed mock senior QA interviews",
   "Certificates with public verification codes, and the Quality Architect credential"
@@ -56,7 +58,7 @@ SEO = {
   ],
   [
    "What does it teach?",
-   "Test techniques, risk-based and exploratory testing, bug advocacy, test automation and flaky tests, contract testing, AI-assisted testing, evals, LLM judges, RAG and agent testing, prompt injection, CI and progressive delivery, observability, chaos engineering, performance, security, accessibility, quality metrics, building a quality org and regulated software."
+   "Test techniques, risk-based and exploratory testing, bug advocacy, test automation and flaky tests, contract testing, AI-assisted testing, evals, LLM judges, RAG and agent testing, prompt injection, CI and progressive delivery, observability, chaos engineering, performance, security, accessibility, quality metrics, building a quality org, regulated software, data pipeline and ML model testing, API testing, property-based testing and fuzzing, embedded and game testing."
   ],
   [
    "Can I try it before signing up?",
@@ -64,7 +66,7 @@ SEO = {
   ]
  ],
  "site": "https://qa-mastery.anvil.app",
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#f1f6f1",

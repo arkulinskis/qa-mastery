@@ -46,7 +46,7 @@
     ok($('.lp-hero .bbd-spec[href="#module/llm-redteam"]'), 'landing: the specimen tray turns all twelve bugs green, each links to its module');
     ok($('#watch .ytf-cover[data-yt-film="IpJGW0sR5jI"] img') && !$('#watch iframe'), 'landing: Watch section with a local cover, nothing loaded from YouTube before the press');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
-    ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 8 programs, 5 labs and 3 case files from the server');
+    ok($$('.px-pcard').length === 10 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 10 programs, 5 labs and 3 case files from the server');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: running tests vs owning quality table and Privacy & Terms link');
     ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#check,#tracks,#labs,#library,#cases', 'header: visitors get the Bug Sense Check, Programs, Labs, Library, Cases');
 
@@ -74,7 +74,7 @@
     // ---- dashboard
     await page('#home', () => $$('.hm-track').length >= 7, 'home');
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
-    ok($$('.hm-track').length === 8, 'dashboard lists the 8 programs');
+    ok($$('.hm-track').length === 10, 'dashboard lists the 10 programs');
     ok($('.hm-next a[href="#module/core-toolkit"]'), 'dashboard suggests the first module');
     ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
     ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
@@ -130,7 +130,7 @@
     await page('#study/review', () => vis($('.ui-empty')) || vis($('.px-card')), 'review');
     ok(/Nothing due/.test(text()), 'nothing due right after learning');
     await page('#tracks', () => $$('.px-pcard').length >= 7, 'programs');
-    ok($$('.px-pcard').length === 8 && $('.tr-fellow'), 'programs catalogue shows 8 programs and Quality Architect');
+    ok($$('.px-pcard').length === 10 && $('.tr-fellow'), 'programs catalogue shows 10 programs and Quality Architect');
     await page('#tracks/core', () => $$('.tr-mod').length >= 5, 'one program');
     ok($$('.tr-mod').length === 5 && /Complete/.test($('.tr-mods').textContent), 'program page lists 4 modules + the examination, with progress');
     await page('#exam/core', () => $$('.ex-paper').some(vis), 'examination');

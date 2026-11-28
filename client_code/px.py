@@ -19,7 +19,7 @@ APP_NAME = "QA Mastery"
 INSTITUTE = "QA Mastery"
 
 TRACK_FIG = {"core": "core", "aut": "aut", "aia": "aia", "llm": "llm", "ops": "ops", "nfr": "nfr", "lead": "lead",
-             "reg": "reg", "fellow": "director"}
+             "reg": "reg", "dat": "dat", "sys": "sys", "fellow": "director"}
 
 
 def today():

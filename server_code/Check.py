@@ -70,7 +70,8 @@ def result_public(row):
     """A saved result for anyone with its code: no user fields."""
     score, by_track, missed = int(row["score"] or 0), dict(row["by_track"] or {}), list(row["missed"] or [])
     tracks = []
-    for t in K.TRACKS:
+    checked = {K.ITEMS[i]["track"] for i in ITEM_IDS}   # the radar shows the programs the 16 statements come from
+    for t in [t for t in K.TRACKS if t["id"] in checked]:
         tracks.append({"id": t["id"], "code": t["code"], "title": t["title"], "score": int(by_track.get(t["id"], 0)), "of": 2})
     gaps, seen = [], set()
     for iid in missed:

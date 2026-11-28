@@ -30,6 +30,16 @@ PACK = {
                      "Averaging per-server percentiles instead of merging histograms.",
                      "Running a closed-model test through a stall and trusting the reported tail.",
                      "Treating a 30-minute run as evidence that there are no memory leaks."],
+            "example": {
+                "title": "Reading a latency histogram, sizing with Little's law",
+                "setup": "Harrow Bikes ran a 30-minute open-model load test on its order API at 200 requests per second, and the tool's summary shows an average of about 150 ms. The SLO is p95 under 400 ms and p99 under 1 second. The team also needs a worker count for a forecast peak of 500 requests per second.",
+                "steps": ["Read the merged histogram, not the average: 360,000 requests; 70 percent under 100 ms, 25 percent from 100 to 300 ms, 4 percent from 300 ms to 1 second, and 1 percent from 1 to 4 seconds.",
+                          "Count to the percentiles. p50 is request 180,000, inside the under-100 ms bucket. p95 is request 342,000, where the first two buckets end, so about 300 ms. p99 is request 356,400, the top of the third bucket, so about 1 second.",
+                          "Compare with the SLO: p95 near 300 ms passes, p99 sits right on the 1-second line, and 3,600 requests took over a second. The 150 ms average hides that one user in a hundred waits 1 to 4 seconds.",
+                          "Apply Little's law, L = arrival rate x time in system: 500 requests per second x 0.15 seconds = 75 requests in flight on average. If the tail grows under peak load and mean time doubles to 0.30 seconds, that becomes 150.",
+                          "Size for the bad case: 150 in flight at a 75 percent utilization target needs 150 / 0.75 = 200 workers, so 4 pods of 50. Confirm with an arrival-rate test at 500 requests per second that p99 stays under 1 second."],
+                "result": "The 150 ms average would have signed off a service whose p99 sits on the SLO line. The lesson: read percentiles from merged histograms, and size capacity with Little's law on realistic, not best-case, response times, then prove it with an open-model test.",
+            },
             "cases": ["healthcaregov", "cloudflare19"],
             "cards": [
                 ("Name the six k6 test types.", "Smoke, average-load, stress, soak, spike and breakpoint.", "Grafana k6 docs."),
@@ -43,6 +53,7 @@ PACK = {
                 ("Our load test ran 200 virtual users in a constant-vus loop and reported a p99 of 320 ms even during the database failover.", False, "A closed model stops sending during stalls. Classic coordinated omission: use an arrival-rate executor and recheck."),
                 ("We merge raw histograms from all load generators and never average each server's p99.", True, "Percentiles do not average. Merged histograms give a real distribution."),
                 ("The release passed because average latency under load was 40 ms better than last month.", False, "An average can improve while the tail gets worse. Check p95, p99 and errors against thresholds."),
+                ("Our pipeline performance test fails the build if p95 regresses more than 10 percent against last week's baseline, even when it is still under the SLO.", True, "A relative threshold catches the regression while there is still headroom. Waiting for the SLO to break means finding out under real load."),
             ],
             "challenge": {
                 "id": "ch-nfr-perf", "title": "Black Friday Readiness", "fig": "nfr-perf",
@@ -78,6 +89,16 @@ PACK = {
                      "Treating a clean SCA scan as proof there is no supply-chain risk.",
                      "Relying on DAST to find business-logic and access-control flaws.",
                      "Letting new dependencies, including AI-suggested ones, merge without review or pinning."],
+            "example": {
+                "title": "STRIDE on a password reset, turned into tests",
+                "setup": "Fenwick Learning is adding password reset: a user enters an email, receives a link with a token, sets a new password, and all sessions sign out. Before the stories are estimated, the tester books one hour with the developer and product owner to threat model the flow with STRIDE and leave with test cases.",
+                "steps": ["Draw the flow in 10 minutes: browser, reset API, token table, email provider, session store. Mark trust boundaries between browser and API and between API and the email provider. That answers the first question: what are we working on?",
+                          "Walk STRIDE over each element. Spoofing: guessable or reusable tokens. Tampering: editing the user ID in the reset request. Repudiation: no record of resets. Information disclosure: different replies for known and unknown emails. Denial of service: reset-email floods. Elevation: resetting an admin.",
+                          "Turn threats into expected results. Token has at least 128 random bits, is single use and expires in 30 minutes; a second use fails. Replaying the request with another user's ID fails. Known and unknown emails get the identical message.",
+                          "Add the rest: more than 5 requests per email per hour are throttled; each reset writes an audit entry with user, time and IP; every old session is invalid afterwards; the token never appears in logs or referrer headers.",
+                          "Automate 8 of them in the API suite in CI (token reuse, expiry with a mocked clock, cross-user ID, enumeration message, throttle, audit entry, session invalidation, token in logs) and put timing differences and email content into a manual exploratory charter."],
+                "result": "One hour produced 10 concrete security tests before any code existed, and the cross-user ID test failed on the first build. The lesson: STRIDE turns 'make it secure' into checkable expected results; finish by asking the fourth question, did we do a good enough job?",
+            },
             "cases": ["xz"],
             "cards": [
                 ("What are the two new or expanded categories in OWASP Top 10 2025?", "A03 Software Supply Chain Failures (expanding Vulnerable and Outdated Components) and the new A10 Mishandling of Exceptional Conditions.", "OWASP Top 10:2025."),
@@ -91,6 +112,7 @@ PACK = {
                 ("Our SCA scan is clean, so this release carries no supply-chain risk.", False, "SCA only knows published advisories. xz shipped in a legitimate release with no CVE until disclosure."),
                 ("For every new endpoint, an automated test replays user A's requests with user B's record IDs and expects a 403 or 404.", True, "Cheap, high-yield coverage for broken access control, the top risk in OWASP's 2021 and 2025 lists."),
                 ("After a dependency bump, logins got half a second slower; I filed it as low-priority performance noise and moved on.", False, "Unexplained changes after a dependency update deserve investigation. That exact symptom exposed the xz backdoor."),
+                ("For security testing we cloned the production database, real customer emails and password hashes included, into staging because synthetic data misses real edge cases.", False, "That copies personal data and hashes into a weaker environment, a breach risk in itself. Mask or synthesize data, then seed the edge cases deliberately."),
             ],
             "challenge": {
                 "id": "ch-nfr-sec", "title": "The Dependency Drill", "fig": "nfr-sec",
@@ -126,6 +148,16 @@ PACK = {
                      "Relying on an overlay widget instead of fixing the underlying code.",
                      "Testing a screen reader only with the browser and settings the developer happens to use.",
                      "Leaving accessibility to a final audit after the design is already built."],
+            "example": {
+                "title": "Keyboard and screen reader pass on a sign-up form",
+                "setup": "Ostara Bank's new sign-up form has six fields (name, email, date of birth, password, phone, terms checkbox), a custom country dropdown, inline errors and a Create account button. axe-core reports zero violations. Before release, a tester spends 45 minutes on a manual pass with the keyboard, NVDA on Windows and VoiceOver on an iPhone.",
+                "steps": ["Keyboard only, mouse unplugged: Tab follows the visual order, but the custom country dropdown will not open with Enter, Space or the arrow keys. That fails 2.1.1 Keyboard (A) and blocks the whole journey, so it is filed as a blocker.",
+                          "Watch focus while tabbing: the Create account button's focus ring is hidden under a sticky cookie banner. That fails 2.4.11 Focus Not Obscured (Minimum, AA), one of the criteria new in WCAG 2.2.",
+                          "Submit the empty form with NVDA and Firefox: errors appear in red above the fields, NVDA says nothing and none names its field. Fix with an error summary that takes focus and links each field, per 3.3.1 Error Identification (A), or a 4.1.3 Status Messages (AA) announcement.",
+                          "Listen to each field: date of birth is three unlabeled boxes read as 'edit text', failing 1.3.1 Info and Relationships and 4.1.2 Name, Role, Value (both A). The password field blocks paste, which W3C's guidance says fails 3.3.8 Accessible Authentication (Minimum).",
+                          "Swipe through with VoiceOver: the terms checkbox is a styled 16 by 16 pixel div read only as 'terms', with no role or state, and below the 24 by 24 CSS pixel minimum of 2.5.8 with no spacing exception. Rebuild it as a native checkbox with a clickable label."],
+                "result": "axe found nothing; 45 minutes by hand found six failures, two of them blockers (the dropdown and the silent errors). The lesson: automate the detectable half, then do a keyboard pass and at least two screen readers on every new form before release.",
+            },
             "cases": [],
             "cards": [
                 ("Which success criterion did WCAG 2.2 remove?", "4.1.1 Parsing.", "W3C WCAG 2.2."),
@@ -139,6 +171,7 @@ PACK = {
                 ("axe reports zero violations on every page, so we can declare WCAG 2.2 AA conformance in our accessibility statement.", False, "Automation finds roughly half of issues by volume. Conformance needs manual keyboard, screen reader and content review."),
                 ("I file a missing visible focus indicator as high severity even though no user has complained yet.", True, "Keyboard users often leave rather than complain. Focus visibility blocks whole journeys."),
                 ("We bought an accessibility overlay so we do not need to fix the checkout form before our EU launch.", False, "Overlays do not fix the underlying code; the FTC fined accessiBe $1 million over compliance claims."),
+                ("Before release I test checkout at 200 percent zoom and in a 320 CSS pixel wide viewport, and file any horizontal scrolling as a bug.", True, "Low-vision users zoom, scanners rarely judge reflow, and 1.4.10 Reflow (AA) expects content to work at that width. Checkout is where failure costs most."),
             ],
             "challenge": {
                 "id": "ch-nfr-a11y", "title": "The Regulator's Letter", "fig": "nfr-a11y",
@@ -174,6 +207,16 @@ PACK = {
                      "Concatenating translated fragments to build sentences with variables.",
                      "Treating an emulator pass as evidence of performance or battery behavior.",
                      "Treating a target SDK bump as a build change that needs no regression testing."],
+            "example": {
+                "title": "Device matrix from analytics plus pseudo-locales",
+                "setup": "Brisa, a meal-planning app with 300,000 monthly users, has 8 real devices and 2 hours of device-cloud time per release. The last 90 days of analytics show 64 percent Android and 36 percent iOS sessions across 410 device models. German and Arabic versions launch next quarter.",
+                "steps": ["Rank by your own session share, not sales: the top 12 Android models cover 41 percent of Android sessions, Android 14 and 15 make up 68 percent, and 22 percent run on phones with 4 GB of RAM or less. On iOS, six iPhone models cover 74 percent.",
+                          "Fill the 8 real devices by risk: 3 popular mid-range Android phones on different OEM skins, 1 low-memory Android on the oldest supported version, 1 small-screen Android, 2 iPhones (newest and oldest supported iOS) and 1 tablet.",
+                          "Spend the 2 cloud hours on breadth: 30 long-tail models at 4 minutes each for install, launch, login and one plan-creation flow, which is 120 minutes. Emulators run the full functional suite on every change; real devices cover performance, camera and notifications per release.",
+                          "Run the UI suite in the English (XA) pseudolocale: 37 strings stay unaccented, so they are hardcoded, and 14 labels truncate once XA expands them, including the Add to shopping list button, a warning for German.",
+                          "Run it in AR (XB): three screens stay left-aligned because their layouts hard-code left and right instead of start and end, and an ingredient count is concatenated. Replace it with one ICU plural message, since Arabic needs six CLDR plural forms."],
+                "result": "Eight devices and two cloud hours now cover the sessions that matter, and pseudo-locale runs found 51 string problems before any translator was paid. The lesson: build coverage from your own analytics, write down the gaps you accept, and let pseudo-localization catch i18n bugs early.",
+            },
             "cases": ["sonos"],
             "cards": [
                 ("What does Android's English (XA) pseudolocale do?", "Adds accents, expands text and brackets each message to expose hardcoded strings, truncation and concatenation.", "Android developer docs."),
@@ -187,6 +230,7 @@ PACK = {
                 ("Our device matrix is the ten best-selling phones worldwide this year.", False, "Your users are not the world. Use your own analytics and add low-end and old-OS edge cases."),
                 ("Every build runs the UI suite once in a pseudo-locale with text expansion and once in right-to-left mode.", True, "Cheap, automatic detection of truncation, hardcoded strings and mirroring bugs before translators see them."),
                 ("We build 'You have ' + count + ' items' from three translated strings so translators have less to do.", False, "Concatenation breaks word order and plurals. Use one ICU message with plural rules."),
+                ("Our crash-free rate is 99.8 percent across all users, so the new release is stable on every device we support.", False, "An overall figure hides segments: 99.8 percent overall can mean 97 percent on low-memory phones. Break crash rates down by device, OS and app version."),
             ],
             "challenge": {
                 "id": "ch-nfr-mobile", "title": "Five Markets, Ten Weeks", "fig": "nfr-mobile",

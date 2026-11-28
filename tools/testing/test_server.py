@@ -147,21 +147,22 @@ assert len(T.credentials.search()) == n_creds, "reloading replaces the demo inst
 assert call("get_credential", M["DemoData"].FELLOW_CODE)["title"] == "Quality Architect"
 
 # ---------------------------------------------------------------------------------- curriculum (public)
-assert len(K.TRACKS) == 8 and len(K.MODULES) == 32
+assert len(K.TRACKS) == 10 and len(K.MODULES) == 40
 for mid, m in K.MODULES.items():
-    assert len(m["cards"]) >= 5 and len(m["calls"]) == 3 and len(m["challenge"]["rubric"]) >= 4, mid
+    assert len(m["cards"]) >= 5 and len(m["calls"]) == 4 and len(m["challenge"]["rubric"]) >= 4, mid
+    assert len(m["example"]["steps"]) >= 4 and m["example"]["result"], mid
     assert all(c in M["content_cases"].CASE_BY_ID for c in m["cases"]), mid
     assert m["fig"] and m["challenge"]["fig"] and len(m["sources"]) >= 2, mid
     assert not m.get("lab") or m["lab"] in M["Labs"].LAB_BY_ID, mid
 for t in K.TRACKS:
     assert len(t["capstone"]["rubric"]) >= 4 and t["fig"]
-assert len(set(K.CHALLENGES)) == 32 + 8
-assert len(K.ITEMS) == 32 * 9
+assert len(set(K.CHALLENGES)) == 40 + 10
+assert len(K.ITEMS) == 40 * 10
 FIRST_LIB = M["content_library"].RESOURCES[0][0]
-# Bug Sense Check: 16 statements, one green and one red per program
+# Bug Sense Check: 16 statements, one green and one red per core program (the first eight)
 CK = M["Check"]
 assert len(CK.ITEM_IDS) == 16 and len(set(CK.ITEM_IDS)) == 16
-for t in K.TRACKS:
+for t in K.TRACKS[:8]:
     mine_items = [K.ITEMS[i] for i in CK.ITEM_IDS if K.ITEMS[i]["track"] == t["id"]]
     assert len(mine_items) == 2 and {bool(i["sound"]) for i in mine_items} == {True, False}, t["id"]
 # Bug Report Clinic: the weak drafts grade D, the model answers A or B
@@ -180,7 +181,7 @@ for lab in M["Labs"].LABS:
     assert K.MODULES[lab["module"]].get("lab") == lab["id"], lab["id"]
 as_user(None)
 cat = call("get_catalog")
-assert len(cat["tracks"]) == 8 and "status" not in cat["tracks"][0] and cat["totals"]["items"] == len(K.ITEMS)
+assert len(cat["tracks"]) == 10 and "status" not in cat["tracks"][0] and cat["totals"]["items"] == len(K.ITEMS)
 tr = ok(call("get_track", "aut"))["track"]
 assert tr["code"] == "AUT" and len(tr["modules"]) == 4 and "status" not in tr
 bad(call("get_track", "nope"))
@@ -206,7 +207,7 @@ assert nf["found"] is False
 as_user(ana)
 today = dt.date.today().isoformat()
 d = call("get_dashboard", today)
-assert d["due"] == 0 and d["next"]["id"] == "core-toolkit" and d["me"]["rank"]["rank"] == "Bug Spotter" and len(d["tracks"]) == 8
+assert d["due"] == 0 and d["next"]["id"] == "core-toolkit" and d["me"]["rank"]["rank"] == "Bug Spotter" and len(d["tracks"]) == 10
 assert len(d["honour"]) >= 1 and d["case"]["id"]
 st = ok(call("get_study", "core-toolkit", today))
 assert len(st["items"]) == len(K.module_items("core-toolkit")) and all(i["box"] is None for i in st["items"])
@@ -326,7 +327,7 @@ for t in K.TRACKS:
     assert any(t["id"] in r[6] for r in LIB.RESOURCES), "every program has reading: " + t["id"]
 as_user(None)
 lib = call("get_library")
-assert lib["items"] and lib["saved"] == [] and not lib["signed_in"] and len(lib["tracks"]) == 8
+assert lib["items"] and lib["saved"] == [] and not lib["signed_in"] and len(lib["tracks"]) == 10
 as_user(ana)
 assert ok(call("toggle_bookmark", FIRST_LIB))["saved"] is True
 assert call("get_library")["saved"] == [FIRST_LIB]
@@ -359,7 +360,7 @@ bad(call("save_plan", "tester", 7, "ai"))
 bad(call("save_plan", "tester", 5, "fame"))
 pl = ok(call("save_plan", "tester", 5, "ai", today))
 sch = pl["schedule"]
-assert pl["plan"]["goal"] == "ai" and sch["total_steps"] == 32 + 8 and sch["done_steps"] == 0 and sch["weeks"][0]["current"]
+assert pl["plan"]["goal"] == "ai" and sch["total_steps"] == 40 + 10 and sch["done_steps"] == 0 and sch["weeks"][0]["current"]
 assert sch["weeks"][0]["steps"][0]["id"] == "core-toolkit" and sch["next"]["id"] == "core-toolkit"
 assert all(w["minutes"] <= 5 * 60 or len(w["steps"]) == 1 for w in sch["weeks"]), "weeks fit the hours"
 assert sch["warmup"], "warm-up resources for the background"

@@ -29,6 +29,16 @@ PACK = {
                      "Treating shift-left and shift-right as a choice instead of one feedback loop.",
                      "Treating every quality characteristic as equally critical.",
                      "Treating AI features as outside the test strategy because 'the model team owns it'."],
+            "example": {
+                "title": "A one-page test strategy for a booking app",
+                "setup": "Mendip Health is building a clinic booking app: 6 engineers, 1 tester, a web front end, a mobile app, integrations with two clinic calendar systems and SMS reminders. It launches to 40 clinics in 12 weeks. The product owner asks the tester for a test strategy and expects a long document.",
+                "steps": ["Context and harm in two lines: missed appointments and double bookings cost clinics money and trust; no clinical decisions are made. Top risks, ranked: double bookings from calendar sync, wrong times around time zones and daylight saving, missed reminders, cross-clinic data leaks.",
+                          "Pick four ISO/IEC 25010 characteristics with a signal each: functional suitability (zero double bookings in sync tests and production), reliability (booking SLO of 99.5 percent), security (no cross-clinic access in authorization tests), interaction capability (booking under 2 minutes in usability sessions).",
+                          "Approach per level: developers unit test slot logic with boundary cases at midnight and daylight saving changes; contract tests run against both calendar APIs; 8 end-to-end journeys run in CI; one exploratory charter per sprint targets sync; a synthetic booking runs every 10 minutes in production.",
+                          "Environments, release criteria and exclusions: sandbox calendars with seeded clinics; release when no severity 1 or 2 bugs are open and contract tests are green; tablet layouts and the admin export are deliberately not tested in version 1, signed by the product owner; review four weeks after launch.",
+                          "Apply the five-minute test: a new engineer reads it and can say what they test, what CI runs and what blocks a release. It is about 350 words, one page, stored in the repository beside the code."],
+                "result": "The product owner got one page instead of thirty, and in week 3 the ranked risks pushed effort into calendar sync, where the first two double-booking bugs appeared. The lesson: a strategy is a set of ranked decisions people can act on, exclusions included.",
+            },
             "cases": ["healthcaregov", "crowdstrike"],
             "cards": [
                 ("What are the eight stages of the Holistic Testing model?", "Discover, plan, understand, build, deploy, release, observe and learn, drawn as an infinite loop with testing in every stage.", "Gregory and Crispin."),
@@ -42,6 +52,7 @@ PACK = {
                 ("Our strategy lists all nine ISO 25010 characteristics as equally critical so nothing gets missed.", False, "Ranking is the point. If everything is critical, nothing gets the depth it needs."),
                 ("We wrote down that we won't test printing or the legacy Android 9 app, and the product owner signed it.", True, "Explicit, agreed exclusions are honest risk decisions, not gaps waiting to be discovered."),
                 ("Our testers join discovery sessions before any story is written, even though they test nothing there.", True, "Questioning ideas and testability early is testing, and it is the cheapest bug prevention there is."),
+                ("Our test strategy covers what the two testers do; unit tests and monitoring belong to the developers and SREs, so we leave them out.", False, "A strategy that omits most of the checking cannot show gaps or overlaps. It should say who checks what at every level, from discovery to production."),
             ],
             "challenge": {
                 "id": "ch-lead-strategy", "title": "The 40-Page Plan", "fig": "lead-strategy",
@@ -76,6 +87,16 @@ PACK = {
                      "Treating a coverage percentage as a release gate or a performance target.",
                      "Treating DORA metrics as a league table for ranking teams.",
                      "Treating a quarter with zero escaped defects as proof that testing can be cut."],
+            "example": {
+                "title": "DORA metrics and escape rate from one month",
+                "setup": "Sorrel Freight's platform team pulls October's data: 120 production deployments over 22 working days, median commit-to-production time of 26 hours, 9 deployments that caused failures, 14 unplanned hotfix deployments, recovery times for the 9 failures, and 82 defects found: 66 before release, 16 by customers. Of 10 severity 1 or 2 defects, 4 escaped.",
+                "steps": ["Throughput: deployment frequency is 120 / 22 = about 5.5 deployments per working day. Change lead time is the 26-hour median from commit to production, so most changes reach users the next day.",
+                          "Instability: change fail rate is 9 / 120 = 7.5 percent. Deployment rework rate, the share of deployments that are unplanned work to fix bugs, is 14 / 120 = 11.7 percent. Rework above fail rate means bugs escape without counting as failed deployments.",
+                          "Failed deployment recovery time: the nine incidents took 20, 25, 30, 35, 40, 45, 60, 105 and 900 minutes, 1,260 in total. The mean is 140 minutes, the median 40. One 15-hour incident drives the mean, so report both.",
+                          "Defect escape rate: 16 / 82 = 19.5 percent overall. By severity it is 4 / 10 = 40 percent for severity 1 and 2, double the overall figure, and the number to show first.",
+                          "Write the narrative beside the numbers: throughput is healthy, stability is not. The 900-minute incident and most high-severity escapes trace to the billing integration, so next month's action is contract tests there, judged by rework rate falling below 8 percent."],
+                "result": "Five numbers and a paragraph said more than the old test-count dashboard: the team ships daily, but about one deployment in nine is rework. The lesson: compute DORA metrics from raw events, split escapes by severity, and report medians beside means.",
+            },
             "cases": ["knight", "googleflaky"],
             "cards": [
                 ("What are DORA's five software delivery metrics since 2024?", "Change lead time, deployment frequency, failed deployment recovery time (throughput); change fail rate and deployment rework rate (instability).", "dora.dev metrics history."),
@@ -89,6 +110,7 @@ PACK = {
                 ("We set an 85% line coverage gate in CI and give a team award each quarter to the squads that hit it.", False, "A coverage target invites assertion-free tests. Use coverage to find gaps, not to rank teams."),
                 ("Two testers explored the release separately; 24 and 18 finds, 12 shared. I told the PM roughly 6 bugs are still hidden, probably more.", True, "A correct capture-recapture estimate, honestly framed as a floor because testers share blind spots."),
                 ("Escaped defects were zero this quarter, so I've cut the exploratory testing budget by half.", False, "One quiet quarter is noise, and the exploration may be why it was quiet. Watch the trend."),
+                ("Since we started counting hotfix deployments as rework, our rework rate jumped from 4 to 12 percent, so I told leadership quality got worse.", False, "The definition changed, not the system. Recompute the old months under the new definition before calling it a trend."),
             ],
             "challenge": {
                 "id": "ch-lead-metrics", "title": "The Green Dashboard", "fig": "lead-metrics",
@@ -124,6 +146,16 @@ PACK = {
                      "Treating manual and automation testers as separate career castes.",
                      "Treating embedded testers as the team's personal safety net for untested code.",
                      "Treating a reorg as a substitute for building testing skill in developers."],
+            "example": {
+                "title": "Sizing and shaping a quality team for 9 squads",
+                "setup": "Thornbury Retail has 72 engineers in 9 squads: 3 on checkout and payments, 2 on a warehouse integration, 4 on content, search and marketing pages. It has 6 testers in a central team and budget for 8 quality roles. Last year's 24 escaped severity 1 or 2 defects split 14 payments, 7 warehouse, 3 content.",
+                "steps": ["Rank squads by escape share and cost of failure. Payments: 14 of 24 escapes (58 percent) and direct revenue loss. Warehouse: 7 (29 percent) and delayed orders. Content: 3 (13 percent) and cheap to roll back. Risk, not squad count, drives the shape.",
+                          "Embed where risk is high: one quality engineer in each of the 3 payments squads and one shared by the 2 warehouse squads. Four of the 8 roles cover 21 of 24, or 87.5 percent, of last year's serious escapes.",
+                          "Fund a platform slice: 2 quality engineers own CI speed, test data, ephemeral environments and flake tracking for all squads. The 4 content squads get tooling from them instead of a tester, because their changes are low-cost and reversible.",
+                          "Add enabling capacity: 1 quality coach rotates through squads each quarter, starting with content to build developer testing habits, and 1 staff quality engineer owns test architecture and incident reviews across all 9. Total: 4 + 2 + 1 + 1 = 8.",
+                          "Map people to roles: of the 6 testers, 4 take embedded roles, 1 joins the platform team with automation training and 1 becomes the coach. Hire the staff engineer and one platform engineer. Each role gets level expectations by scope of impact."],
+                "result": "Eight roles placed where serious escapes came from, instead of eight testers spread evenly and thin. The lesson: shape the quality org from risk and reversibility, and use platform and coaching roles so low-risk teams are supported without a dedicated tester.",
+            },
             "cases": ["sonos", "googleflaky"],
             "cards": [
                 ("Name the four team types in Team Topologies and where quality work fits.", "Stream-aligned, platform, enabling, complicated-subsystem. Teams own testing; platforms provide tooling; enabling coaches build skills.", "Skelton and Pais, 2019."),
@@ -137,6 +169,7 @@ PACK = {
                 ("We're cutting the QA team because Google and Microsoft don't have testers.", False, "Both kept testing work and built years of developer testing culture first. Copying the org chart skips that."),
                 ("Our interview gives candidates a seeded app and a 45-minute charter, then we discuss what they'd test next.", True, "A job sample reveals risk thinking and curiosity far better than tool trivia."),
                 ("Our two senior testers lead no squads but run incident reviews and test architecture across all eight teams.", True, "Staff-level scope of impact is a real career path, not a demotion from hands-on testing."),
+                ("We hired two embedded testers into the payments squads and told the developers that testing there is now covered.", False, "That turns testers into a safety net for untested code. Developers still own unit, integration and contract tests; testers sharpen risk analysis and test design."),
             ],
             "challenge": {
                 "id": "ch-lead-org", "title": "Zero Testers by Q3?", "fig": "lead-org",
@@ -172,6 +205,16 @@ PACK = {
                      "Treating 'tests generated per week' as a productivity metric.",
                      "Treating a vendor demo on a sample app as a tool evaluation.",
                      "Treating headcount cuts as the business case before a pilot has produced data."],
+            "example": {
+                "title": "Business case for an AI test-generation tool",
+                "setup": "Calder Insurance's 5 API testers spend about 30 percent of their time writing new API test scaffolding. A vendor offers an AI test-generation tool for $48,000 a year plus about $6,000 in tokens. A tester costs $120,000 a year fully loaded. The VP wants a yes or no backed by numbers within six weeks.",
+                "steps": ["Baseline the activity the tool targets: 5 testers x 30 percent x $120,000 = $180,000 a year of scaffolding work. That is the ceiling on savings; the tool cannot save time the team does not spend.",
+                          "Run a four-week pilot: 2 testers use the tool, 2 work without it on similar stories. Measure minutes per finished, reviewed test, not tests generated. Result: 42 minutes with the tool versus 60 without, including 14 minutes of review and fixes.",
+                          "Convert to money: an 18-minute saving on 60 is 30 percent, so 0.30 x $180,000 = $54,000 a year. Costs are $48,000 + $6,000 = $54,000, plus about $8,000 of setup, policy and training. Year one nets about minus $8,000.",
+                          "Check quality as well as speed: run both groups' tests against 15 seeded faults from past escapes. Tool-assisted tests catch 11, manual tests 12, and review removed 3 assertion-free AI tests. Quality holds only because review happens.",
+                          "Test sensitivity: if review time falls to 7 minutes, a test takes 35 minutes, a 42 percent saving worth $75,600, netting $21,600 a year. If review stays at 14 minutes and the price rises 20 percent, the case loses $9,600 a year."],
+                "result": "Recommend no contract at list price: negotiate below $40,000 or rerun the pilot once review time has dropped. The lesson: a business case needs a baseline, a control group, full costs including review time, and kill criteria, not the team's feeling of speed.",
+            },
             "cases": ["replit", "cursorbot", "aircanada"],
             "cards": [
                 ("What did METR's July 2025 trial find about experienced developers using AI?", "They took 19% longer on 246 tasks, after forecasting a 24% speed-up, and still believed AI made them about 20% faster.", "METR, 2025."),
@@ -185,6 +228,7 @@ PACK = {
                 ("Our pilot showed testers felt 30% faster, so we're rolling the assistant out to all teams.", False, "Self-reported speed is unreliable; METR's developers felt faster while being slower. Measure outcomes."),
                 ("Every self-healed locator change goes into a review queue, and we reject about one in ten.", True, "Healing can mask real regressions; a review queue keeps the speed while catching the bad heals."),
                 ("Our test agents run against staging with read-only seeded data and no production credentials at all.", True, "Least privilege for agents prevents the kind of production damage seen in the 2025 Replit incident."),
+                ("During the pilot the test agent may use a production read-write account, as long as a human watches every run.", False, "Watching is not a control; agents act faster than people react. Agents should hold no production credentials, the lesson of the 2025 Replit incident."),
             ],
             "challenge": {
                 "id": "ch-lead-ai", "title": "The Vendor Demo", "fig": "lead-ai",

@@ -752,6 +752,17 @@ a.tr-mod:hover { border-color: var(--c-brand); }
 .anvil-role-md-brief > div > anvil-dropzone:first-child .px-para::first-letter, .anvil-role-cb-story > div > anvil-dropzone:first-child .px-para::first-letter {
   float: left; font: 800 3.2rem/.85 var(--font-display); color: var(--c-brand-text); margin: 6px 10px 0 0; }
 .md-sec { margin-top: 40px; }
+/* the worked example: a concrete situation solved in numbered steps */
+.ex-card { border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-surface); padding: 20px 22px; box-shadow: var(--shadow); }
+.ui .ex-title { font-size: 1.15rem; margin: 0 0 8px; }
+.ex-setup { margin: 0 0 16px; color: var(--c-muted); max-width: 68ch; }
+.anvil-role-ex-steps > div { display: grid; gap: 12px; counter-reset: none; }
+.ex-step { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+.ex-step p { margin: 0; max-width: 66ch; }
+.ex-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c-brand-soft); color: var(--c-brand-text);
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .85rem; font-weight: 600; }
+.ex-result { margin-top: 18px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--c-brand-soft); }
+.ex-result p { margin: 4px 0 0; max-width: 66ch; }
 .ui .md-sec > h2 { font-size: 1.45rem; display: flex; gap: 12px; align-items: center; margin: 0 0 14px; }
 .md-sec > h2::after { content: ""; flex: 1; height: 1px; background: var(--c-line); }
 .anvil-role-md-cases > div { display: grid; gap: 12px; }

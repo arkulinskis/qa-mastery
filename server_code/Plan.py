@@ -31,10 +31,10 @@ GOALS = {
 HOURS = [3, 5, 8, 12]
 
 ORDER = {
-    "ai": ["core", "aia", "llm", "aut", "ops", "lead", "nfr", "reg"],
-    "automation": ["core", "aut", "ops", "aia", "nfr", "llm", "lead", "reg"],
-    "lead": ["core", "lead", "ops", "llm", "aia", "aut", "reg", "nfr"],
-    "interview": ["core", "aut", "lead", "llm", "ops", "aia", "nfr", "reg"],
+    "ai": ["core", "aia", "llm", "dat", "aut", "ops", "lead", "nfr", "sys", "reg"],
+    "automation": ["core", "aut", "sys", "ops", "aia", "nfr", "llm", "dat", "lead", "reg"],
+    "lead": ["core", "lead", "ops", "llm", "aia", "aut", "reg", "nfr", "dat", "sys"],
+    "interview": ["core", "aut", "sys", "lead", "llm", "ops", "aia", "nfr", "dat", "reg"],
 }
 WARMUP = {
     "new": ["istqb-ctfl", "lessons", "explore-it"],

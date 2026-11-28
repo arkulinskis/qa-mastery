@@ -2,11 +2,12 @@
 
 **QA Mastery** is a free, deeply researched training and certification site for software testers and quality
 engineers in the AI era: from a first bug report to testing LLM agents and leading a quality organisation. Every testing
-basic (levels, techniques, ISTQB vocabulary, the oracle problem) is packed into one module; the other 31 go deep on
+basic (levels, techniques, ISTQB vocabulary, the oracle problem) is packed into one module; the other 39 go deep on
 risk, exploration, automation that stays green, AI-assisted testing, evals and red teaming for LLM products, delivery and
-production, performance, security, accessibility, leadership and regulated software. It teaches through short sourced
-briefings, spaced-repetition drills, "Green or red?" judgement calls, written scenarios with rubrics, in-browser labs,
-24 real case files and self-assessed final exams with verifiable certificates. Theme: green bugs (a caught bug turns
+production, performance, security, accessibility, leadership, regulated software, data pipelines and ML models, APIs,
+fuzzing, embedded devices and games. It teaches through short sourced briefings, a step-by-step worked example in every
+module, spaced-repetition drills, "Green or red?" judgement calls, written scenarios with rubrics, in-browser labs,
+29 real case files and self-assessed final exams with verifiable certificates. Theme: green bugs (a caught bug turns
 green). Built on [Anvil](https://anvil.works) as native Anvil Forms (Python + HTML templates, a layout, custom
 components, RepeatingPanels).
 
@@ -23,9 +24,10 @@ components, RepeatingPanels).
   race condition, flaky wait, prompt injection, invented policy, double charge, timezone drift, missing alt text, retry
   storm, stale cache, unit mix-up, healed-over bug) that a test run turns from bug red to beetle green; each links to the
   module that teaches how to catch it. Then a Watch section (the pitch video https://youtu.be/IpJGW0sR5jI: local cover
-  `yt-cover.jpg`, youtube-nocookie loads only on press, legal-kit provider `youtube_play`), then "running tests vs owning quality", how learning works, the 8 programs, the 5
+  `yt-cover.jpg`, youtube-nocookie loads only on press, legal-kit provider `youtube_play`), then "running tests vs owning quality", how learning works, the 10 programs, the 5
   labs, 3 case files, a sample certificate with a credential lookup, the Honour Roll and an honest FAQ.
-- **Programs** (`#tracks`, `#tracks/<id>`): 8 programs x 4 modules + a capstone each:
+- **Programs** (`#tracks`, `#tracks/<id>`): 10 programs x 4 modules + a capstone each (40 modules, 400 drills:
+  6 recall cards + 4 "green or red?" calls per module, 50 challenges):
   1. *Quality Foundations* (core): the whole testing toolkit in one sitting; risk-based testing; exploratory testing
      with charters and sessions; bug advocacy.
   2. *Test Automation Engineering* (aut): suite shape (pyramid, trophy, honeycomb); modern browser and API automation;
@@ -42,8 +44,14 @@ components, RepeatingPanels).
      leading quality through the AI shift.
   8. *High-Stakes and Regulated Quality* (reg): safety-critical assurance; testing AI under regulation (EU AI Act as of
      Nov 2026); validation with critical thinking; learning from failure.
+  9. *Data and ML Model Quality* (dat, added 2026-11-28): testing data pipelines and ETL; testing ML models beyond
+     accuracy; ML in production (drift, skew, model releases); fairness and robustness testing.
+  10. *Testing Specialist Systems* (sys, added 2026-11-28): API testing in depth (OWASP API Top 10 2023); properties,
+     fuzzing and metamorphic tests; embedded and IoT (MIL, SIL, HIL, timing, OTA); game testing (certification, soak,
+     frame-time gates, live ops).
   Foundations + any four specialist certificates earns the **Quality Architect** credential (code QAR).
-- **Module briefings** (`#module/<id>`): briefing, Do / Avoid, case files, sources, further reading, and the lab where
+- **Module briefings** (`#module/<id>`): briefing, a worked example (a concrete situation solved in 4 to 6 numbered
+  steps, Items/ExStep), Do / Avoid, case files, sources, further reading, and the lab where
   there is one.
 - **Labs** (`#labs`, `#labs/<id>`), all in the browser (theme/assets/px-labs.js):
   - *Suite shape lab* (pyramid): spend a budget across unit, API and end-to-end tests; goal 36 of 40 seeded bugs, a
@@ -54,12 +62,13 @@ components, RepeatingPanels).
     tests can); line coverage hits 100% long before.
   - *Eval set sizer* (evals): 86% vs 81% pass rate needs about 870 cases per version for 80% power at 5% false alarms.
   - *Bug census* (census): Lincoln-Petersen capture-recapture on three releases; estimate the hidden bugs within 20%.
-- **Case files** (`#cases`): 24 sourced cases (CrowdStrike, Knight Capital, Therac-25, Ariane 5, Post Office Horizon,
+- **Case files** (`#cases`): 29 sourced cases (CrowdStrike, Knight Capital, Therac-25, Ariane 5, Post Office Horizon,
   Mars Climate Orbiter, Air Canada's chatbot, Chevrolet dealer bot, Google AI Overviews, Cloudflare 2019, AWS S3 2017,
   Facebook 2021, TSB, HealthCare.gov, Sonos, xz utils, Replit's agent, Cursor's support bot, Tay, Netflix chaos, Google
-  flaky tests, DPD, NYC MyCity, Rogers 2022).
-- **The Library** (`#library`): 100+ checked resources (books, standards, tools, papers, courses), filter and search.
-- **Bug Sense Check** (`#check`): 16 "green or red?" statements, two per program; a score, a radar, the modules that
+  flaky tests, DPD, NYC MyCity, Rogers 2022, Zillow Offers, PHE's Excel row limit, Toyota's throttle software,
+  Cyberpunk 2077's launch, Heartbleed).
+- **The Library** (`#library`): 120 checked resources (books, standards, tools, papers, courses), filter and search.
+- **Bug Sense Check** (`#check`): 16 "green or red?" statements, two per core program (the first eight); a score, a radar, the modules that
   close the gaps; results get a public code.
 - **Bug Report Clinic** (`#studio`): rule-based margin notes (client_code/redpen.py, no AI) on a bug report (title,
   steps, expected, actual, environment, impact, evidence) or a risk-based test plan (Test deep / Test light / Accept and

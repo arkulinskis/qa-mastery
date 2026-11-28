@@ -30,6 +30,16 @@ PACK = {
                      "Putting slow end-to-end suites in the pull request gate by default.",
                      "Treating a whole-repo coverage percentage as a merge gate.",
                      "Optimizing test code before measuring queue, setup and image pull time."],
+            "example": {
+                "title": "Cutting a 38-minute pipeline to under 10",
+                "setup": "Pinecrest Logistics runs a 38-minute pull request pipeline at p50: 4 minutes of queue, 6 of setup, 3 of build, 5 minutes of 2,400 unit tests and 20 minutes of 600 integration tests on one machine. Developers open about 300 pull requests a week, and 12 percent of runs are reruns after flaky failures.",
+                "steps": ["Measure the critical path from CI logs instead of guessing: queue 4, setup 6, build 3, unit 5, integration 20 minutes. Integration tests are 53 percent of the wall clock, and queue plus setup are another 26 percent.",
+                          "Add warm runners and a prebuilt CI image with cached dependencies. Queue drops from 4 minutes to about 1 and setup from 6 to 1.5, saving 7.5 minutes per run before touching a single test.",
+                          "Shard the integration tests across 5 machines balanced by recorded duration. The ideal is 20 / 5 = 4 minutes; the longest shard measures 4.6 because one 3-minute test cannot be split, so that test gets refactored next.",
+                          "Turn on test impact analysis for pull requests. A typical change selects 30 percent of integration tests, so each shard runs about 1.5 minutes. Split unit tests over 2 shards: 2.5 minutes. The full suite still runs after merge and nightly, with automatic bisection.",
+                          "Add it up: 1 queue + 1.5 setup + 3 build + 2.5 unit + 1.5 integration = 9.5 minutes. Quarantining flaky tests cuts reruns from 12 to 2 percent, saving 300 x 0.10 x 9.5 = 285 runner minutes a week."],
+                "result": "Feedback fell from 38 to about 9.5 minutes at p50, and every test still runs before release. The lesson: measure the critical path first, because a third of the win came from queue and setup time, not from the tests themselves.",
+            },
             "cases": ["googleflaky", "knight"],
             "cards": [
                 ("What build time does the XP guideline in Fowler's CI article recommend?", "A ten-minute build, with slower tests moved to later pipeline stages after a fast commit build.", "Fowler, Continuous Integration, 2024."),
@@ -43,6 +53,7 @@ PACK = {
                 ("Pull requests run only the tests our impact analysis selects; the full suite runs after merge and nightly, and failures are bisected to a commit automatically.", True, "Fast feedback with a backstop. Selection plus a full post-merge run is how large teams keep both speed and safety."),
                 ("Our merge gate requires 85 percent line coverage across the whole repository before anything can merge.", False, "Whole-repo coverage blocks unrelated changes and measures execution, not checking. Gate on changed code and on meaningful assertions."),
                 ("When a test flakes on main, we add three automatic retries so the merge queue keeps moving.", False, "Retries hide real intermittent bugs and erode trust in the gate. Quarantine with an owner and a fix date."),
+                ("We made the merge queue mandatory even though it adds about four minutes before each pull request lands on main.", True, "Four minutes of latency buys a main branch that only ever holds tested combinations, which beats hours of red main blocking every team."),
             ],
             "challenge": {
                 "id": "ch-ops-ci", "title": "The 47-Minute Pipeline", "fig": "ops-ci",
@@ -78,6 +89,16 @@ PACK = {
                      "Judging a canary against the global error rate, where a small cohort's failures vanish.",
                      "Testing every flag combination instead of the live configuration and its fallback.",
                      "Treating 'redeploy the previous version' as a rollback plan without rehearsing it."],
+            "example": {
+                "title": "Designing a canary with automatic rollback",
+                "setup": "Oakmere Bank is replacing its payments-routing service for 2 million daily active users. The current version fails 0.3 percent of payment requests with a p99 latency of 800 ms. Users average about 10 payments a day. The team wants the release fully out within one working day, and any bad version rolled back without a meeting.",
+                "steps": ["Pick a few user-visible metrics the change can be blamed for, compared against a control group of the same size on the old version: payment failure rate, p99 latency and the share of payments sent to manual review. CPU and memory stay diagnostic only.",
+                          "Define stages and bake times: staff for 30 minutes, then 1 percent of users for 60 minutes, 10 percent for 60, 50 percent for 60, then 100 percent. That is about 3.5 hours, inside the one-day target.",
+                          "Check the first stage can see a problem. 1 percent is 20,000 users x 10 payments / 24 hours = about 8,300 payments an hour. At 0.3 percent that is about 25 expected failures, so a doubling to 50 stands out within the hour.",
+                          "Write rollback thresholds as code: abort if the canary failure rate exceeds control by more than 0.2 percentage points in three consecutive 5-minute checks, if p99 tops 1,000 ms, or if manual reviews rise 50 percent. On abort, canary weight returns to zero.",
+                          "Rehearse before release day: deploy a staging build with an injected 2 percent failure rate, confirm the analysis aborts at the 1 percent stage within 15 minutes, and confirm the expand-and-contract migration lets the old version run on the new schema."],
+                "result": "A bad version now reaches at most 1 percent of users for about 15 minutes before a machine pulls it. The lesson: stages, thresholds and rollback are written and rehearsed in advance, and the canary is judged against control, never the global rate.",
+            },
             "cases": ["crowdstrike", "knight"],
             "cards": [
                 ("Name Hodgson's four categories of feature toggles.", "Release, experiment, ops and permissioning toggles, differing in how long they live and how dynamic they are.", "martinfowler.com, 2017."),
@@ -91,6 +112,7 @@ PACK = {
                 ("Config pushes skip the canary because they are not code changes and we need them out fast.", False, "CrowdStrike and Google Cloud 2025 both broke production with data and config. Fast is fine; global at once is not."),
                 ("For each release we test flags in the state going live and with the new flags off, not every combination.", True, "That is the targeted approach Hodgson recommends: most flags do not interact, so test the live state and its fallback."),
                 ("Our canary passed because the overall error rate stayed under our 1 percent SLO during the rollout.", False, "A small cohort's failures disappear in the global rate. Compare canary with control directly."),
+                ("The release drops the old address column in the same deploy as the code change; if anything breaks we just redeploy the previous image.", False, "The previous image needs the dropped column, so rollback fails. Expand and contract: drop the column only after the new version is stable."),
             ],
             "challenge": {
                 "id": "ch-ops-release", "title": "Ship the Fraud Rules", "fig": "ops-release",
@@ -126,6 +148,16 @@ PACK = {
                      "Treating a passing health-check ping as monitoring of a critical user journey.",
                      "Setting SLOs at 100 percent, leaving no room for releases or learning.",
                      "Letting synthetic traffic pollute analytics, billing or fraud models."],
+            "example": {
+                "title": "Error budget and burn-rate alert for checkout",
+                "setup": "Wrenfield Market's checkout API serves about 2 million requests a day. The team agrees an SLO: 99.9 percent of checkout requests succeed in under 1 second over a rolling 30 days. Last Tuesday a bad dependency made 4 percent of requests fail for 40 minutes, and customers found it before any alert did.",
+                "steps": ["Compute the budget in time: 30 days x 24 hours x 60 minutes = 43,200 minutes, and 0.1 percent of that is 43.2 minutes of full outage. In requests: 2 million x 30 = 60 million, so the budget is 60,000 failed requests.",
+                          "Price last Tuesday: 2 million / 1,440 = about 1,389 requests a minute, x 40 minutes = 55,560 requests, x 4 percent = about 2,222 failures. That is 2,222 / 60,000 = 3.7 percent of the month's budget in one incident.",
+                          "Compute the burn rate: a 4 percent error rate divided by the allowed 0.1 percent is a burn rate of 40. At that pace the whole 30-day budget is gone in 30 / 40 = 0.75 days, or 18 hours.",
+                          "Add the SRE Workbook's fast page: burn rate above 14.4 over 1 hour, confirmed over 5 minutes. The 1-hour average crosses 14.4 when 40 x t / 60 = 14.4, so t = 21.6 minutes, after about 2 percent of the budget is spent.",
+                          "Add the slower tiers: page at burn rate 6 over 6 hours and open a ticket at burn rate 1 over 3 days. A quiet 0.2 percent error leak (burn rate 2) never pages, but it opens a ticket within about two days."],
+                "result": "Last Tuesday would have paged at about 22 minutes instead of being reported by customers, and slow leaks now become tickets. The lesson: an SLO works as a test only when the budget is a number and the alert is a burn rate, not a raw threshold.",
+            },
             "cases": ["rogers", "s3"],
             "cards": [
                 ("Define SLI, SLO and SLA.", "SLI: a quantitative measure of service. SLO: a target for an SLI. SLA: a contract with consequences for missing SLOs.", "Google SRE book."),
@@ -139,6 +171,7 @@ PACK = {
                 ("Average latency on the dashboard is 180 ms, so we are well inside our 300 ms target.", False, "Averages hide the tail. Check the 95th and 99th percentiles against the SLO."),
                 ("We burned 60 percent of the quarter's error budget in a week, so we paused feature releases and spent the sprint on reliability.", True, "That is the error budget doing its job: an agreed, objective trigger instead of an argument."),
                 ("Our synthetic check places a real order with a tagged test account every five minutes and verifies the confirmation email.", True, "It asserts the business outcome end to end, and tagging keeps the traffic out of reports."),
+                ("Our availability SLO excludes the minutes when our payment provider is down, because that outage is not our fault.", False, "Users cannot tell whose fault it was. Measure what they experience, then protect the budget with timeouts, fallbacks or a second provider."),
             ],
             "challenge": {
                 "id": "ch-ops-observe", "title": "Green Dashboards, Angry Users", "fig": "ops-observe",
@@ -174,6 +207,16 @@ PACK = {
                      "Running a first experiment in production with no abort plan or owner present.",
                      "Testing only clean crashes and never latency, partial failure or retry storms.",
                      "Treating a successful game day as proof the system is resilient forever."],
+            "example": {
+                "title": "A steady-state hypothesis and a cache game day",
+                "setup": "Larchmont Tickets sells event seats through a checkout service that reads seat maps from a 3-node Redis cluster with replicas. Weekday afternoons bring about 600 checkouts a minute, with 99.2 percent completing and a p95 checkout time of 1.8 seconds. Nobody knows what happens when one cache node disappears.",
+                "steps": ["Define steady state from two weeks of data: checkout completion between 98.9 and 99.4 percent and p95 under 2.2 seconds on weekday afternoons. Write it on the game day sheet before choosing any fault.",
+                          "Write a falsifiable hypothesis: if one of three Redis nodes is terminated, completion stays above 98.9 percent and p95 under 2.5 seconds, because clients fail over to a replica within 10 seconds.",
+                          "Limit the blast radius: staging with replayed traffic first, then production on the 10 percent of traffic in one zone at 2 p.m. on a Tuesday. Stop condition: completion below 98 percent for 2 minutes aborts and restores the node.",
+                          "Run it with an incident commander, the cache owner, support informed and an observer logging times. In staging, failover took 45 seconds, not 10, and completion dipped to 96 percent. The hypothesis is disproved, so the production run is cancelled.",
+                          "Trace the cause: the client had a 30-second connection timeout and three retries without jittered backoff. The fix sets a 1-second timeout with jitter. The rerun shows failover in 6 seconds and completion never below 99.0 percent."],
+                "result": "The experiment failed safely in staging, which is a success: the team found a 45-second failover before a real node loss did. The lesson: write the numbers first, start small, and turn every disproved hypothesis into a fix and a rerun.",
+            },
             "cases": ["netflix", "s3", "facebook21"],
             "cards": [
                 ("What are the four steps of a chaos experiment?", "Define steady state, hypothesize it holds in control and experiment groups, inject real-world events, look for a difference.", "principlesofchaos.org"),
@@ -187,6 +230,7 @@ PACK = {
                 ("We enabled random instance termination across production on day one to prove we are resilient.", False, "No hypothesis, no blast radius limit, no learning plan. Start small, in staging, with a stop condition."),
                 ("Our first game day was a tabletop: we walked through a database failover on paper and found the runbook pointed at a decommissioned host.", True, "Tabletops are cheap and often find the biggest gaps in people and process before any fault is injected."),
                 ("The experiment injects 300 ms of latency into 2 percent of calls to the pricing service, with a stop condition on checkout success rate.", True, "Realistic fault, small blast radius, customer-level steady state and an automatic abort."),
+                ("We ran the same zone-failure experiment last spring and it passed, so we dropped it from this year's game day plan.", False, "Systems drift as dependencies, config and traffic change. Passing experiments should be automated and rerun on a schedule, not retired."),
             ],
             "challenge": {
                 "id": "ch-ops-chaos", "title": "The First Game Day", "fig": "ops-chaos",
