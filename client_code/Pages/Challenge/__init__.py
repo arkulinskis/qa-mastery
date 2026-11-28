@@ -6,7 +6,7 @@ from ... import px, state
 
 
 class Challenge(ChallengeTemplate):
-    """#challenge/<id>: a module's leadership scenario. Write a decision, then the examiners' model answer and rubric
+    """#challenge/<id>: a module's scenario. Write a decision, then the examiners' model answer and rubric
     appear; tick what the answer covered (self-assessed, 70% to pass). get_challenge, submit_challenge."""
 
     def __init__(self, args=(), **properties):

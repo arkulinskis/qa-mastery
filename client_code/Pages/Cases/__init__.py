@@ -28,7 +28,7 @@ class Cases(CasesTemplate):
             return
         self._cases = d["cases"]
         c = self._cases
-        self.hero.set(fig="casefile", title="Case files: product decisions that made and broke companies",
+        self.hero.set(fig="casefile", title="Case files: the bugs that made the news",
                       lead="Documented situations from public reporting, each with the lesson it teaches. Exemplary cases show "
                            "what to do; cautionary cases show what it costs when it goes wrong.",
                       meta=[["book", "%d case files" % len(c)], ["check", "%d exemplary" % len([x for x in c if x["tone"] == "exemplary"])],

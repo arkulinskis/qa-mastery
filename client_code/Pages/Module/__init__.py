@@ -73,7 +73,7 @@ class Module(ModuleTemplate):
         self._dot(self.step3, n["dot3"], st["challenge_passed"], "III")
         px.set_text(n["ch_title"], "Challenge: " + m["challenge"]["title"])
         px.set_text(n["ch_text"], ("Best score %d%%" % st["challenge"] + ("" if st["challenge_passed"] else " · 70% to pass"))
-                    if st["challenge"] else "A leadership scenario. 70% to pass.")
+                    if st["challenge"] else "A realistic scenario. 70% to pass.")
         self._link(n["ch_link"], "#challenge/" + m["challenge"]["id"], "target", "Try again" if st["challenge"] else "Take the challenge",
                    learned and not st["challenge_passed"])
         nl = n["next_link"]

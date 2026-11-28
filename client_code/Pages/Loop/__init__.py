@@ -145,7 +145,7 @@ class Loop(LoopTemplate):
         px.set_text(n["timer_note"], note)
         if near and not self._warned:
             self._warned = True
-            n["time"].setAttribute("aria-live", "polite")  # one announcement when it turns saffron
+            n["time"].setAttribute("aria-live", "polite")  # one announcement when it turns red
         if int(self._elapsed()) % 10 == 0 and self._loop:
             state.store_set(self._key(self._loop["current"], "draft"), self.answer_box.text or "")
 
