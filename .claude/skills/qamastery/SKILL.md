@@ -19,7 +19,7 @@ Product Expert (productexpert); content, look, hero, labs, clinic rules, cases a
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\qa-mastery\` = the git clone of **github.com/arkulinskis/qa-mastery**,
   branch `master`. "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live:
-  https://qa-mastery.anvil.app (Anvil editor https://anvil.works/build/apps/YBCIPAHCLH6YX6RK).
+  https://qamastery.yourupskill.com (Anvil editor https://anvil.works/build/apps/YBCIPAHCLH6YX6RK).
 - Made from `C:\Users\arkvi\Documents\CLAUDE\APP_MAKER\template-forms` (native Anvil Forms, Nov 2026).
 - **README.md** lists every feature. Keep it up to date.
 

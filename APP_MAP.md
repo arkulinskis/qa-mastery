@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** Free QA training with certificates: test automation, flaky tests, AI-assisted testing, LLM evals and red teaming, security, accessibility and QA leadership.
-**Live:** https://qa-mastery.anvil.app · **Repo:** github.com/arkulinskis/qa-mastery · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://qamastery.yourupskill.com · **Repo:** github.com/arkulinskis/qa-mastery · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/qamastery/SKILL.md`
 
 ## How to change it

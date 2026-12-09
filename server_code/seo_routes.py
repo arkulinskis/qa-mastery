@@ -65,7 +65,7 @@ SEO = {
    "Yes. Programs, briefings, labs, case files, the Library, the Bug Sense Check and the Bug Report Clinic are open to everyone."
   ]
  ],
- "site": "https://qa-mastery.anvil.app",
+ "site": "https://qamastery.yourupskill.com",
  "updated": "2026-11-28",
  "icon": "icon-512.png",
  "colors": {
