@@ -1,9 +1,224 @@
 <anvil-form layout="QA_Mastery.Layouts.Shell">
   <anvil-block slot="content">
-    <div class="lp">
+    <div class="lp lpc-root">
+      <style>
+/* Landing, Flat Design (handbook style 13, palette A): solid colour blocks per section. The tokens, fonts, header,
+   footer, buttons and spinner live in theme/assets/app.css + theme.css; this block only lays out the landing's blocks.
+   Neutral surfaces use the tokens so dark mode works; the blue, navy and cyan blocks are the same in both themes. */
+/* base */
+.lpc-root { font-family: var(--font-body); color: var(--c-ink); }
+.lpc-root h1, .lpc-root h2, .lpc-root h3 { font-family: var(--font-display); color: inherit; }
+.lpc-root .lp-section { padding: 88px 0; background: var(--c-bg); border: 0; }
+.lpc-root .lp-section.alt { background: var(--c-surface); border: 0; }
+.lpc-root .lp-section .lp-h { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; margin: 0 0 16px; max-width: 18ch; }
+.lpc-root .lp-sub { color: var(--c-muted); font-size: 1.1rem; max-width: 46em; margin: 0 0 40px; }
+.lpc-root .lpc-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 6px 10px; border-radius: 4px;
+  background: #1D4ED8; color: #FFFFFF; font: 800 .75rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+.lpc-root .lpc-tag b { font-weight: 800; color: #0F172A; background: #06B6D4; padding: 3px 6px; margin: -3px 0 -3px -4px; border-radius: 2px; }
+.lpc-root .ytf .ytf-copy p.lpc-tag { background: #1D4ED8; color: #FFFFFF; font: 800 .75rem/1 var(--font-body); margin: 0 0 16px; }
+.lpc-root .ui-btn:focus-visible, .lpc-root a:focus-visible { outline: 3px solid #06B6D4; outline-offset: 3px; }
+
+/* hero: one solid blue block */
+.lpc-root .lp-hero { position: relative; overflow: hidden; background: var(--c-hero); color: #FFFFFF; border: 0; }
+.lpc-root .lpc-shapes { position: absolute; inset: 0; pointer-events: none; }
+.lpc-root .lpc-shapes i { position: absolute; display: block; }
+.lpc-root .lpc-shapes .s1 { width: 420px; height: 420px; border-radius: 50%; background: #1E40AF; right: -120px; top: -140px; }
+.lpc-root .lpc-shapes .s2 { width: 160px; height: 160px; background: #06B6D4; left: 46%; bottom: 120px; transform: rotate(12deg); border-radius: 4px; opacity: 1; }
+.lpc-root .lpc-shapes .s3 { width: 28px; height: 28px; border-radius: 50%; background: #DC2626; left: 6%; top: 40px; }
+.lpc-root .lp-hero-in { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding-top: 72px; padding-bottom: 48px; }
+/* design-ok: kicker-eyebrow (the approved round-C hero: a navy label block is part of the flat block composition) */
+.lpc-root .lpc-eyebrow { display: inline-flex; gap: 8px; align-items: center; margin: 0 0 24px; padding: 8px 12px; background: #0F172A; color: #FFFFFF;
+  font: 800 .78rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; border-radius: 4px; }
+/* design-ok: kicker-eyebrow (its dot) */
+.lpc-root .lpc-eyebrow i { width: 10px; height: 10px; border-radius: 50%; background: #06B6D4; display: block; }
+.lpc-root .lp-pitch h1 { color: #FFFFFF; font-size: clamp(2.6rem, 5.4vw, 4.4rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; margin: 0 0 24px; max-width: 12ch; }
+.lpc-root .lp-pitch .lead { color: #DBEAFE; font-size: 1.12rem; line-height: 1.6; max-width: 34em; margin: 0 0 32px; }
+.lpc-root .lp-hero .lp-cta { gap: 16px; }
+.lpc-root .lp-hero .ui-btn.primary { background: #FFFFFF; border-color: #FFFFFF; color: #1D4ED8; }
+.lpc-root .lp-hero .ui-btn.primary:hover { background: #DBEAFE; border-color: #DBEAFE; }
+.lpc-root .lp-hero .ui-btn:not(.primary) { background: transparent; border-color: #FFFFFF; color: #FFFFFF; }
+.lpc-root .lp-hero .ui-btn:not(.primary):hover { background: #1E40AF; }
+.lpc-root .lp-hero .ui-btn:focus-visible { outline-color: #FFFFFF; }
+.lpc-root .lpc-legend { display: flex; gap: 24px; flex-wrap: wrap; margin: 32px 0 0; font: 600 .9rem/1.2 var(--font-body); color: #FFFFFF; }
+.lpc-root .lpc-legend span { display: inline-flex; gap: 8px; align-items: center; }
+.lpc-root .lpc-legend i { width: 16px; height: 16px; border-radius: 4px; display: block; border: 2px solid #FFFFFF; }
+.lpc-root .lpc-legend .lpc-red { background: #DC2626; }
+.lpc-root .lpc-legend .lpc-green { background: #15803D; }
+/* the specimen tray as a flat white panel */
+.lpc-root .lp-diagram { position: relative; --c-brand: var(--c-good); --c-brand-soft: var(--c-good-soft); --c-brand-text: var(--c-good); --c-bg: var(--c-surface-2); }
+.lpc-root .lpc-panel-top { display: flex; justify-content: space-between; align-items: center; background: #0F172A; color: #FFFFFF; padding: 12px 16px;
+  border-radius: 4px 4px 0 0; font: 800 .8rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
+.lpc-root .lpc-panel-top span { display: flex; gap: 6px; }
+.lpc-root .lpc-panel-top span i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #06B6D4; }
+.lpc-root .lpc-panel-top span i:first-child { background: #DC2626; }
+.lpc-root .lpc-panel-top span i:last-child { background: #15803D; }
+.lpc-root .lp-diagram .bbd { border: 0; border-radius: 0 0 4px 4px; box-shadow: none; padding: 24px; background: var(--c-surface); }
+.lpc-root .lp-diagram .bbd-spec { border: 0; border-radius: 4px; background: var(--c-surface-2); }
+.lpc-root .lp-diagram .bbd-spec .pin { background: var(--c-ink); }
+.lpc-root .lp-diagram .bbd-bar { height: 8px; border-radius: 0; }
+/* facts: a strip of solid colour tiles */
+.lpc-root .lp-hero .lp-facts { position: relative; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0 0 72px; }
+.lpc-root .lp-facts > div { padding: 24px; border: 0; background: var(--c-surface); color: var(--c-ink); }
+.lpc-root .lp-facts > div:first-child { padding-left: 24px; border-radius: 4px 0 0 4px; background: #06B6D4; color: #0F172A; }
+.lpc-root .lp-facts > div:nth-child(3) { background: #0F172A; color: #FFFFFF; }
+.lpc-root .lp-facts > div:nth-child(4) { background: var(--c-brand-soft); }
+.lpc-root .lp-facts > div:last-child { border-radius: 0 4px 4px 0; background: #DC2626; color: #FFFFFF; }
+.lpc-root .lp-facts dt { color: inherit; font: 800 .75rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+/* design-ok: tight-leading (single-line display numbers) */
+.lpc-root .lp-facts dd { color: inherit; font: 800 clamp(2rem, 3.6vw, 3rem)/1 var(--font-display); margin: 12px 0 0; letter-spacing: -.03em; }
+
+/* video */
+.lpc-root .ytf { background: var(--c-bg); }
+.lpc-root .ytf .ytf-in { max-width: none; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; }
+.lpc-root .ytf .ytf-in > div:last-child { order: -1; }
+.lpc-root .ytf h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; align-items: flex-start; }
+.lpc-root .ytf h2 svg { margin-top: 8px; flex: none; }
+.lpc-root .ytf .ytf-copy p { color: var(--c-muted); font-size: 1.05rem; }
+.lpc-root .ytf .ytf-link { display: inline-flex; padding: 12px 16px; background: #0F172A; color: #FFFFFF !important; border-radius: 4px; text-decoration: none; font-weight: 700; }
+.lpc-root .ytf .ytf-link:hover { background: #1D4ED8; }
+.lpc-root .ytf .ytf-frame { border: 0; border-radius: 4px; box-shadow: none; outline: 16px solid #06B6D4; margin: 16px; }
+.lpc-root .ytf .ytf-len { border-radius: 4px; background: #0F172A; }
+.lpc-root .ytf .ytf-note { color: var(--c-muted); margin: 32px 16px 0; }
+
+/* practice: navy block, three solid tiles */
+.lpc-root .lp-practice { background: #0F172A !important; color: #FFFFFF; }
+.lpc-root .lp-practice .lp-h { color: #FFFFFF; }
+.lpc-root .lp-practice .lp-sub { color: #CBD5E1; }
+.lpc-root .lp-pr-grid { gap: 16px; }
+.lpc-root .lp-pr { gap: 16px; padding: 32px 24px; border: 0; border-radius: 4px; box-shadow: none; background: #1D4ED8; color: #FFFFFF !important; }
+.lpc-root .lp-pr:nth-child(2) { background: #06B6D4; color: #0F172A !important; }
+.lpc-root .lp-pr:nth-child(3) { background: var(--c-surface); color: var(--c-ink) !important; }
+.lpc-root .lp-pr:hover { transform: none; filter: none; outline: 4px solid #FFFFFF; outline-offset: 4px; }
+.lpc-root .lp-pr > .ic { width: 56px; height: 56px; padding: 14px; border-radius: 50%; background: #FFFFFF; color: #1D4ED8; box-sizing: border-box; }
+.lpc-root .lp-pr:nth-child(2) > .ic { background: #0F172A; color: #06B6D4; }
+.lpc-root .lp-pr:nth-child(3) > .ic { background: #DC2626; color: #FFFFFF; }
+.lpc-root .lp-pr b { font: 800 1.5rem/1.15 var(--font-display); letter-spacing: -.02em; }
+.lpc-root .lp-pr span { color: inherit; font-size: 1rem; }
+.lpc-root .lp-pr .go { color: inherit; font-weight: 800; margin-top: 8px; padding-top: 16px; border-top: 2px solid currentColor; }
+
+/* running tests vs owning quality */
+.lpc-root #vs { background: var(--c-surface); }
+.lpc-root .lp-vs { border: 0; border-radius: 4px; background: transparent; display: grid; gap: 8px; overflow: visible; }
+.lpc-root .lp-vs-row { border: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 220px; gap: 8px; }
+.lpc-root .lp-vs-row > span { padding: 20px 24px; border: 0 !important; border-radius: 4px; }
+.lpc-root .lp-vs-row .demo { background: var(--c-surface-2); color: var(--c-muted); font-style: normal; text-decoration: line-through; text-decoration-color: #DC2626; text-decoration-thickness: 2px; }
+.lpc-root .lp-vs-row .prod { background: var(--c-brand-soft); color: var(--c-ink); font-weight: 500; }
+.lpc-root .lp-vs-row .prod::before { width: 12px; height: 12px; border-radius: 2px; background: var(--c-brand); }
+.lpc-root .lp-vs-row > span:last-child { background: #0F172A; display: flex; align-items: center; }
+.lpc-root .lp-vs-row > span:last-child a { color: #FFFFFF; font-weight: 700; text-decoration: none; }
+.lpc-root .lp-vs-row > span:last-child a::after { content: " \2192"; color: #06B6D4; }
+.lpc-root .lp-vs-row.head > span { background: transparent !important; color: var(--c-ink); font: 800 .78rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; padding: 0 24px 4px; }
+.lpc-root .lp-vs-row.head > span:first-child { color: var(--c-accent-text); }
+.lpc-root .lp-vs-row.head > span:nth-child(2) { color: var(--c-brand-text); }
+
+/* how you learn */
+.lpc-root .lp-how { gap: 64px; }
+.lpc-root .lp-steps { gap: 8px; }
+.lpc-root .lp-steps li { grid-template-columns: 56px 1fr; gap: 4px 16px; padding: 16px; border: 0; background: var(--c-bg); border-radius: 4px; }
+.lpc-root .lp-steps li::before { width: 40px; height: 40px; border-radius: 4px; background: #1D4ED8; color: #FFFFFF; font: 800 1.1rem/1 var(--font-body); }
+.lpc-root .lp-steps li:last-child::before { background: #15803D; }
+.lpc-root .lp-steps b { font-weight: 800; font-size: 1.1rem; }
+.lpc-root .lp-steps span { color: var(--c-muted); }
+.lpc-root .lp-callcard { background: var(--c-bg); border: 0; border-radius: 4px; box-shadow: none; padding: 0; overflow: hidden; }
+.lpc-root .lp-callcard .cc-top { background: #DC2626; color: #FFFFFF; padding: 16px 24px; }
+.lpc-root .lp-callcard .cc-top .ui-badge { background: #FFFFFF; color: #B91C1C; border-radius: 4px; }
+.lpc-root .lp-callcard .cc-top .muted { color: #FFFFFF; }
+.lpc-root .lp-callcard .cc-q { font: 800 1.45rem/1.3 var(--font-display); margin: 0; padding: 24px; }
+.lpc-root .lp-callcard .cc-a { border: 0; margin: 0 24px; padding: 16px; background: var(--c-accent-soft); border-radius: 4px; }
+.lpc-root .lp-callcard .cc-a .ui-badge { background: #B91C1C; color: #FFFFFF; border-radius: 4px; }
+.lpc-root .lp-callcard figcaption { padding: 16px 24px 24px; margin: 0; color: var(--c-muted); }
+
+/* programs */
+.lpc-root #programs { background: var(--c-surface); }
+.lpc-root .px-pcard { border: 0; border-radius: 4px; box-shadow: none !important; background: var(--c-surface-2); }
+.lpc-root .px-pcard:hover { transform: none !important; outline: 3px solid var(--c-brand); outline-offset: 0; }
+.lpc-root .px-pcard .img { background: var(--c-brand-soft); border: 0; }
+.lpc-root .px-pcard .code { background: #0F172A; color: #FFFFFF; border-radius: 2px; }
+.lpc-root .px-pcard h3 { font-weight: 800; letter-spacing: -.02em; }
+.lpc-root .px-pcard .role { color: var(--c-brand-text); text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 800; }
+.lpc-root .px-pcard p, .lpc-root .px-pcard .foot { color: var(--c-muted); }
+
+/* labs: cyan block */
+.lpc-root #labs { background: #06B6D4 !important; }
+.lpc-root #labs .lp-h, .lpc-root #labs .lp-sub { color: #0F172A; }
+.lpc-root #labs .lpc-tag { background: #0F172A; }
+.lpc-root #labs .lpc-tag b { background: #FFFFFF; }
+.lpc-root .lb-card { border: 0; border-radius: 4px; box-shadow: none; background: var(--c-surface); }
+.lpc-root .lb-card:hover { transform: none !important; outline: 3px solid #0F172A; outline-offset: 0; }
+.lpc-root .lb-card .fig { background: var(--c-surface-2); border: 0; }
+.lpc-root .lb-card h3 { font-weight: 800; }
+.lpc-root .lb-card p, .lpc-root .lb-card .foot, .lpc-root .lb-card .muted { color: var(--c-muted); }
+
+/* case files */
+/* design-ok: side-tab (approved round-C design: the red bar marks a bug case file) */
+.lpc-root .px-case { border: 0; border-left: 8px solid #DC2626; border-radius: 4px; background: var(--c-surface); box-shadow: none; padding: 24px; }
+.lpc-root .px-case:hover { background: var(--c-accent-soft); }
+.lpc-root .px-case h3 { font-weight: 800; }
+.lpc-root .px-case p, .lpc-root .px-case .top { color: var(--c-muted); }
+
+/* certificate: blue block */
+.lpc-root #certificate { background: var(--c-hero) !important; color: #FFFFFF; }
+.lpc-root #certificate .lp-h { color: #FFFFFF; }
+.lpc-root #certificate .lp-sub, .lpc-root #certificate .muted { color: #DBEAFE; }
+.lpc-root #certificate .lpc-tag { background: #0F172A; }
+.lpc-root #certificate .ui-field > span { color: #FFFFFF; font-weight: 700; }
+.lpc-root #certificate input { background: #FFFFFF; color: #0F172A; border: 0; border-radius: 4px; min-height: 48px; }
+.lpc-root #certificate .anvil-role-btn > button { background: #06B6D4; border: 0; color: #0F172A; min-height: 48px; border-radius: 4px; }
+.lpc-root #certificate .anvil-role-btn > button:hover { background: #67E8F9; }
+.lpc-root .lp-cert-img { background: #FFFFFF; padding: 16px; border-radius: 4px; }
+
+/* honour roll */
+.lpc-root #honour { background: var(--c-bg); }
+.lpc-root .px-honour { border: 0; border-radius: 4px; background: var(--c-surface); box-shadow: none; }
+.lpc-root #honour .muted { color: var(--c-muted); }
+
+/* questions: flat rows */
+.lpc-root #faq { background: var(--c-surface); }
+.lpc-root details.lp-faq { background: transparent !important; border: 0; border-top: 2px solid var(--c-ink); border-radius: 0; padding: 4px 0; margin: 0; }
+.lpc-root details.lp-faq:last-of-type { border-bottom: 2px solid var(--c-ink); }
+.lpc-root .lp-faq summary { font: 800 1.15rem/1.35 var(--font-display); padding: 20px 0; align-items: center; }
+.lpc-root .lp-faq summary::after { content: "+"; flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 4px; background: #1D4ED8; color: #FFFFFF; font: 800 1.2rem/1 var(--font-body); }
+.lpc-root .lp-faq[open] summary::after { content: "\2212"; background: #06B6D4; color: #0F172A; }
+.lpc-root .lp-faq p { color: var(--c-muted); font-size: 1.02rem; }
+
+/* closing band: cyan block */
+.lpc-root .lp-section.lp-last { padding: 0; background: var(--c-bg); }
+.lpc-root .lp-band { background: #06B6D4; color: #0F172A; border-radius: 0; max-width: none; padding: 72px max(24px, calc((100% - var(--maxw)) / 2 + 24px)); }
+.lpc-root .lp-band h2 { color: #0F172A !important; font: 800 clamp(1.8rem, 3.8vw, 2.8rem)/1.05 var(--font-display); letter-spacing: -.03em; max-width: 16ch; margin: 0 0 12px; }
+.lpc-root .lp-band p { color: #0F172A; font-size: 1.1rem; }
+.lpc-root .lp-band .ui-btn.primary { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+.lpc-root .lp-band .ui-btn.primary:hover { background: #1D4ED8; border-color: #1D4ED8; }
+
+@media (max-width: 900px) {
+  .lpc-root .lp-hero-in { grid-template-columns: minmax(0, 1fr); padding-top: 48px; gap: 40px; }
+  .lpc-root .lpc-shapes .s2 { left: auto; right: -40px; bottom: auto; top: 46%; width: 110px; height: 110px; }
+  .lpc-root .ytf .ytf-in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .lpc-root .ytf .ytf-in > div:last-child { order: 0; }
+  .lpc-root .lp-vs-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lpc-root .lp-vs-row > span { border-radius: 0; }
+  .lpc-root .lp-vs-row > span:first-child { border-radius: 4px 4px 0 0; }
+  .lpc-root .lp-vs-row > span:last-child { border-radius: 0 0 4px 4px; padding: 12px 24px; }
+  .lpc-root .lp-vs { gap: 16px; }
+  .lpc-root .lp-how { gap: 40px; }
+  .lpc-root .lp-section { padding: 64px 0; }
+}
+@media (max-width: 640px) {
+  .lpc-root .lp-hero .lp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 48px; }
+  .lpc-root .lp-facts > div, .lpc-root .lp-facts > div:first-child, .lpc-root .lp-facts > div:last-child { border-radius: 0; padding: 16px; }
+  .lpc-root .lp-facts > div:last-child { grid-column: 1 / -1; }
+  .lpc-root .lp-pitch h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+  .lpc-root .lp-hero .lp-cta .ui-btn { width: 100%; }
+  .lpc-root .ytf .ytf-frame { outline-width: 8px; margin: 8px; }
+  .lpc-root .lp-band { padding: 48px 20px; }
+  .lpc-root .lp-section .lp-h { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+}
+      </style>
       <section class="lp-hero">
+        <div class="lpc-shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
         <div class="ui-wrap lp-hero-in">
           <div class="lp-pitch">
+            <!-- design-ok: kicker-eyebrow (approved round-C hero label) -->
+            <p class="lpc-eyebrow"><i></i>Free QA course and certificates</p>
             <h1>Catch every kind of bug. Even the ones AI writes.</h1>
             <p class="lead">Free, deeply researched training and certificates for testers and quality engineers: risk-based and exploratory testing, automation that stays green, AI-assisted testing, evals and red teaming for LLM products, performance, security, accessibility, and leading quality. Every basic fits in one module. The other 31 go deep.</p>
             <div class="lp-cta" anvil:name="guest_cta">
@@ -14,8 +229,10 @@
               <a class="ui-btn primary lg" href="#home">Your dashboard <i class="ic ic-arrow"></i></a>
               <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Bug Sense Check</a>
             </div>
+            <p class="lpc-legend" aria-hidden="true"><span><i class="lpc-red"></i>Bug found</span><span><i class="lpc-green"></i>Bug caught by a test</span></p>
           </div>
           <div class="lp-diagram">
+            <div class="lpc-panel-top" aria-hidden="true">Specimen tray<span><i></i><i></i><i></i></span></div>
             <anvil-component type="QA_Mastery.Components.BugBoard" name="bugboard"></anvil-component>
           </div>
         </div>
@@ -34,6 +251,7 @@
         <div class="ui-wrap">
           <div class="ytf-in">
             <div class="ytf-copy">
+              <p class="lpc-tag"><b>1:24</b>Video tour</p>
               <h2><svg viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0033"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/></svg>See QA Mastery in about a minute</h2>
               <p>A short video tour: the programs, the labs, the Bug Report Clinic and the certificates.</p>
               <a class="ytf-link" href="https://www.youtube.com/watch?v=IpJGW0sR5jI" target="_blank" rel="noopener">Watch on YouTube &#8599;</a>
@@ -50,6 +268,7 @@
 
       <section class="lp-section lp-practice" id="practice">
         <div class="ui-wrap">
+          <p class="lpc-tag"><b>3</b>Practice rooms</p>
           <h2 class="lp-h">Practise the job, not just the theory</h2>
           <p class="lp-sub">Three ways to test yourself the way hiring panels, developers and incident reviews will.</p>
           <div class="lp-pr-grid">
@@ -77,6 +296,7 @@
 
       <section class="lp-section" id="vs">
         <div class="ui-wrap">
+          <p class="lpc-tag"><b>5</b>Shifts in the job</p>
           <h2 class="lp-h">From running tests to owning quality</h2>
           <p class="lp-sub">Testers get hired for the left column. The people teams can&rsquo;t ship without are judged on the right one.</p>
           <div class="lp-vs" role="table" aria-label="What a test executor does versus what a quality engineer does">
@@ -113,6 +333,7 @@
       <section class="lp-section alt" id="how">
         <div class="ui-wrap lp-how">
           <div>
+            <p class="lpc-tag"><b>4</b>Steps per module</p>
             <h2 class="lp-h">How you learn here</h2>
             <p class="lp-sub">Reading about testing doesn&rsquo;t make you good at it. Every module makes you recall, judge and decide.</p>
             <ol class="lp-steps">
@@ -134,6 +355,7 @@
 
       <section class="lp-section" id="programs">
         <div class="ui-wrap">
+          <p class="lpc-tag"><b>10</b>Programs</p>
           <h2 class="lp-h">Ten programs, one craft</h2>
           <p class="lp-sub">Start with Foundations: every testing basic in one module, then risk, exploration and bug advocacy. Take the specialist programs in the order your next role needs. Foundations plus any four earns the Quality Architect credential.</p>
           <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="QA_Mastery.Items.TrackCard" prop:role='["lp-programs"]'></anvil-component>
@@ -142,6 +364,7 @@
 
       <section class="lp-section alt" id="labs">
         <div class="ui-wrap">
+          <p class="lpc-tag"><b>0</b>Installs needed</p>
           <h2 class="lp-h">Labs you can play with right now</h2>
           <p class="lp-sub">No account, nothing to install. Shape a test suite, watch flaky tests turn a pipeline red, hunt mutants, size an eval set, and estimate how many bugs are still hiding.</p>
           <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="QA_Mastery.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
@@ -150,6 +373,7 @@
 
       <section class="lp-section" id="incidents">
         <div class="ui-wrap">
+          <p class="lpc-tag"><b>!</b>Case files</p>
           <h2 class="lp-h">Learn from other teams&rsquo; bugs</h2>
           <p class="lp-sub">Publicly reported failures, from Therac-25 to AI chatbots that invented policies, each with the testing lesson, checked against the sources.</p>
           <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="QA_Mastery.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
@@ -160,6 +384,7 @@
       <section class="lp-section alt" id="certificate">
         <div class="ui-wrap lp-cert">
           <div class="lp-cert-txt">
+            <p class="lpc-tag"><b>ID</b>Public check</p>
             <h2 class="lp-h">A certificate that says what you did</h2>
             <p class="lp-sub">Every module, every drill learned, every challenge passed, and a final exam. Each certificate lists its modules and has a public verification page anyone can check.</p>
             <label class="ui-field lp-verify"><span>Check a credential ID</span>
@@ -186,6 +411,7 @@
 
       <section class="lp-section alt" id="faq">
         <div class="ui-wrap ui-narrow">
+          <p class="lpc-tag"><b>7</b>Before you start</p>
           <h2 class="lp-h">Questions</h2>
           <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
           <details class="lp-faq"><summary>Who is it for?</summary><p>Manual and exploratory testers who want to go further, automation engineers and SDETs, developers who own quality on their team, people testing AI features for the first time, and QA leads stepping up to Head of Quality.</p></details>
