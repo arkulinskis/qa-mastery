@@ -70,7 +70,7 @@
 /* pointing at what is wrong */
 .qx-pointing { border-color: #dc2626 !important; cursor: crosshair; } .qx-pointing .qx-screen * { cursor: crosshair; }
 .qx-pointing .qx-f { outline: 2px dashed #dc2626; outline-offset: 2px; background: #fee2e2; } .qx-pointing .qx-f:hover { background: #dc2626; color: #fff; }
-.qx-pointing :is(.qx-b, input, select) { opacity: .55; }
+.qx-pointing :is(.qx-b, input, select) { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #475569 !important; }
 .qx-hit { outline: 3px solid #dc2626; outline-offset: 2px; background: #fee2e2; }
 .qx-still { pointer-events: none; user-select: none; }
 @media (max-width: 640px) { .qx-device { border-width: 6px; } .qx-screen { grid-template-columns: minmax(0, 1fr); } .qx-kettle .qx-block:nth-child(2) { border-left: 0; } .qx-block { padding: 12px 14px; } }
@@ -192,4 +192,4 @@
 /* the bug of the day */
 .ui .qx-side .qx-dayh { font-size: 1.1rem; margin: 26px 0 6px; } .ui .qx-side h2 { font-size: 1.5rem; font-weight: 800; margin: 0 0 8px; }
 .qx-dayans { background: var(--c-good-soft); padding: 18px 20px; border-radius: 4px; } .qx-dayans p { margin: 0 0 8px; }
-.qx-daydev :is(.qx-b, input, select) { pointer-events: none; opacity: .6; }
+.qx-daydev :is(.qx-b, input, select) { pointer-events: none; background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #475569 !important; }
