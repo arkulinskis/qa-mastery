@@ -6,6 +6,10 @@ from ._anvil_designer import ModuleTemplate
 from ... import px, router, state
 
 
+# modules whose skill can be practised on a running app
+HUNT_FOR = {"core-toolkit": ("kettle", "Corner Kettle"), "core-risk": ("kettle", "Corner Kettle"), "core-explore": ("rooms", "Roomlight"), "core-bugs": ("kettle", "Corner Kettle")}
+
+
 class Module(ModuleTemplate):
     """#module/<id>: the public briefing (anyone can read it): the worked example, Do / Avoid, case files, sources, further reading and the module's lab. Members also get the
     three steps beside it: read the briefing (mark_read), drill (#study/<id>), the challenge (#challenge/<id>)."""
@@ -53,6 +57,11 @@ class Module(ModuleTemplate):
         self.dom_nodes["library_link"].setAttribute("href", "#library/" + t["id"])
         lab = m.get("lab")
         self.lab_card.visible = bool(lab)
+        self.hunt_card.visible = m["id"] in HUNT_FOR
+        if m["id"] in HUNT_FOR:
+            app, name = HUNT_FOR[m["id"]]
+            self.dom_nodes["hunt_link"].setAttribute("href", "#hunt/%s/1" % app)
+            px.set_text(self.dom_nodes["hunt_text"], "Try it on %s, with six planted bugs" % name)
         if lab:
             self.dom_nodes["lab_link"].setAttribute("href", "#labs/" + lab)
             px.set_text(self.dom_nodes["lab_text"], {"pyramid": "Suite shape lab", "flaky": "Flaky suite simulator", "mutant": "Mutant hunt",

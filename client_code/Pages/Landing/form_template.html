@@ -12,26 +12,12 @@
 .lpc-root .lp-section.alt { background: var(--c-surface); border: 0; }
 .lpc-root .lp-section .lp-h { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; margin: 0 0 16px; max-width: 18ch; }
 .lpc-root .lp-sub { color: var(--c-muted); font-size: 1.1rem; max-width: 46em; margin: 0 0 40px; }
-.lpc-root .lpc-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 6px 10px; border-radius: 4px;
-  background: #1D4ED8; color: #FFFFFF; font: 800 .75rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
-.lpc-root .lpc-tag b { font-weight: 800; color: #0F172A; background: #06B6D4; padding: 3px 6px; margin: -3px 0 -3px -4px; border-radius: 2px; }
-.lpc-root .ytf .ytf-copy p.lpc-tag { background: #1D4ED8; color: #FFFFFF; font: 800 .75rem/1 var(--font-body); margin: 0 0 16px; }
 .lpc-root .ui-btn:focus-visible, .lpc-root a:focus-visible { outline: 3px solid #06B6D4; outline-offset: 3px; }
 
 /* hero: one solid blue block */
 .lpc-root .lp-hero { position: relative; overflow: hidden; background: var(--c-hero); color: #FFFFFF; border: 0; }
-.lpc-root .lpc-shapes { position: absolute; inset: 0; pointer-events: none; }
-.lpc-root .lpc-shapes i { position: absolute; display: block; }
-.lpc-root .lpc-shapes .s1 { width: 420px; height: 420px; border-radius: 50%; background: #1E40AF; right: -120px; top: -140px; }
-.lpc-root .lpc-shapes .s2 { width: 160px; height: 160px; background: #06B6D4; left: 46%; bottom: 120px; transform: rotate(12deg); border-radius: 4px; opacity: 1; }
-.lpc-root .lpc-shapes .s3 { width: 28px; height: 28px; border-radius: 50%; background: #DC2626; left: 6%; top: 40px; }
 .lpc-root .lp-hero-in { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding-top: 72px; padding-bottom: 48px; }
-/* design-ok: kicker-eyebrow (the approved round-C hero: a navy label block is part of the flat block composition) */
-.lpc-root .lpc-eyebrow { display: inline-flex; gap: 8px; align-items: center; margin: 0 0 24px; padding: 8px 12px; background: #0F172A; color: #FFFFFF;
-  font: 800 .78rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; border-radius: 4px; }
-/* design-ok: kicker-eyebrow (its dot) */
-.lpc-root .lpc-eyebrow i { width: 10px; height: 10px; border-radius: 50%; background: #06B6D4; display: block; }
-.lpc-root .lp-pitch h1 { color: #FFFFFF; font-size: clamp(2.6rem, 5.4vw, 4.4rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; margin: 0 0 24px; max-width: 12ch; }
+.lpc-root .lp-pitch h1 { color: #FFFFFF; font-size: clamp(2.5rem, 4.8vw, 4rem); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; margin: 0 0 20px; max-width: 12ch; text-wrap: balance; }
 .lpc-root .lp-pitch .lead { color: #DBEAFE; font-size: 1.12rem; line-height: 1.6; max-width: 34em; margin: 0 0 32px; }
 .lpc-root .lp-hero .lp-cta { gap: 16px; }
 .lpc-root .lp-hero .ui-btn.primary { background: #FFFFFF; border-color: #FFFFFF; color: #1D4ED8; }
@@ -39,9 +25,9 @@
 .lpc-root .lp-hero .ui-btn:not(.primary) { background: transparent; border-color: #FFFFFF; color: #FFFFFF; }
 .lpc-root .lp-hero .ui-btn:not(.primary):hover { background: #1E40AF; }
 .lpc-root .lp-hero .ui-btn:focus-visible { outline-color: #FFFFFF; }
-.lpc-root .lpc-legend { display: flex; gap: 24px; flex-wrap: wrap; margin: 32px 0 0; font: 600 .9rem/1.2 var(--font-body); color: #FFFFFF; }
+.lpc-root .lpc-legend { display: flex; gap: 24px; flex-wrap: wrap; margin: 32px 0 0; font: 600 .9rem/1.2 var(--font-body); color: var(--c-ink); }
 .lpc-root .lpc-legend span { display: inline-flex; gap: 8px; align-items: center; }
-.lpc-root .lpc-legend i { width: 16px; height: 16px; border-radius: 4px; display: block; border: 2px solid #FFFFFF; }
+.lpc-root .lpc-legend i { width: 16px; height: 16px; border-radius: 4px; display: block; }
 .lpc-root .lpc-legend .lpc-red { background: #DC2626; }
 .lpc-root .lpc-legend .lpc-green { background: #15803D; }
 /* the specimen tray as a flat white panel */
@@ -56,16 +42,12 @@
 .lpc-root .lp-diagram .bbd-spec { border: 0; border-radius: 4px; background: var(--c-surface-2); }
 .lpc-root .lp-diagram .bbd-spec .pin { background: var(--c-ink); }
 .lpc-root .lp-diagram .bbd-bar { height: 8px; border-radius: 0; }
-/* facts: a strip of solid colour tiles */
-.lpc-root .lp-hero .lp-facts { position: relative; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0 0 72px; }
-.lpc-root .lp-facts > div { padding: 24px; border: 0; background: var(--c-surface); color: var(--c-ink); }
-.lpc-root .lp-facts > div:first-child { padding-left: 24px; border-radius: 4px 0 0 4px; background: #06B6D4; color: #0F172A; }
-.lpc-root .lp-facts > div:nth-child(3) { background: #0F172A; color: #FFFFFF; }
-.lpc-root .lp-facts > div:nth-child(4) { background: var(--c-brand-soft); }
-.lpc-root .lp-facts > div:last-child { border-radius: 0 4px 4px 0; background: #DC2626; color: #FFFFFF; }
-.lpc-root .lp-facts dt { color: inherit; font: 800 .75rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+/* facts: plain numbers on the blue */
+.lpc-root .lp-hero .lp-facts { display: flex; flex-wrap: wrap; gap: 20px 56px; padding: 0 0 56px; }
+.lpc-root .lp-facts > div { padding: 0; border: 0; }
+.lpc-root .lp-facts dt { color: #DBEAFE; font: 600 .95rem/1.2 var(--font-body); }
 /* design-ok: tight-leading (single-line display numbers) */
-.lpc-root .lp-facts dd { color: inherit; font: 800 clamp(2rem, 3.6vw, 3rem)/1 var(--font-display); margin: 12px 0 0; letter-spacing: -.03em; }
+.lpc-root .lp-facts dd { color: #FFFFFF; font: 800 clamp(1.8rem, 3vw, 2.5rem)/1 var(--font-display); margin: 6px 0 0; letter-spacing: -.03em; }
 
 /* video */
 .lpc-root .ytf { background: var(--c-bg); }
@@ -128,21 +110,25 @@
 .lpc-root .lp-callcard .cc-a .ui-badge { background: #B91C1C; color: #FFFFFF; border-radius: 4px; }
 .lpc-root .lp-callcard figcaption { padding: 16px 24px 24px; margin: 0; color: var(--c-muted); }
 
-/* programs */
+/* programs: an open list, two columns */
 .lpc-root #programs { background: var(--c-surface); }
-.lpc-root .px-pcard { border: 0; border-radius: 4px; box-shadow: none !important; background: var(--c-surface-2); }
-.lpc-root .px-pcard:hover { transform: none !important; outline: 3px solid var(--c-brand); outline-offset: 0; }
-.lpc-root .px-pcard .img { background: var(--c-brand-soft); border: 0; }
-.lpc-root .px-pcard .code { background: #0F172A; color: #FFFFFF; border-radius: 2px; }
-.lpc-root .px-pcard h3 { font-weight: 800; letter-spacing: -.02em; }
-.lpc-root .px-pcard .role { color: var(--c-brand-text); text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 800; }
+.lpc-root .anvil-role-lp-programs > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.lpc-root .px-pcard { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: start; border: 0; border-top: 2px solid var(--c-line); border-radius: 0; box-shadow: none !important; background: transparent; padding: 24px 0; }
+.lpc-root .px-pcard:hover { transform: none !important; } .lpc-root .px-pcard:hover h3 { color: var(--c-brand-text); text-decoration: underline; }
+.lpc-root .px-pcard .img { background: var(--c-brand-soft); border: 0; border-radius: 4px; aspect-ratio: 1; min-height: 0; height: auto; } .lpc-root .px-pcard .code, .lpc-root .px-pcard .role { display: none; }
+.lpc-root .px-pcard .txt { padding: 0; } .lpc-root .px-pcard h3 { font-weight: 800; letter-spacing: -.02em; }
 .lpc-root .px-pcard p, .lpc-root .px-pcard .foot { color: var(--c-muted); }
+
+/* bug hunt: the real app at the left, how it works at the right */
+.lpc-root .lpc-hunt-in, .lpc-root .lpc-species { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.lpc-root .lpc-species { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+.lpc-root .lpc-device { container-type: inline-size; } .lpc-root .lpc-device-in { width: 125%; transform: scale(.8); transform-origin: 0 0; margin-bottom: -22%; }
+.lpc-root .lpc-how { margin: 0 0 32px; display: grid; gap: 16px; } .lpc-root .lpc-how dt { font: 800 1.15rem/1.3 var(--font-display); } .lpc-root .lpc-how dd { margin: 2px 0 0; color: var(--c-muted); max-width: 48ch; }
+.lpc-root .lpc-hunt .lp-sub { margin-bottom: 24px; }
 
 /* labs: cyan block */
 .lpc-root #labs { background: #06B6D4 !important; }
 .lpc-root #labs .lp-h, .lpc-root #labs .lp-sub { color: #0F172A; }
-.lpc-root #labs .lpc-tag { background: #0F172A; }
-.lpc-root #labs .lpc-tag b { background: #FFFFFF; }
 .lpc-root .lb-card { border: 0; border-radius: 4px; box-shadow: none; background: var(--c-surface); }
 .lpc-root .lb-card:hover { transform: none !important; outline: 3px solid #0F172A; outline-offset: 0; }
 .lpc-root .lb-card .fig { background: var(--c-surface-2); border: 0; }
@@ -160,7 +146,6 @@
 .lpc-root #certificate { background: var(--c-hero) !important; color: #FFFFFF; }
 .lpc-root #certificate .lp-h { color: #FFFFFF; }
 .lpc-root #certificate .lp-sub, .lpc-root #certificate .muted { color: #DBEAFE; }
-.lpc-root #certificate .lpc-tag { background: #0F172A; }
 .lpc-root #certificate .ui-field > span { color: #FFFFFF; font-weight: 700; }
 .lpc-root #certificate input { background: #FFFFFF; color: #0F172A; border: 0; border-radius: 4px; min-height: 48px; }
 .lpc-root #certificate .anvil-role-btn > button { background: #06B6D4; border: 0; color: #0F172A; min-height: 48px; border-radius: 4px; }
@@ -190,8 +175,9 @@
 .lpc-root .lp-band .ui-btn.primary:hover { background: #1D4ED8; border-color: #1D4ED8; }
 
 @media (max-width: 900px) {
+  .lpc-root .lpc-hunt-in, .lpc-root .lpc-species, .lpc-root .anvil-role-lp-programs > div { grid-template-columns: minmax(0, 1fr); }
+  .lpc-root .lpc-device { order: 2; }
   .lpc-root .lp-hero-in { grid-template-columns: minmax(0, 1fr); padding-top: 48px; gap: 40px; }
-  .lpc-root .lpc-shapes .s2 { left: auto; right: -40px; bottom: auto; top: 46%; width: 110px; height: 110px; }
   .lpc-root .ytf .ytf-in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .lpc-root .ytf .ytf-in > div:last-child { order: 0; }
   .lpc-root .lp-vs-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -203,9 +189,8 @@
   .lpc-root .lp-section { padding: 64px 0; }
 }
 @media (max-width: 640px) {
-  .lpc-root .lp-hero .lp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 48px; }
-  .lpc-root .lp-facts > div, .lpc-root .lp-facts > div:first-child, .lpc-root .lp-facts > div:last-child { border-radius: 0; padding: 16px; }
-  .lpc-root .lp-facts > div:last-child { grid-column: 1 / -1; }
+  .lpc-root .px-pcard { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; }
+  .lpc-root .lpc-device-in { width: 100%; transform: none; margin-bottom: 0; }
   .lpc-root .lp-pitch h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
   .lpc-root .lp-hero .lp-cta .ui-btn { width: 100%; }
   .lpc-root .ytf .ytf-frame { outline-width: 8px; margin: 8px; }
@@ -214,27 +199,20 @@
 }
       </style>
       <section class="lp-hero">
-        <div class="lpc-shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
         <div class="ui-wrap lp-hero-in">
           <div class="lp-pitch">
-            <!-- design-ok: kicker-eyebrow (approved round-C hero label) -->
-            <p class="lpc-eyebrow"><i></i>Free QA course and certificates</p>
-            <h1>Catch every kind of bug. Even the ones AI writes.</h1>
-            <p class="lead">Free, deeply researched training and certificates for testers and quality engineers: risk-based and exploratory testing, automation that stays green, AI-assisted testing, evals and red teaming for LLM products, performance, security, accessibility, and leading quality. Every basic fits in one module. The other 31 go deep.</p>
+            <h1>Your tests are green. Which bugs got through?</h1>
+            <p class="lead">Learn to find them. A free software testing course with practice apps full of planted bugs, from your first test case to testing AI agents. This team has 40 bugs and 15 minutes of pipeline: shape its tests and watch what falls out.</p>
             <div class="lp-cta" anvil:name="guest_cta">
               <a class="ui-btn primary lg" href="#auth/signup">Start free <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Take the 3-minute check</a>
+              <a class="ui-btn lg" href="#hunt/kettle/1"><i class="ic ic-bug"></i>Hunt a bug now, no account</a>
             </div>
             <div class="lp-cta" anvil:name="member_cta">
               <a class="ui-btn primary lg" href="#home">Your dashboard <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Bug Sense Check</a>
+              <a class="ui-btn lg" href="#hunt"><i class="ic ic-bug"></i>Bug Hunt</a>
             </div>
-            <p class="lpc-legend" aria-hidden="true"><span><i class="lpc-red"></i>Bug found</span><span><i class="lpc-green"></i>Bug caught by a test</span></p>
           </div>
-          <div class="lp-diagram">
-            <div class="lpc-panel-top" aria-hidden="true">Specimen tray<span><i></i><i></i><i></i></span></div>
-            <anvil-component type="QA_Mastery.Components.BugBoard" name="bugboard"></anvil-component>
-          </div>
+          <anvil-component type="QA_Mastery.Components.Budget" name="budget"></anvil-component>
         </div>
         <div class="ui-wrap">
           <dl class="lp-facts">
@@ -242,14 +220,29 @@
             <div><dt>Modules</dt><dd anvil:dom-node="n_modules">40</dd></div>
             <div><dt>Drills</dt><dd anvil:dom-node="n_items">400</dd></div>
             <div><dt>Case files</dt><dd anvil:dom-node="n_cases">29</dd></div>
-            <div><dt>Price</dt><dd>$0</dd></div>
+            <div><dt>Course price</dt><dd>$0</dd></div>
           </dl>
+        </div>
+      </section>
+
+      <section class="lp-section lpc-hunt" id="bughunt">
+        <div class="ui-wrap lpc-hunt-in">
+          <div class="lpc-device" aria-hidden="true"><div class="lpc-device-in"><div anvil:dom-node="shot"></div></div></div>
+          <div>
+            <h2 class="lp-h">Hunt bugs in apps that really run</h2>
+            <p class="lp-sub">A tea shop, a room planner, a money app and a support assistant. Each build has six planted bugs, and the team&rsquo;s own tests all pass.</p>
+            <dl class="lpc-how">
+              <div><dt>Use it like a customer</dt><dd>Every tap is recorded as a step.</dd></div>
+              <div><dt>Point at what is wrong</dt><dd>Pick the rule it breaks, say what you expected, and cut the steps nobody needs.</dd></div>
+              <div><dt>See if the report holds</dt><dd>Your steps are run again on a fresh copy. It comes back reproduced, not reproduced, or as designed, with the shortest route beside yours.</dd></div>
+            </dl>
+            <a class="ui-btn primary lg" href="#hunt/kettle/1">Hunt in the tea shop</a>
+          </div>
         </div>
       </section>
 
       <section class="lp-section lp-practice" id="practice">
         <div class="ui-wrap">
-          <p class="lpc-tag"><b>3</b>Practice rooms</p>
           <h2 class="lp-h">Practise the job, not just the theory</h2>
           <p class="lp-sub">Three ways to test yourself the way hiring panels, developers and incident reviews will.</p>
           <div class="lp-pr-grid">
@@ -275,9 +268,19 @@
         </div>
       </section>
 
+      <section class="lp-section" id="species">
+        <div class="ui-wrap lpc-species">
+          <div>
+            <h2 class="lp-h">Twelve kinds of bug, and the test that catches each</h2>
+            <p class="lp-sub">Run the tests and the red ones turn green, one kind at a time.</p>
+            <p class="lpc-legend" aria-hidden="true"><span><i class="lpc-red"></i>Loose</span><span><i class="lpc-green"></i>Caught by a test</span></p>
+          </div>
+          <div class="lp-diagram"><anvil-component type="QA_Mastery.Components.BugBoard" name="bugboard"></anvil-component></div>
+        </div>
+      </section>
+
       <section class="lp-section" id="vs">
         <div class="ui-wrap">
-          <p class="lpc-tag"><b>5</b>Shifts in the job</p>
           <h2 class="lp-h">From running tests to owning quality</h2>
           <p class="lp-sub">Testers get hired for the left column. The people teams can&rsquo;t ship without are judged on the right one.</p>
           <div class="lp-vs" role="table" aria-label="What a test executor does versus what a quality engineer does">
@@ -314,7 +317,6 @@
       <section class="lp-section alt" id="how">
         <div class="ui-wrap lp-how">
           <div>
-            <p class="lpc-tag"><b>4</b>Steps per module</p>
             <h2 class="lp-h">How you learn here</h2>
             <p class="lp-sub">Reading about testing doesn&rsquo;t make you good at it. Every module makes you recall, judge and decide.</p>
             <ol class="lp-steps">
@@ -336,7 +338,6 @@
 
       <section class="lp-section" id="programs">
         <div class="ui-wrap">
-          <p class="lpc-tag"><b>10</b>Programs</p>
           <h2 class="lp-h">Ten programs, one craft</h2>
           <p class="lp-sub">Start with Foundations: every testing basic in one module, then risk, exploration and bug advocacy. Take the specialist programs in the order your next role needs. Foundations plus any four earns the Quality Architect credential.</p>
           <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="QA_Mastery.Items.TrackCard" prop:role='["lp-programs"]'></anvil-component>
@@ -345,7 +346,6 @@
 
       <section class="lp-section alt" id="labs">
         <div class="ui-wrap">
-          <p class="lpc-tag"><b>0</b>Installs needed</p>
           <h2 class="lp-h">Labs you can play with right now</h2>
           <p class="lp-sub">No account, nothing to install. Shape a test suite, watch flaky tests turn a pipeline red, hunt mutants, size an eval set, and estimate how many bugs are still hiding.</p>
           <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="QA_Mastery.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
@@ -354,7 +354,6 @@
 
       <section class="lp-section" id="incidents">
         <div class="ui-wrap">
-          <p class="lpc-tag"><b>!</b>Case files</p>
           <h2 class="lp-h">Learn from other teams&rsquo; bugs</h2>
           <p class="lp-sub">Publicly reported failures, from Therac-25 to AI chatbots that invented policies, each with the testing lesson, checked against the sources.</p>
           <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="QA_Mastery.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
@@ -365,7 +364,6 @@
       <section class="lp-section alt" id="certificate">
         <div class="ui-wrap lp-cert">
           <div class="lp-cert-txt">
-            <p class="lpc-tag"><b>ID</b>Public check</p>
             <h2 class="lp-h">A certificate that says what you did</h2>
             <p class="lp-sub">Every module, every drill learned, every challenge passed, and a final exam. Each certificate lists its modules and has a public verification page anyone can check.</p>
             <label class="ui-field lp-verify"><span>Check a credential ID</span>
@@ -392,15 +390,14 @@
 
       <section class="lp-section alt" id="faq">
         <div class="ui-wrap ui-narrow">
-          <p class="lpc-tag"><b>7</b>Before you start</p>
           <h2 class="lp-h">Questions</h2>
-          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
+          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free, and so are the first Bug Hunt builds and a new one every week. There are no ads and we don&rsquo;t sell your data. When paid extras such as more Bug Hunt builds go on sale, it will be one payment, never a subscription, and what you&rsquo;ve earned stays yours.</p></details>
           <details class="lp-faq"><summary>Who is it for?</summary><p>Manual and exploratory testers who want to go further, automation engineers and SDETs, developers who own quality on their team, people testing AI features for the first time, and QA leads stepping up to Head of Quality.</p></details>
-          <details class="lp-faq"><summary>I already know the ISTQB basics. Will this bore me?</summary><p>No. Test levels, techniques like boundary values and decision tables, the seven principles and the vocabulary all fit in one module, with the senior critique of each. The other 31 modules cover what the job demands now: flaky suites, contract tests, AI-generated tests, LLM evals and judges, prompt injection, progressive delivery, observability, performance, security, accessibility law, metrics, building a quality org and regulated software.</p></details>
+          <details class="lp-faq"><summary>I already know the ISTQB basics. Will this bore me?</summary><p>No. Test levels, techniques like boundary values and decision tables, the seven principles and the vocabulary all fit in one module, with the senior critique of each. The other 39 modules cover what the job demands now: flaky suites, contract tests, AI-generated tests, LLM evals and judges, prompt injection, progressive delivery, observability, performance, security, accessibility law, metrics, building a quality org and regulated software.</p></details>
           <details class="lp-faq"><summary>Will AI replace testers?</summary><p>AI already writes tests, heals locators and explores apps. It also writes plausible code nobody has verified, confidently invents answers and opens new attack surfaces. The work moves toward judgement: deciding what to test, judging whether a test means anything, evaluating AI systems and owning the release decision. That is what this course trains.</p></details>
-          <details class="lp-faq"><summary>How long does it take?</summary><p>Each module is about an hour with drills and the challenge; each program is a few evenings. With five hours a week, all ten programs take about five months. Make a plan after you sign up and it&rsquo;ll give you dates.</p></details>
+          <details class="lp-faq"><summary>How long does it take?</summary><p>Each module is about an hour with drills and the challenge; each program is a few evenings. With five hours a week, all ten programs take about three months (55 hours by our count). Make a plan after you sign up and it&rsquo;ll give you dates.</p></details>
           <details class="lp-faq"><summary>Where does the content come from?</summary><p>From primary sources and the practitioners who shaped the field: ISTQB syllabi, Kaner, Bach and Bolton, Crispin and Gregory, Google&rsquo;s testing research, the SRE books, OWASP, W3C, NIST and the EU AI Act, papers on LLM evaluation, and public postmortems for the case files. Every module lists its sources and the Library links to the originals.</p></details>
-          <details class="lp-faq"><summary>Is the certificate accredited?</summary><p>No. It&rsquo;s issued by QA Mastery on its own authority, says exactly what you completed, and can be verified by anyone with the link. Treat it as evidence of work, not a licence.</p></details>
+          <details class="lp-faq"><summary>Is the certificate accredited?</summary><p>No. It isn&rsquo;t an ISTQB certification, and we don&rsquo;t promise a job or a salary. It&rsquo;s issued by QA Mastery on its own authority, says exactly what you completed, and can be verified by anyone with the link. Treat it as evidence of work, not a licence.</p></details>
         </div>
       </section>
 

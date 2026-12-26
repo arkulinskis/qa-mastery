@@ -90,7 +90,7 @@ def _open_to(me, app, build):
         return None
     if me is None:
         return "Sign in to open this build."
-    if Lifetime.unlocked(me) or _my_done(me, app, build):   # a finished hunt stays open for good
+    if Lifetime.unlocked(me, was_free=True) or _my_done(me, app, build):   # a finished hunt stays open for good
         return None
     return Lifetime.LOCKED_MESSAGE
 
@@ -334,12 +334,22 @@ def _best(rows):
 
 
 def summary(me):
-    """For Home: every bug ever planted for this member, by where it got away, and the last hunts."""
+    """For Home: every bug planted in this member's finished builds (best try each) by where it got away, the module that would
+    have caught most of the lost ones, and what is open."""
     rows = [r for r in app_tables.hunts.search(tables.order_by("created", ascending=False), user=me)]
     best = _best(rows)
+    past, gaps = 0, {}
+    for k, x in best.items():
+        row = [r for r in rows if (r["app"], int(r["build"])) == k and r["status"] == "done" and int(r["score"] or 0) == x["score"]][0]
+        kept = row["data"] or {}
+        past += _num(kept.get("past"))
+        for m in kept.get("gaps") or []:
+            gaps[m] = gaps.get(m, 0) + 1
+    gap = sorted([m for m in gaps if m in K.MODULES], key=lambda m: (-gaps[m], m))[:1]
     open_rows = [r for r in rows if r["status"] == "open"]
     wk = week_build()
-    return {"done": len(best), "found": sum(x["found"] for x in best.values()), "planted": sum(x["planted"] for x in best.values()),
+    return {"done": len(best), "found": sum(x["found"] for x in best.values()), "planted": sum(x["planted"] for x in best.values()), "past": past,
+            "gap": {"id": gap[0], "title": K.MODULES[gap[0]]["title"]} if gap else None,
             "open": {"app": open_rows[0]["app"], "build": int(open_rows[0]["build"]), "name": B.APPS[open_rows[0]["app"]]["name"]} if open_rows else None,
             "week": {"app": week_app(wk), "build": wk, "name": B.APPS[week_app(wk)]["name"], "done": (week_app(wk), wk) in best}}
 
@@ -469,6 +479,8 @@ def hunt_finish(app, build, data, client_day=None):
         from . import Learning as L
         first = not _my_done(me, app, build)
         row = _keep(me, app, build, data)
+        lost = [i for i in d["items"] if i["state"] != "found"]
+        row["data"] = dict(data, past=d["past"], gaps=sorted(set(i["module"] for i in lost)))   # for Home; clean_data drops both
         row.update(status="done", score=d["score"], found=d["found"], planted=d["planted"], finished=C.now())
         if first:
             gained = XP_FINISH + XP_BUG * d["found"]

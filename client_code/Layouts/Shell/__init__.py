@@ -5,7 +5,7 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 THEMES = ["auto", "light", "dark"]
 LEGAL_LINE = ("© %d QA Mastery. A free, independent training program: its certificates are issued on its own authority and "
@@ -56,6 +56,7 @@ class Shell(ShellTemplate):
     # ---- account menu
     @handle("avatar_button", "click")
     def avatar_button_click(self, **event_args):
+        self.lifetime_link.visible = state.me() is not None and lifetime.gate_on()   # nothing about prices until they are on sale
         self.menu.visible = not self.menu.visible
         state.set_control_attr(self.avatar_button, "aria-expanded", "true" if self.menu.visible else "false")
 
@@ -87,6 +88,10 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def lifetime_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
 
     def feedback_click(self, event):
         self.menu.visible = False

@@ -74,7 +74,7 @@
     flat();
     var rowsN = data.layers.length;
     function levelY(i) { return 2.55 - i * 1.72; }
-    var h = window.ND ? window.ND.stage(el, { fov: 30, camera: [0, 6.3, 13.4], look: [0, -0.25, 0], build: function (ctx) {
+    var h = window.ND ? window.ND.stage(el, { fov: 30, camera: [0, 6.3, 13.4], look: [0, -0.4, 0], build: function (ctx) {
       var T = ctx.THREE, S = ctx.scene, R = 2.25, floorY = levelY(rowsN);
       S.add(new T.HemisphereLight(0xffffff, 0x3b5fc4, 1.5));
       var key = new T.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 9, 6); S.add(key);
@@ -102,7 +102,7 @@
       });
       var disc = new T.Mesh(new T.CylinderGeometry(2.95, 3.02, 0.16, 80), mat('#0f172a', { roughness: 0.75 })); disc.position.y = floorY - 0.18; root.add(disc);
       var band = new T.Mesh(new T.TorusGeometry(2.95, 0.035, 10, 90), mat('#e23b3b')); band.rotation.x = Math.PI / 2; band.position.y = floorY - 0.1; root.add(band);
-      var blob = new T.Mesh(new T.PlaneGeometry(9.4, 9.4), new T.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.y = floorY - 0.28; root.add(blob);
+      var blob = new T.Mesh(new T.PlaneGeometry(7.2, 7.2), new T.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.y = floorY - 0.28; root.add(blob);
       // one beetle: a coloured shell, dark parts, and a white tick that appears when it is caught
       var shell = new T.SphereGeometry(0.2, 20, 14); shell.scale(0.86, 0.62, 1.12); shell.translate(0, 0.13, 0);
       var bits = [], head = new T.SphereGeometry(0.095, 14, 10); head.translate(0, 0.1, 0.235); bits.push(head);
@@ -160,7 +160,7 @@
       function tagsAt(w, hh) {
         var wide = w > 520, v = new T.Vector3();
         // a wide stage leaves room for the labels on the right; a narrow one puts the nets left of centre
-        ctx.camera.position.set(0, 6.3, wide ? 13.4 : 13.4 * Math.max(1, 1.02 * hh / w)); ctx.camera.lookAt(0, -0.25, 0); root.position.x = wide ? -0.9 : -0.55; ctx.camera.updateMatrixWorld(); root.updateMatrixWorld();
+        ctx.camera.position.set(0, 6.3, wide ? 13.4 : 13.4 * Math.max(1, 1.02 * hh / w)); ctx.camera.lookAt(0, -0.4, 0); root.position.x = wide ? -0.9 : -0.55; ctx.camera.updateMatrixWorld(); root.updateMatrixWorld();
         Array.prototype.forEach.call(tags.children, function (t, i) {
           v.set(root.position.x + (i === rowsN ? 2.95 : 2.5), levelY(i), 0.4).project(ctx.camera);
           t.style.left = Math.min(w - t.offsetWidth - 6, (v.x + 1) / 2 * w + (wide ? 16 : 2)) + 'px'; t.style.top = (1 - v.y) / 2 * hh + 'px';

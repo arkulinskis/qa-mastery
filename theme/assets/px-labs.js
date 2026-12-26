@@ -98,15 +98,21 @@
       slider('a', 'API and integration tests', '0.6 s each, rarely flaky', 0, 800, 10, st.a) +
       slider('e', 'End-to-end UI tests', '45 s each, the flakiest', 0, 250, 5, st.e) +
       '<p class="small muted">Each layer catches different bugs: unit tests find logic slips, API tests find broken contracts between services, ' +
-      'only end-to-end tests see a whole journey. More tests in a layer find more, with diminishing returns.</p></div>' +
-      '<div class="lab-out"><div class="lab-pyr-shape" data-r="shape" aria-hidden="true"></div><div class="lab-kpis four">' +
+      'only end-to-end tests see a whole journey. More tests in a layer find more, with diminishing returns. This is a simplified model with made-up but consistent numbers, not a measurement of your team.</p></div>' +
+      '<div class="lab-out"><div class="qx-on-blue qx-lab-sieve"><div class="qx-sieve" data-r="sieve" role="img"></div></div><div class="lab-pyr-shape" data-r="shape" aria-hidden="true"></div><div class="lab-kpis four">' +
       '<div><span>Bugs caught</span><b data-r="caught"></b><small>goal: 36 of 40</small></div>' +
       '<div><span>Pipeline</span><b data-r="min"></b><small>goal: 15 min or less</small></div>' +
       '<div><span>Flaky red runs</span><b data-r="flaky"></b><small>per day, goal: under 1</small></div>' +
       '<div><span>Upkeep</span><b data-r="upkeep"></b><small>hours a week</small></div></div>' +
       '<ul class="lab-checks" data-r="kinds"></ul><p class="lab-verdict" data-r="verdict" role="status"></p></div></div></div>';
     function q(s) { return el.querySelector(s); }
+    var nets = null;
     function draw() {
+      if (window.QX && QX.suite && QX.sieve) {   // the same nets as on the landing, fed by the sliders
+        var d = QX.suite(st.u, st.a, st.e);
+        if (nets) nets.set(d); else nets = QX.sieve(q('[data-r=sieve]'), d);
+        q('[data-r=sieve]').setAttribute('aria-label', 'Unit tests catch ' + d.layers[0].stop + ' bugs, API tests ' + d.layers[1].stop + ', end-to-end tests ' + d.layers[2].stop + '; ' + d.floor + ' reach the users');
+      }
       ['u', 'a', 'e'].forEach(function (k) { q('[data-o=' + k + ']').textContent = num(st[k]); });
       var m = pyramidModel(st.u, st.a, st.e);
       var mx = Math.max(st.u / 10, st.a, st.e * 4, 1);
@@ -132,7 +138,7 @@
     }
     var stop = wire(el, function (e) { st[e.target.getAttribute('data-k')] = +e.target.value; draw(); });
     draw();
-    return stop;
+    return function () { stop(); if (nets) { nets.stop(); nets = null; } };
   }
 
   /* ================================================================ flaky: a little flake per test becomes a red pipeline */

@@ -1,9 +1,11 @@
+import json
+
 import anvil.server
 from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import LandingTemplate
-from ... import router, state
+from ... import bench, router, state
 
 SAMPLE = {"holder": "Priya Raman", "credential": "Certificate in Test Automation Engineering", "code": "QAM-AUT-2026-T4WX9N",
           "track": "aut", "demo": True,
@@ -13,8 +15,9 @@ SHOWN_CASES = ["crowdstrike", "aircanada", "knight"]
 
 
 class Landing(LandingTemplate):
-    """#landing (Persuade): the front door. The hero is the specimen tray (Components/BugBoard: twelve bug species a
-    test run turns from red to green), then running tests vs owning quality as a table, how learning works, the programs (get_catalog),
+    """#landing (Persuade): the front door. The hero is Components/Budget (a labelled example
+    team spends 15 pipeline minutes on three layers of tests; the bugs that get through fall out of the 3D sieve), then the Bug Hunt with a
+    real practice app, the practice rooms, the specimen tray (Components/BugBoard), running tests vs owning quality as a table, how learning works, the programs (get_catalog),
     the labs (get_labs), three case files, the sample certificate with a credential lookup, the Honour Roll
     (get_honour_roll) and questions. Static copy lives in the template."""
 
@@ -25,6 +28,8 @@ class Landing(LandingTemplate):
         self.band_guest.visible, self.band_member.visible = not me, bool(me)
         self.sample_cert.cert = dict(SAMPLE, issued=str(window.Date().toISOString()))
         state.set_control_attr(self.code_box, "aria-label", "Credential ID")
+        s = bench.run("kettle", [], [["add", "pot"], ["add", "mint"], ["set", "code", "POT5"], ["apply"]])[0]
+        window.QX.still(self.dom_nodes["shot"], json.dumps(bench.view("kettle", s)))
         cat = state.call("get_catalog")
         if cat:
             self.programs_panel.items = cat["tracks"]

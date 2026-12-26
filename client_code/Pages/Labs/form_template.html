@@ -4,6 +4,10 @@
       <anvil-component type="QA_Mastery.Components.Hero" name="hero"></anvil-component>
       <div class="ui-wrap lb-body">
         <div anvil:name="list_box">
+          <div class="qx-labhunt">
+            <div><h2>Bug Hunt</h2><p>Four running practice apps with planted bugs. Explore, report, and have your steps run again.</p></div>
+            <a class="ui-btn primary" href="#hunt">Open Bug Hunt</a>
+          </div>
           <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="QA_Mastery.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
           <p class="small muted lb-note">Labs run in your browser and send nothing anywhere. Members get their completed labs recorded, with XP the first time.</p>
         </div>

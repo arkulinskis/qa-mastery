@@ -115,7 +115,7 @@ def get_dashboard(client_day=None):
             "credentials": [{"track": k, "title": K.track_title(k), "credential": K.credential_name(k), "code": v["code"], "issued": v["issued"]}
                             for k, v in sorted(creds.items(), key=lambda kv: kv[1]["issued"] or "")],
             "week": [{"day": d.isoformat(), "active": d in seen_days} for d in week],
-            "case": K.case_brief(case), "honour": _honour(6), "plan": _plan(me), "check": _check(me), "loop": _loop(me)}
+            "case": K.case_brief(case), "honour": _honour(6), "plan": _plan(me), "check": _check(me), "loop": _loop(me), "hunt": _hunt(me)}
 
 
 def _check(me):
@@ -126,6 +126,11 @@ def _check(me):
 def _loop(me):
     from . import Loops
     return Loops.latest(me)
+
+
+def _hunt(me):
+    from . import Hunt
+    return Hunt.summary(me)
 
 
 def _plan(me):
