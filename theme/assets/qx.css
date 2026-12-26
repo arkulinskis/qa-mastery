@@ -193,3 +193,4 @@
 .ui .qx-side .qx-dayh { font-size: 1.1rem; margin: 26px 0 6px; } .ui .qx-side h2 { font-size: 1.5rem; font-weight: 800; margin: 0 0 8px; }
 .qx-dayans { background: var(--c-good-soft); padding: 18px 20px; border-radius: 4px; } .qx-dayans p { margin: 0 0 8px; }
 .qx-daydev :is(.qx-b, input, select) { pointer-events: none; background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #475569 !important; }
+.lb-after .ui-btn { white-space: normal; max-width: 100%; height: auto; }
