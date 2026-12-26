@@ -11,7 +11,7 @@
    Resolves to {ok, log}. Keep log lines ASCII (the Windows console). */
 (async function () {
   const PUBLIC = ['#landing', '#auth/signup', '#tracks', '#tracks/aut', '#module/aut-flaky', '#cases', '#cases/crowdstrike',
-                  '#verify/QAM-AUT-2026-T4WX9N', '#certificate/QAM-QAR-2026-D9RV3C', '#library', '#labs', '#labs/pyramid', '#labs/flaky', '#labs/mutant', '#labs/evals', '#labs/census', '#check', '#studio', '#studio/practice/checkout', '#studio/own/plan'];
+                  '#verify/QAM-AUT-2026-T4WX9N', '#certificate/QAM-QAR-2026-D9RV3C', '#library', '#hunt', '#hunt/kettle/1', '#labs', '#labs/pyramid', '#labs/flaky', '#labs/mutant', '#labs/evals', '#labs/census', '#check', '#studio', '#studio/practice/checkout', '#studio/own/plan'];
   const MEMBER = ['#home', '#loop', '#tracks/core', '#module/core-explore', '#study/core-bugs', '#challenge/ch-aut-flaky', '#exam/core',
                   '#credentials', '#profile', '#plan'];
   const OVERUSED = ['inter', 'roboto', 'plus jakarta sans', 'geist', 'space grotesk', 'fraunces'];

@@ -32,6 +32,10 @@ def check(M):
                 assert v["verdict"] == "found" and v["bug"] == b, (app, n, bugs, b, v)
                 past = H.walked_past(app, bugs, b, [x["steps"]])
                 assert past, (app, n, b, "not seen on the way")
+    # adding a thing and taking it away again is two wasted steps that can only go together
+    acts = [["add", "pot"], ["add", "earl"], ["add", "earl"], ["add", "mint"], ["less", "mint"]]
+    got = H.shortest("kettle", ["k1"], acts, "ship", "k1")
+    assert got == acts[:3], got
     return len(seen)
 
 

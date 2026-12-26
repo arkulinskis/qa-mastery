@@ -175,3 +175,5 @@
 @media (max-width: 700px) { .qx-budget-host .qx-sieve { height: 380px; } .qx-layers { grid-template-columns: minmax(0, 1fr); } .qx-layers .qx-layer { grid-template-columns: minmax(0, 1fr) auto; } }
 .qx-labhunt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: 0 0 28px; margin-bottom: 28px; border-bottom: 2px solid var(--c-line); } .ui .qx-labhunt h2 { font-size: 1.8rem; font-weight: 800; margin: 0 0 4px; } .qx-labhunt p { margin: 0; color: var(--c-muted); }
 .qx-lab-sieve { margin-bottom: 14px; } .qx-lab-sieve .qx-sieve { height: 380px; }
+/* the beetle in the debrief takes the colour of what became of it */
+.qx-bug .px-beetle :is(.bd, .hd) { fill: currentColor; } .qx-bug .px-beetle .lg { stroke: currentColor; }

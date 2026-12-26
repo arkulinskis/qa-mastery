@@ -144,17 +144,38 @@ def _causes(app, bugs, steps, field, shown):
     return out
 
 
+PAIRS_UP_TO = 16   # trying every pair gets slow on long reports
+
+
 def shortest(app, bugs, steps, field, bug):
-    """Leave out every step that isn't needed to show this bug (from the last to the first)."""
-    keep, i = list(steps), len(steps) - 1
-    while i >= 0:
-        less = keep[:i] + keep[i + 1:]
+    """Leave out every step that isn't needed to show this bug: one at a time from the last to the first, then two at a time
+    (adding a thing and taking it away again only goes together)."""
+    def shows(less):
         shown, err = _at(app, bugs, less, field)
-        if not err and shown != _at(app, [], less, field)[0]:
-            without, err2 = _at(app, [b for b in bugs if b != bug], less, field)
-            if err2 or without != shown:
+        if err or shown == _at(app, [], less, field)[0]:
+            return False
+        without, err2 = _at(app, [b for b in bugs if b != bug], less, field)
+        return bool(err2) or without != shown
+
+    def singles(keep):
+        for i in range(len(keep) - 1, -1, -1):
+            less = keep[:i] + keep[i + 1:]
+            if shows(less):
                 keep = less
-        i -= 1
+        return keep
+
+    keep = singles(list(steps))
+    again = len(keep) <= PAIRS_UP_TO
+    while again:
+        again = False
+        for a in range(len(keep) - 1, 0, -1):
+            for b in range(a - 1, -1, -1):
+                less = keep[:b] + keep[b + 1:a] + keep[a + 1:]
+                if less and shows(less):
+                    keep, again = singles(less), True
+                    break
+            if again:
+                break
     return keep
 
 

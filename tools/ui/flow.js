@@ -41,14 +41,21 @@
     // ---- landing (visitors)
     await page('#landing', () => $('.lp-hero h1') && $$('.px-pcard').length >= 7, 'landing');
     ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a Start free link');
-    await until(() => $$('.lp-hero .bbd-spec').length === 12, 'specimen tray hero');
-    await until(() => $$('.lp-hero .bbd-spec.caught').length === 12 && /ship it/.test($('.lp-hero .bbd-state').textContent), 'every bug caught green', 15000);
-    ok($('.lp-hero .bbd-spec[href="#module/llm-redteam"]'), 'landing: the specimen tray turns all twelve bugs green, each links to its module');
-    ok($('#watch .ytf-cover[data-yt-film="IpJGW0sR5jI"] img') && !$('#watch iframe'), 'landing: Watch section with a local cover, nothing loaded from YouTube before the press');
+    await until(() => /40 bugs/.test($('.lp-hero .qx-say').textContent), 'test budget hero');
+    const before = $('.lp-hero .qx-say').textContent;
+    await click('.lp-hero .anvil-role-btn button', 'Balanced');
+    await until(() => $('.lp-hero .qx-say').textContent !== before && /healthy/.test($('.lp-hero .qx-say').textContent), 'balanced suite is healthy');
+    ok(true, 'landing: the test budget answers to its buttons');
+    ok(vis($('.lpc-device .qx-device')), 'landing: the Bug Hunt shows the real practice app');
+    $('#species').scrollIntoView();
+    await until(() => $$('#species .bbd-spec').length === 12, 'specimen tray');
+    await until(() => $$('#species .bbd-spec.caught').length === 12 && /ship it/.test($('#species .bbd-state').textContent), 'every bug caught green', 15000);
+    ok($('#species .bbd-spec[href="#module/llm-redteam"]'), 'landing: the specimen tray turns all twelve bugs green, each links to its module');
+    ok($('#watch .ytf-cover[data-yt-film] img') && !$('#watch iframe'), 'landing: Watch section with a local cover, nothing loaded from YouTube before the press');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
     ok($$('.px-pcard').length === 10 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 10 programs, 5 labs and 3 case files from the server');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: running tests vs owning quality table and Privacy & Terms link');
-    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#check,#tracks,#labs,#library,#cases', 'header: visitors get the Bug Sense Check, Programs, Labs, Library, Cases');
+    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#hunt,#tracks,#labs,#library,#cases', 'header: visitors get the Bug Hunt, Programs, Labs, Library, Cases');
 
     // ---- members-only page sends visitors to sign in, then back
     await page('#credentials', () => true);
@@ -72,12 +79,12 @@
     ok($('.anvil-role-avatar button') && /TP/.test($('.anvil-role-avatar button').textContent), 'header: account button with initials');
 
     // ---- dashboard
-    await page('#home', () => $$('.hm-track').length >= 7, 'home');
+    await page('#home', () => $$('.hm-track').length >= 3, 'home');
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
-    ok($$('.hm-track').length === 10, 'dashboard lists the 10 programs');
-    ok($('.hm-next a[href="#module/core-toolkit"]'), 'dashboard suggests the first module');
-    ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
-    ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
+    ok($$('.hm-track').length === 3, 'dashboard offers a new member three programs to start with');
+    ok($('.qx-lead a[href="#module/core-toolkit"]'), 'dashboard suggests the first module');
+    ok($$('.ui-nav a').length === 7 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 7 header links; the week strip has 7 days');
+    ok(vis($('.qx-planask')) && !vis($('.anvil-role-plan-steps')), 'dashboard invites a new member to make a plan');
 
     // ---- module: read the briefing, then drill
     await page('#module/core-toolkit', () => $$('.px-para').length && $$('.px-src').length >= 2, 'module');
@@ -97,7 +104,7 @@
       await until(() => vis($('.st-done')) || ($('.px-drill .count').textContent !== before && vis($('.px-card .anvil-role-btn-lg button'))), 'next card', 15000);
     }
     await until(() => vis($('.st-done')), 'session summary');
-    ok(rated === 9, 'drilled all 9 items of the module (' + rated + ')');
+    ok(rated === 10, 'drilled all 10 items of the module (' + rated + ')');
     ok(/100%/.test($('.st-done').textContent), 'session summary shows the score');
 
     // ---- keyboard: Space reveals, 2 rates (a second module, one card)
@@ -123,8 +130,8 @@
     ok($('.ch-result.pass') && /100%/.test($('.ch-result').textContent), 'challenge passed at 100%');
     ok(/Module complete/.test($('.ch-result').textContent), 'briefing + drills + challenge completes the module');
     ok($$('.px-rub input').every((b) => b.disabled), 'the rubric is locked once the score is recorded');
-    await page('#home', () => $('.hm-next a[href]'), 'home again');
-    ok($('.hm-next a[href="#module/core-risk"]'), 'dashboard moves on to module 2');
+    await page('#home', () => $('.qx-lead a[href]'), 'home again');
+    ok($('.qx-lead a[href="#module/core-risk"]'), 'dashboard moves on to module 2');
 
     // ---- review, programs, examination, casebook
     await page('#study/review', () => vis($('.ui-empty')) || vis($('.px-card')), 'review');
@@ -205,8 +212,8 @@
     await click('.pl-form .anvil-role-btn-primary button', 'Build my plan');
     await until(() => $$('.pl-week').length >= 4, 'weeks appear', 30000);
     ok($('.pl-week.current') && $$('.px-step.done').length >= 1, 'plan: weeks with dates, this week marked, finished modules ticked');
-    await page('#home', () => vis($('.hm-plan')), 'home with a plan');
-    ok($$('.hm-plan .px-step').length >= 1, 'dashboard shows this week of the plan');
+    await page('#home', () => vis($('.qx-home .anvil-role-plan-steps')), 'home with a plan');
+    ok($$('.qx-home .px-step').length >= 1, 'dashboard shows this week of the plan');
 
     // ---- public verification + certificate of a demo credential
     await page('#verify/QAM-AUT-2026-T4WX9N', () => vis($('.vf-res')), 'verify');
