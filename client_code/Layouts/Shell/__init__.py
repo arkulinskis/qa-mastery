@@ -45,8 +45,8 @@ class Shell(ShellTemplate):
         self.ft_mine.visible = bool(me)
         self.ft_how.visible = not me
         if me:
-            self.avatar_button.text = state.initials(me.get("name"))
-            self.menu_name.text = me.get("name") or ""
+            self.avatar_button.text = state.initials(me.get("name") or me.get("email"))
+            self.menu_name.text = me.get("name") or "Your account"
             self.menu_email.text = me.get("email") or ""
             self.menu_rank.text = "%s · %d XP" % (me.get("rank"), me.get("xp") or 0) if me.get("rank") else ""
             self.menu_rank.visible = bool(me.get("rank"))

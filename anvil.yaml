@@ -632,6 +632,72 @@ db_schema:
     indexes: []
     server: full
     title: Module progress
+  hunts:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: app
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: build
+      type: number
+    - admin_ui:
+        order: 3
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 5
+        width: 200
+      name: score
+      type: number
+    - admin_ui:
+        order: 6
+        width: 200
+      name: found
+      type: number
+    - admin_ui:
+        order: 7
+        width: 200
+      name: planted
+      type: number
+    - admin_ui:
+        order: 8
+        width: 200
+      name: started
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 200
+      name: finished
+      type: datetime
+    - admin_ui:
+        order: 10
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 200
+      name: is_demo
+      type: bool
+    server: full
+    title: Bug hunts
   studio_docs:
     client: none
     columns:
@@ -901,6 +967,8 @@ metadata:
 name: QA Mastery
 native_deps:
   head_html: |
+    <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
+    <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
     <script src="_/theme/legal-kit.js?v=358474398e"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/qamastery.json and run seo.py, not here) -->
     <link rel="canonical" href="https://qamastery.yourupskill.com/">
@@ -958,7 +1026,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="74jgzfe" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=2f48104c97">
-    <link rel="stylesheet" href="_/theme/app.css?v=9bfc3012f2">
+    <link rel="stylesheet" href="_/theme/app.css?v=2c3f4560d9">
     <script src="_/theme/qa-figs.js?v=772d8931d6"></script>
     <script src="_/theme/px-kit.js?v=7f8979f936"></script>
     <script src="_/theme/px-labs.js?v=cddb125f29"></script>

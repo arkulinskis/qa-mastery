@@ -12,6 +12,9 @@
               <div><b>1</b><span anvil:dom-node="r2"></span></div>
               <div><b anvil:dom-node="r3n"></b><span anvil:dom-node="r3"></span></div>
             </div>
+            <label class="ui-field ex-name" anvil:name="name_field"><span>Name for your certificate <em>(without one it says &ldquo;QA Mastery member&rdquo;)</em></span>
+              <anvil-component type="TextBox" name="name_box"></anvil-component></label>
+            <p class="small muted">The certificate comes from QA Mastery itself. It is not an ISTQB certificate or another accredited qualification, and it promises no job or salary.</p>
             <label class="ui-check ex-honour"><input type="checkbox" anvil:dom-node="honour"><span><b>Honour code.</b> I will answer from memory without notes or help, and score myself strictly against the criteria. I understand my credential will carry my name and a public verification code.</span></label>
             <div class="ui-row end">
               <a class="ui-btn ghost" anvil:dom-node="not_now">Not now</a>
@@ -40,7 +43,7 @@
               </div>
             </div>
             <div anvil:name="mark_part">
-              <h3>Your answer</h3>
+              <h3>Your answer, as handed in</h3>
               <div class="ex-mine" anvil:dom-node="mine"></div>
               <h3>The examiners&rsquo; model answer</h3>
               <p class="ex-model" anvil:dom-node="model"></p>

@@ -16,7 +16,7 @@ class HonourCard(HonourCardTemplate):
         if h.get("compact"):
             n["a"].className = "px-honour compact"
         n["ini"].textContent = state.initials(h.get("name"))
-        n["name"].textContent = h.get("name") or ""
+        n["name"].textContent = (h.get("name") or "") + (" (sample)" if h.get("demo") else "")
         if h.get("compact"):
             n["title"].textContent = "%s · %s" % (h.get("credential") or "", px.ago(h.get("issued")))
             n["cred"].hidden = True

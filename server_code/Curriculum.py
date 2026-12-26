@@ -94,8 +94,13 @@ def item_public(item_id):
 
 def challenge_public(ch):
     return {"id": ch["id"], "title": ch["title"], "fig": ch.get("fig") or "director", "situation": ch["situation"],
-            "ask": ch["ask"], "model": ch["model"], "rubric": list(ch["rubric"]), "module": ch.get("module"),
+            "ask": ch["ask"], "criteria": len(ch["rubric"]), "module": ch.get("module"),
             "capstone_of": ch.get("capstone_of")}
+
+
+def marking(ch):
+    """The model answer and the criteria. Send these only after the learner has written an answer."""
+    return {"model": ch["model"], "rubric": list(ch["rubric"])}
 
 
 def case_brief(c):
