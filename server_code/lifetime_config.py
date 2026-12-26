@@ -1,14 +1,17 @@
 """What lifetime access means in THIS app (Lifetime.py is the same in every app; this file is the app's own).
 
     APP_NAME   shown on the offer and on the Stripe receipt
+    PRICE      what it costs, once, in dollars
     FREE       what everyone gets (shown on the offer, so people see what they keep)
-    PAID       what $34 unlocks (shown on the offer); keep each line short
-    CAPS       fair-use limits for lifetime buyers per month, e.g. {"scans": 20} (check with Lifetime.within_cap)
-    FREE_CAPS  the same limits for free users, e.g. {"scans": 3}
-Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; edit freely afterwards.
+    PAID       what it unlocks (shown on the offer); keep each line short
+    CAPS       fair-use limits for lifetime buyers per month (check with Lifetime.within_cap)
+    FREE_CAPS  the same limits for free users
 """
 APP_NAME = "QA Mastery"
-FREE = ["Everything you use today"]
-PAID = ["Every paid feature, for good"]
+PRICE = 39
+FREE = ["All ten programs, drills, challenges, examinations and certificates", "Every lab, the Bug Report Clinic, Interview Day, cases and the Library",
+        "Bug Hunt: two builds of Corner Kettle and Roomlight, and the build of the week"]
+PAID = ["Bug Hunt: Copper, an app that sends money, and Fern, a support assistant in three languages",
+        "Every further build of all four apps: the same app with six other bugs", "New practice apps we add to Bug Hunt"]
 CAPS = {}
 FREE_CAPS = {}

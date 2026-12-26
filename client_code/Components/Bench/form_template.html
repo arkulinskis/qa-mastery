@@ -1,0 +1,21 @@
+---
+custom_component: true
+properties: []
+events:
+  - name: did
+    description: "The learner used a control. act = the action (a list of strings, see bench.py)"
+    parameters:
+      - name: act
+        description: The action
+  - name: pointed
+    description: "The learner pointed at something on the screen. field = its id"
+    parameters:
+      - name: field
+        description: The field id
+toolbox_item:
+  title: Practice app
+  group: QA Mastery
+help_text: |
+  A Bug Hunt practice app on its device (QX.device in theme/assets/qx-bench.js). draw(view) paints a screen from bench.view().
+---
+<div anvil:dom-node="box"></div>

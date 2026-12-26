@@ -273,7 +273,7 @@ def debrief(app, build, data):
     bugs = A.planted(app, build)
     verdicts, taken = _judge_all(app, bugs, data["reports"])
     rules = dict((r[0], r) for r in B.APPS[app]["rules"])
-    items = []
+    items: list = []
     for b in bugs:
         x = A.ANSWERS[b]
         steps, says = x["steps"], B.run(app, bugs, x["steps"])[2]
@@ -294,7 +294,8 @@ def debrief(app, build, data):
     items.sort(key=lambda x: (order[x["state"]], -x["w"]))
     return {"score": points(caught, total, [v["score"] for v in verdicts if v["verdict"] == "found"], noise), "items": items,
             "found": len(taken), "past": sum(1 for x in items if x["state"] == "past"), "missed": sum(1 for x in items if x["state"] == "missed"),
-            "planted": len(bugs), "sent_back": noise, "reports": [_public(v) for v in verdicts], "tests": tests, "suite": len(B.APPS[app]["suite"]),
+            "planted": len(bugs), "sent_back": noise,
+            "reports": [dict(_public(v), says=B.run(app, bugs, r["steps"])[2]) for r, v in zip(data["reports"], verdicts)], "tests": tests, "suite": len(B.APPS[app]["suite"]),
             "steps": sum(len(x) for x in data["sessions"]), "sessions": len(data["sessions"]), "seconds": data["seconds"], "timed": data["timed"],
             "in_time": data["seconds"] <= INTERVIEW_SECONDS}
 
@@ -414,6 +415,21 @@ def hunt_report(app, build, data, report):
     if me is not None:
         _keep(me, app, build, data)
     return C.ok(result=_public(v), found=len(taken) + (1 if v["verdict"] == "found" else 0), count=len(bugs))
+
+
+@anvil.server.callable
+def hunt_state(app, build, data):
+    """What became of the reports of a hunt that is opened again."""
+    build = _num(build)
+    if not valid(app, build):
+        return C.fail("That build doesn't exist.")
+    why = _open_to(C.me(), app, build)
+    if why:
+        return C.fail(why)
+    if C.rate_limited("hunt_state", 60, 600):
+        return C.fail("Please wait a few minutes.")
+    verdicts, _ = _judge_all(app, A.planted(app, build), clean_data(data)["reports"])
+    return C.ok(reports=[{"verdict": v["verdict"], "head": v["head"], "score": v["score"]} for v in verdicts])
 
 
 @anvil.server.callable(require_user=True)

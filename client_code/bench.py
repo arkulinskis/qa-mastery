@@ -687,7 +687,7 @@ H_SUITE = [
 ]
 
 
-APPS = {
+APPS: dict = {
     "kettle": {"name": "Corner Kettle", "new": k_new, "act": k_act, "view": k_view, "rules": K_RULES, "suite": K_SUITE},
     "rooms": {"name": "Roomlight", "new": r_new, "act": r_act, "view": r_view, "rules": R_RULES, "suite": R_SUITE},
     "copper": {"name": "Copper", "new": w_new, "act": w_act, "view": w_view, "rules": W_RULES, "suite": W_SUITE},

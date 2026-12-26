@@ -33,13 +33,14 @@ PAGES = {
     "check": (None, "Bug Sense Check"),
     "studio": (None, "Bug Report Clinic"),
     "loop": ("user", "Interview Day"),
+    "hunt": (None, "Bug Hunt"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
        ("plan", "Plan", "calendar")]
-NAV_MORE = [("labs", "Labs", "flask"), ("library", "Library", "book")]
-GUEST_NAV = [("check", "Bug Sense Check", "target"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
+NAV_MORE = [("hunt", "Bug Hunt", "bug"), ("labs", "Labs", "flask"), ("library", "Library", "book")]
+GUEST_NAV = [("hunt", "Bug Hunt", "bug"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
              ("library", "Library", "book"), ("cases", "Cases", "alert")]
 APP_NAME = "QA Mastery"
 _r: dict = {"after": "", "listening": False}
@@ -101,6 +102,9 @@ def _form(name):
     if name == "studio":
         from .Pages.Studio import Studio
         return Studio
+    if name == "hunt":
+        from .Pages.Hunt import Hunt
+        return Hunt
     if name == "loop":
         from .Pages.Loop import Loop
         return Loop

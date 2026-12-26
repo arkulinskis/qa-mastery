@@ -1,0 +1,27 @@
+---
+custom_component: true
+properties: []
+toolbox_item:
+  title: Test budget (3D)
+  group: QA Mastery
+help_text: |
+  The landing's centrepiece: spend a test budget over three layers and see which bugs reach the users.
+---
+<div class="qx-budget-host">
+  <anvil-component type="QA_Mastery.Components.Sieve" name="sieve"></anvil-component>
+  <div class="qx-budget">
+    <div class="ui-row qx-presets" role="group" aria-label="Start from">
+      <anvil-component type="Button" name="cone_button" prop:text="Mostly end to end" prop:role='["btn", "btn-sm"]'></anvil-component>
+      <anvil-component type="Button" name="unit_button" prop:text="Only unit tests" prop:role='["btn", "btn-sm"]'></anvil-component>
+      <anvil-component type="Button" name="mix_button" prop:text="Balanced" prop:role='["btn", "btn-sm"]'></anvil-component>
+    </div>
+    <div class="qx-layers">
+      <div class="qx-layer"><span><b>Unit tests</b><small>0.02 s each</small></span><span class="qx-step"><button type="button" aria-label="Fewer unit tests" anvil:on-dom:click="self.unit_less">&minus;</button><output anvil:dom-node="u"></output><button type="button" aria-label="More unit tests" anvil:on-dom:click="self.unit_more">+</button></span></div>
+      <div class="qx-layer"><span><b>API tests</b><small>0.6 s each</small></span><span class="qx-step"><button type="button" aria-label="Fewer API tests" anvil:on-dom:click="self.api_less">&minus;</button><output anvil:dom-node="a"></output><button type="button" aria-label="More API tests" anvil:on-dom:click="self.api_more">+</button></span></div>
+      <div class="qx-layer"><span><b>End-to-end tests</b><small>45 s each</small></span><span class="qx-step"><button type="button" aria-label="Fewer end-to-end tests" anvil:on-dom:click="self.e2e_less">&minus;</button><output anvil:dom-node="e"></output><button type="button" aria-label="More end-to-end tests" anvil:on-dom:click="self.e2e_more">+</button></span></div>
+    </div>
+    <div class="qx-meter" anvil:dom-node="meter" aria-hidden="true"><i anvil:dom-node="fill"></i></div>
+    <p class="qx-say" anvil:dom-node="say" role="status"></p>
+    <p class="qx-small">Example team with 40 known bugs, worked out live from a simplified model. <a href="#labs/pyramid">See how it is worked out in the lab</a></p>
+  </div>
+</div>

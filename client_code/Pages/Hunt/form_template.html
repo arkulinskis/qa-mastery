@@ -1,0 +1,138 @@
+<anvil-form layout="QA_Mastery.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="qx-hunt">
+
+      <div anvil:name="list_part">
+        <anvil-component type="QA_Mastery.Components.Hero" name="hero"></anvil-component>
+        <section class="qx-week" anvil:name="week_box"><div class="qx-week-in">
+          <div><h2 anvil:dom-node="week_head"></h2><p anvil:dom-node="week_text"></p></div>
+          <a class="ui-btn" anvil:dom-node="week_go">Open this week&rsquo;s build</a>
+        </div></section>
+        <div class="ui-wrap">
+          <anvil-component type="RepeatingPanel" name="apps_panel" prop:item_template="QA_Mastery.Items.HuntApp" prop:role='["qx-apps"]'></anvil-component>
+          <section class="qx-sec">
+            <h2>How a report is judged</h2>
+            <p class="ui-measure">No AI and no opinion. Your steps are replayed on a fresh copy of the app and on a copy without bugs. If the two differ where you pointed, the report reproduces.
+              Each report earns up to 100: 40 for reproducing, 20 for the right rule, 10 for the right expected value, 20 when no step is wasted, 10 for a title someone can triage.</p>
+            <p class="ui-measure">The hunt&rsquo;s score is 60 points for the bugs you caught (high severity counts three times, medium twice) plus 40 for your average report, minus 2 for each report that was sent back.
+              The formula is ours: it measures practice here, not what an employer would think of you.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="qx-play" anvil:name="play_part">
+        <div class="qx-bar">
+          <div>
+            <h1 anvil:dom-node="p_title"></h1>
+            <p anvil:dom-node="p_charter"></p>
+          </div>
+          <div class="ui-row">
+            <span><span class="qx-dots" anvil:dom-node="dots" aria-hidden="true"></span><b anvil:dom-node="p_count" role="status"></b></span>
+            <span anvil:dom-node="p_clock" hidden></span>
+            <anvil-component type="Button" name="timed_button" prop:text="20-minute clock" prop:role='["btn", "btn-sm", "ic-clock"]' prop:tooltip="Practise under interview conditions"></anvil-component>
+            <anvil-component type="Button" name="finish_button" prop:text="Finish and see the answers" prop:role='["btn", "btn-sm", "ic-check"]'></anvil-component>
+          </div>
+        </div>
+        <div class="qx-cols">
+          <div>
+            <div class="qx-pointline" anvil:name="point_line" role="status">Click what is wrong on the screen. <button type="button" class="ui-btn sm" anvil:on-dom:click="self.point_cancel">Never mind</button></div>
+            <anvil-component type="QA_Mastery.Components.Bench" name="bench"></anvil-component>
+            <div class="qx-under">
+              <anvil-component type="Button" name="found_button" prop:text="I found something wrong" prop:role='["btn", "btn-primary", "ic-bug"]'></anvil-component>
+              <anvil-component type="Button" name="again_button" prop:text="Start the app over" prop:role='["btn", "ic-refresh"]'></anvil-component>
+              <span class="small muted" anvil:dom-node="session_note"></span>
+            </div>
+          </div>
+          <div class="qx-side" anvil:dom-node="side">
+            <div class="qx-tabs">
+              <anvil-component type="Button" name="tab_rules" prop:text="Rules" prop:role='["qx-tab"]'></anvil-component>
+              <anvil-component type="Button" name="tab_steps" prop:text="Your steps" prop:role='["qx-tab"]'></anvil-component>
+              <anvil-component type="Button" name="tab_report" prop:text="Reports" prop:role='["qx-tab"]'></anvil-component>
+              <anvil-component type="Button" name="tab_tests" prop:text="Team tests" prop:role='["qx-tab"]'></anvil-component>
+            </div>
+
+            <div anvil:name="rules_part">
+              <p class="muted">What the team promised. A bug is a difference between these rules and the app.</p>
+              <anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="QA_Mastery.Items.HuntRule"></anvil-component>
+            </div>
+
+            <div anvil:name="steps_part">
+              <p class="muted" anvil:dom-node="steps_note"></p>
+              <anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="QA_Mastery.Items.HuntStep"></anvil-component>
+            </div>
+
+            <div anvil:name="report_part">
+              <div class="qx-verdict" anvil:name="verdict_box" role="status">
+                <h2 anvil:dom-node="v_head"></h2><p anvil:dom-node="v_text"></p>
+              </div>
+              <anvil-component type="RepeatingPanel" name="marks_panel" prop:item_template="QA_Mastery.Items.HuntMark"></anvil-component>
+
+              <div class="qx-report" anvil:name="form_part">
+                <div class="qx-actual"><span anvil:dom-node="a_label"></span><b anvil:dom-node="a_text"></b></div>
+                <label class="ui-field"><span>Title <em>(where, and what goes wrong)</em></span><anvil-component type="TextBox" name="title_box"></anvil-component></label>
+                <label class="ui-field"><span>Which rule does it break?</span><anvil-component type="DropDown" name="rule_box"></anvil-component></label>
+                <label class="ui-field"><span>What should it show instead?</span><anvil-component type="TextBox" name="expected_box"></anvil-component></label>
+                <div>
+                  <div class="ui-row between"><b>Steps from a fresh start</b>
+                    <span class="ui-row"><anvil-component type="Button" name="all_button" prop:text="Tick all" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="none_button" prop:text="Untick all" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></span></div>
+                  <p class="small muted">Untick what a developer doesn&rsquo;t need. Leave out too much and it won&rsquo;t reproduce.</p>
+                  <div class="qx-steps-pick" tabindex="0" role="group" aria-label="Steps of this report"><anvil-component type="RepeatingPanel" name="ticks_panel" prop:item_template="QA_Mastery.Items.HuntTick"></anvil-component></div>
+                </div>
+                <label class="ui-field"><span>Severity</span><anvil-component type="DropDown" name="sev_box"></anvil-component></label>
+                <label class="ui-field"><span>Who does it hurt, and how? <em>(optional, goes into your saved report)</em></span><anvil-component type="TextArea" name="impact_box" prop:height="80"></anvil-component></label>
+                <div class="ui-row end">
+                  <anvil-component type="Button" name="drop_button" prop:text="Discard" prop:role='["btn", "btn-ghost"]'></anvil-component>
+                  <anvil-component type="Button" name="send_button" prop:text="Send to the developer" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+                </div>
+              </div>
+              <div anvil:name="filed_part">
+                <p class="muted" anvil:name="no_reports">Nothing filed yet. Use the app until something breaks a rule, then press <b>I found something wrong</b> and click it.</p>
+                <anvil-component type="RepeatingPanel" name="filed_panel" prop:item_template="QA_Mastery.Items.HuntFiled"></anvil-component>
+              </div>
+            </div>
+
+            <div anvil:name="tests_part">
+              <p class="muted" anvil:dom-node="tests_note"></p>
+              <div class="qx-tests" tabindex="0" role="group" aria-label="The team's test run"><anvil-component type="RepeatingPanel" name="tests_panel" prop:item_template="QA_Mastery.Items.HuntTest"></anvil-component></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div anvil:name="result_part">
+        <section class="qx-result"><div class="qx-result-in">
+          <div>
+            <h1 anvil:dom-node="r_title"></h1>
+            <div class="qx-big"><span anvil:dom-node="r_score"></span><small>of 100</small></div>
+            <p anvil:dom-node="r_text"></p>
+            <p anvil:dom-node="r_time"></p>
+            <div class="qx-under">
+              <a class="ui-btn" anvil:dom-node="r_next"></a>
+              <anvil-component type="Button" name="save_button" prop:text="Save my reports" prop:role='["btn", "ic-download"]' prop:tooltip="A text file (Markdown) with every report that reproduced"></anvil-component>
+              <a class="ui-btn" href="#hunt">All practice apps</a>
+            </div>
+            <p anvil:name="guest_note">This result is in this browser only. <a href="#auth/signup">Make a free account</a> to keep it.</p>
+          </div>
+          <anvil-component type="QA_Mastery.Components.Sieve" name="sieve"></anvil-component>
+        </div></section>
+        <div class="ui-wrap">
+          <section class="qx-sec">
+            <h2 anvil:dom-node="r_bugs"></h2>
+            <anvil-component type="RepeatingPanel" name="bugs_panel" prop:item_template="QA_Mastery.Items.HuntBug"></anvil-component>
+          </section>
+          <section class="qx-sec" anvil:name="after_part">
+            <div class="qx-sech"><h2>Your reports as tests</h2></div>
+            <p class="ui-measure" anvil:dom-node="r_tests"></p>
+            <div class="qx-tests" tabindex="0" role="group" aria-label="Test run with your reports"><anvil-component type="RepeatingPanel" name="after_panel" prop:item_template="QA_Mastery.Items.HuntTest"></anvil-component></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="ui-wrap ui-narrow" anvil:name="missing_part">
+        <div class="ui-empty"><i class="ic ic-bug"></i><h1 class="ce-missing" anvil:dom-node="m_head"></h1><p anvil:dom-node="m_text"></p>
+          <div class="ui-row"><anvil-component type="Button" name="offer_button" prop:text="See lifetime access" prop:role='["btn", "btn-primary"]'></anvil-component><a class="ui-btn" href="#hunt">All practice apps</a></div></div>
+      </div>
+      <anvil-component type="Timer" name="timer" prop:interval="0"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

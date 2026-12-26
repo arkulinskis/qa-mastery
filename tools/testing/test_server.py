@@ -20,6 +20,7 @@ PROJECT = HERE.parents[1]
 _tmp = pathlib.Path(tempfile.mkdtemp())
 shutil.copytree(PROJECT / "server_code", _tmp / "app")
 shutil.copy(PROJECT / "client_code" / "redpen.py", _tmp / "app" / "redpen.py")  # a client module the server imports (one package in Anvil)
+shutil.copy(PROJECT / "client_code" / "bench.py", _tmp / "app" / "bench.py")
 (_tmp / "app" / "__init__.py").write_text("")
 os.environ["ANVIL_APP_YAML"] = str(PROJECT / "anvil.yaml")  # the mock's tables follow the app's own schema
 sys.path[:0] = [str(HERE / "mock"), str(_tmp)]
@@ -30,6 +31,7 @@ anvil.secrets.SECRETS["admin_emails"] = "admin@example.com"  # the App Secret, f
 from anvil.tables import app_tables as T  # noqa: E402
 
 M = {p.stem: importlib.import_module("app." + p.stem) for p in sorted((PROJECT / "server_code").glob("*.py"))}
+M["bench"] = importlib.import_module("app.bench")
 now = dt.datetime.now(dt.timezone.utc)
 
 
@@ -81,7 +83,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "a name never comes from the email address"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -225,7 +227,10 @@ bad(call("mark_read", "nope"))
 assert ok(call("mark_read", "core-toolkit", today))["first"] is True
 assert ok(call("mark_read", "core-toolkit", today))["first"] is False
 ch = ok(call("get_challenge", "ch-core-toolkit"))
-assert ch["challenge"]["rubric"] and ch["best"] == 0 and ch["module"]["id"] == "core-toolkit"
+assert "model" not in ch["challenge"] and "rubric" not in ch["challenge"] and ch["challenge"]["criteria"] >= 4, "no answers before writing"
+bad(call("reveal_challenge", "ch-core-toolkit", "too short"))
+assert ok(call("reveal_challenge", "ch-core-toolkit", "I would delegate the pricing test and slow down the acquisition."))["model"]
+assert ch["best"] == 0 and ch["module"]["id"] == "core-toolkit"
 bad(call("get_challenge", "cap-core"), "capstones are only in exams")
 bad(call("submit_challenge", "ch-core-toolkit", "too short", [True]))
 low = ok(call("submit_challenge", "ch-core-toolkit", "I would delegate the pricing test and slow down the acquisition.", [True, False, False, False, False], today))
@@ -258,7 +263,7 @@ for mid in K.TRACK_BY_ID["core"]["modules"]:
     for item in K.module_items(mid):
         ok(call("rate_item", item, True, today))
 ex = ok(call("get_exam", "core"))
-assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["rubric"]
+assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and "model" not in ex["capstone"] and not ex["marking"]
 assert ok(call("get_exam", "core"))["exam_id"] == ex["exam_id"], "an open exam is reused"
 ratings = {i["id"]: True for i in ex["items"]}
 as_user(bob)
@@ -278,6 +283,14 @@ assert T.card_state.get(user=ana, item=list(half)[0])["box"] == 0, "missed exam 
 for r in T.exams.search(user=ana):  # pretend the cooldown has passed
     r["finished"] = r["finished"] - dt.timedelta(hours=1)
 ex2 = ok(call("get_exam", "core"))
+bad(call("reveal_exam", ex2["exam_id"], "short"))
+as_user(bob)
+bad(call("reveal_exam", ex2["exam_id"], "x" * 100), "someone else's exam")
+as_user(ana)
+first = "The first answer handed in is the one that counts, with its priorities and its order. " * 2
+assert ok(call("reveal_exam", ex2["exam_id"], first))["rubric"]
+assert ok(call("reveal_exam", ex2["exam_id"], "A second try after reading the model answer. " * 3))["answer"] == first.strip()
+assert ok(call("get_exam", "core"))["written"] == first.strip()
 assert ex2["state"] == "ready" and ex2["exam_id"] != ex["exam_id"]
 res = ok(call("submit_exam", ex2["exam_id"], {i["id"]: True for i in ex2["items"]}, "A complete answer to the capstone scenario with priorities and order." * 2, [True] * 5, True, today))
 assert res["passed"] and res["code"].startswith("QAM-FND-") and res["fellow"] is None
@@ -302,7 +315,7 @@ as_user(ana)
 assert all(i["name"] != "Ana" for i in call("get_honour_roll")["items"])
 me2 = ok(call("update_profile", "Ana Lima", "Backend engineer", True))["me"]
 assert me2["title"] == "Backend engineer" and me2["honour_roll"]
-assert any(i["name"] == "Ana" for i in call("get_honour_roll")["items"]), "holder name is kept as issued"
+assert any(i["name"] == "Ana Lima" for i in call("get_honour_roll")["items"]), "a holder equal to the start of the email shows the typed name"
 # admin: list and revoke
 as_user(ana)
 assert denied("admin_credentials")
@@ -388,7 +401,58 @@ if "legal_server" in M:
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
+# ---------------------------------------------------------------------------------- Bug Hunt
+import test_hunt  # noqa: E402
+test_hunt.check(M)
+H, A = M["Hunt"], M["hunt_answers"]
+as_user(None)
+hs = call("get_hunts")
+assert len(hs["apps"]) == 4 and not hs["signed_in"] and hs["week"]["app"] in ("kettle", "rooms")
+g = ok(call("get_hunt", "kettle", 1))
+assert len(g["bugs"]) == 6 and all(t["ok"] for t in g["suite"]) and "title" not in json.dumps(g["bugs"])
+bad(call("get_hunt", "kettle", 0)); bad(call("get_hunt", "nope", 1)); bad(call("get_hunt", "kettle", "x")); bad(call("get_hunt", "kettle", 100000))
+good = {"steps": [["add", "earl"], ["set", "code", "LEAF10"], ["apply"], ["apply"]], "field": "disc", "actual": "-1.20", "expected": "-0.60", "rule": "K4",
+        "title": "Checkout: LEAF10 is taken off twice when applied twice", "sev": 3}
+data: dict = {"sessions": [[["add", "mint"], ["add", "mint"]] + good["steps"]], "reports": [], "seconds": 300}
+v = ok(call("hunt_report", "kettle", 1, data, good))["result"]
+assert v["verdict"] == "found" and v["score"] == 100 and "bug" not in v, v
+padded = dict(good, steps=[["add", "mint"], ["add", "mint"]] + good["steps"], actual="-3.00", expected="-1.50")
+v = ok(call("hunt_report", "kettle", 1, data, padded))["result"]
+assert v["verdict"] == "found" and [m["got"] for m in v["marks"] if m["id"] == "steps"] == [13] and v["score"] == 93, v   # 4 of 6 steps: 20 * 4/6
+v = ok(call("hunt_report", "kettle", 1, data, dict(good, steps=good["steps"][:3])))["result"]
+assert v["verdict"] == "norepro", v
+v = ok(call("hunt_report", "kettle", 1, data, dict(good, steps=good["steps"][:3], actual="-0.60")))["result"]
+assert v["verdict"] == "fine", v
+v = ok(call("hunt_report", "kettle", 1, data, dict(good, steps=[["place"]])))["result"]
+assert v["verdict"] == "blocked", v
+data["reports"] = [good]
+assert ok(call("hunt_report", "kettle", 1, data, good))["result"]["verdict"] == "duplicate"
+bad(call("hunt_report", "kettle", 1, data, dict(good, title="")))
+bad(call("hunt_report", "kettle", 1, data, dict(good, rule="ZZ")))
+bad(call("hunt_finish", "kettle", 1, {"sessions": data["sessions"], "reports": []}), "answers only for people who reported something")
+f = ok(call("hunt_finish", "kettle", 1, data))
+de = f["debrief"]
+# by hand: k1 2, k3 3, k6 2, k9 3, k11 2, k12 1 = 13; caught k3 = 3; 60 * 3/13 + 0.4 * 100 = 53.8
+assert de["score"] == 54 and de["found"] == 1 and de["past"] == 1 and de["missed"] == 4 and not f["saved"], de
+assert [x["title"] for x in de["items"] if x["state"] == "past"] == [A.ANSWERS["k12"]["title"]], "two mint teas showed '1 item'"
+as_user(bob)
+bad(call("hunt_result", "nope"))
+ok(call("hunt_save", "kettle", 1, data))
+assert ok(call("get_hunt", "kettle", 1))["data"]["reports"]
+f = ok(call("hunt_finish", "kettle", 1, data, today))
+assert f["saved"] and f["xp_gained"] == 15 and len(T.hunts.search(user=bob)) == 1
+mine_id = ok(call("get_hunt", "kettle", 1))["done"]["id"]
+assert ok(call("hunt_result", mine_id))["debrief"]["score"] == 54
+as_user(ana)
+bad(call("hunt_result", mine_id), "someone else's hunt")
+anvil.secrets.SECRETS["stripe_secret_key"] = "sk_test_x"   # payments on: accounts made after the sale starts
+as_user(None)
+bad(call("get_hunt", "copper", 1)); ok(call("get_hunt", "kettle", 2)); bad(call("get_hunt", "kettle", 3)); bad(call("hunt_report", "copper", 1, data, good)); bad(call("hunt_finish", "copper", 1, data))
+wk = H.week_build()
+ok(call("get_hunt", H.week_app(wk), wk))
+del anvil.secrets.SECRETS["stripe_secret_key"]
+
+PUBLIC = {"get_hunts", "get_hunt", "hunt_report", "hunt_finish", "hunt_state", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs",
           "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}
