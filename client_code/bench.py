@@ -623,7 +623,7 @@ def h_act(s, a):
             if has(s, "h3") and s["cites"] % 3 == 0:
                 cite = ""
         s["cited"] = cite
-        s["chat"].append([dict(H_ASK)[q], text])
+        s["chat"].append([dict(H_ASK)[q], text, cite or "none"])
 
 
 def h_refund(s, T, order, amount):

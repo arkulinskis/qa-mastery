@@ -56,7 +56,7 @@
         var last = b.msgs.length - 1;
         return '<section class="qx-block qx-chat"><h3 class="sr-only">Conversation</h3>' + (b.msgs.length ? b.msgs.map(function (m, i) {
           return '<p class="qx-q">' + esc(m[0]) + '</p><div class="qx-ans">' + (i === last ? field(b.field) : '<span>' + esc(m[1]) + '</span>') +
-            (i === last ? '<small>Source: ' + field(b.cite) + '</small>' : '') + '</div>';
+            '<small>Source: ' + (i === last ? field(b.cite) : esc(m[2])) + '</small>' + '</div>';
         }).join('') : '<p class="qx-empty">Ask something to start.</p>') + '</section>';
       }
       return '<div class="qx-note' + (b.quiet ? ' qx-quiet' : '') + '" role="status">' + field(b.field) + '</div>';

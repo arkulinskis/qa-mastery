@@ -177,3 +177,15 @@
 .qx-lab-sieve { margin-bottom: 14px; } .qx-lab-sieve .qx-sieve { height: 380px; }
 /* the beetle in the debrief takes the colour of what became of it */
 .qx-bug .px-beetle :is(.bd, .hd) { fill: currentColor; } .qx-bug .px-beetle .lg { stroke: currentColor; }
+.qx-sec .ui-measure, .qx-sec p.ui-measure { max-width: 70ch; }
+@media (max-width: 600px) { .qx-result .qx-sieve, .qx-on-blue .qx-sieve { height: 330px; } }
+/* phone: both buttons of the hunt share one row at the bottom of the screen */
+@media (max-width: 600px) {
+  .qx-cols .qx-under { flex-wrap: nowrap; gap: 8px; } .qx-cols .qx-under button { padding-inline: 12px; font-size: .92rem; white-space: nowrap; }
+  .qx-bar .ui-row { gap: 8px; } .qx-bar button { padding-inline: 10px; font-size: .84rem; }
+}
+/* the Suite shape lab: numbers in the open, not in boxes */
+.lab-pyr .lab-kpis { gap: 12px 28px; margin: 4px 0 18px; } .lab-pyr .lab-kpis > div { border: 0; border-top: 2px solid var(--c-line); border-radius: 0; padding: 10px 0 0; background: transparent; }
+.lab-pyr .lab-checks { gap: 0; } .lab-pyr .lab-checks li { border: 0; border-top: 1px solid var(--c-line); border-radius: 0; padding: 10px 0 10px 26px; } .lab-pyr .lab-checks li::before { left: 0; }
+.lab-pyr .lab-out, .lab-pyr .lab-ctl { border: 0; padding: 0; background: transparent; }
+.qx-pointline { position: sticky; top: calc(var(--header-h) + 6px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }

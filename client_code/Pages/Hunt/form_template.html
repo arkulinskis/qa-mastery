@@ -35,11 +35,11 @@
         </div>
         <div class="qx-cols">
           <div>
-            <div class="qx-pointline" anvil:name="point_line" role="status">Click what is wrong on the screen. <button type="button" class="ui-btn sm" anvil:on-dom:click="self.point_cancel">Never mind</button></div>
+            <div class="qx-pointline" anvil:name="point_line" role="status"><span>Click the value that is wrong. In a conversation, that is the latest answer.</span> <button type="button" class="ui-btn sm" anvil:on-dom:click="self.point_cancel">Never mind</button></div>
             <anvil-component type="QA_Mastery.Components.Bench" name="bench"></anvil-component>
             <div class="qx-under">
               <anvil-component type="Button" name="found_button" prop:text="I found something wrong" prop:role='["btn", "btn-primary", "ic-bug"]'></anvil-component>
-              <anvil-component type="Button" name="again_button" prop:text="Start the app over" prop:role='["btn", "ic-refresh"]'></anvil-component>
+              <anvil-component type="Button" name="again_button" prop:text="Start over" prop:tooltip="A fresh copy of the app. Your steps so far are kept for the debrief." prop:role='["btn", "ic-refresh"]'></anvil-component>
               <span class="small muted" anvil:dom-node="session_note"></span>
             </div>
           </div>

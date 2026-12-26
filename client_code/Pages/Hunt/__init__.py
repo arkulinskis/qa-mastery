@@ -164,7 +164,7 @@ class Hunt(HuntTemplate):
     @handle("bench", "did")
     def bench_did(self, act, **event_args):
         if len(self.says) >= bench.MAX_STEPS:
-            state.toast("That's %d steps. Start the app over: a bug is easier to pin down from a fresh start." % bench.MAX_STEPS)
+            state.toast("That's %d steps. Press Start over: a bug is easier to pin down from a fresh start." % bench.MAX_STEPS)
             return
         say, err = bench.do(self.app, self.s, act)
         if err:
