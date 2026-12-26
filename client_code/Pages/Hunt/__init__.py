@@ -8,12 +8,13 @@ from anvil.js import window
 from ._anvil_designer import HuntTemplate
 from ... import bench, lifetime, px, router, state
 
-PARTS = ["list_part", "play_part", "result_part", "missing_part"]
+PARTS = ["day_part", "list_part", "play_part", "result_part", "missing_part"]
 TABS = ["rules", "steps", "report", "tests"]
 
 
 class Hunt(HuntTemplate):
-    """Bug Hunt. #hunt = the practice apps · #hunt/<app>/<build> = play · #hunt/result/<id> = a finished hunt.
+    """Bug Hunt. #hunt = the practice apps · #hunt/<app>/<build> = play · #hunt/result/<id> = a finished hunt ·
+    #hunt/today = the bug of the day: one screen, one wrong value.
 
     The app runs here (bench.py) while the learner explores; every action is a step in self.data["sessions"][-1]. A report is a
     choice of those steps, one thing on the screen, a rule and an expected value: hunt_report replays it on the server and says
@@ -32,6 +33,8 @@ class Hunt(HuntTemplate):
             self._open_result(args[1])
         elif len(args) >= 2:
             self._open(args[0], args[1])
+        elif args and args[0] == "today":
+            self._today()
         else:
             self._list()
 
@@ -54,6 +57,59 @@ class Hunt(HuntTemplate):
         n["week_go"].setAttribute("href", "#hunt/%s/%d" % (w["app"], w["build"]))
         self.apps_panel.items = d["apps"]
         self._show("list_part")
+
+    # ------------------------------------------------------------------------------------------- the bug of the day
+    def _today(self):
+        d = state.call("get_bug_today")
+        if not d:
+            return
+        self.today, self.tries, n = d, 0, self.dom_nodes
+        px.title("Bug of the day")
+        px.set_text(n["d_where"], "%s, %s" % (d["app"]["name"], d["app"]["who"][0].lower() + d["app"]["who"][1:]))
+        self.day_steps.items = [{"n": i + 1, "say": t} for i, t in enumerate(d["says"])]
+        self.day_rules.items = d["rules"]
+        self.day_bench.draw(d["view"])
+        self.day_bench.point(True)
+        self.day_answer.visible = False
+        self._show("day_part")
+        kept = str(state.store_get("bug-today") or "").split("|")
+        if len(kept) == 2 and kept[0] == d["day"]:
+            self._day_result(anvil.server.call("answer_bug_today", d["day"], "", True), kept[1])
+
+    @handle("day_bench", "pointed")
+    def day_bench_pointed(self, field, **event_args):
+        r = state.call("answer_bug_today", self.today["day"], field)
+        if not r:
+            return
+        self.tries += 1
+        if r["right"]:
+            how = "first" if self.tries == 1 else "later"
+            state.store_set("bug-today", "%s|%s" % (self.today["day"], how))
+            self._day_result(r, how)
+        else:
+            px.set_text(self.dom_nodes["d_say"], "%s is right. Check the numbers against the rules and point again." % r["label"])
+
+    def day_give_up(self, event):
+        r = state.call("answer_bug_today", self.today["day"], "", True)
+        if r:
+            state.store_set("bug-today", self.today["day"] + "|shown")
+            self._day_result(r, "shown")
+
+    def _day_result(self, r, how):
+        if not r.get("ok"):
+            return
+        n = self.dom_nodes
+        self.day_bench.point(False)
+        self.day_bench.mark(r["field"])
+        self.day_ask.visible, self.day_answer.visible = False, True
+        px.set_text(n["d_head"], {"first": "Found on the first try", "later": "Found it", "shown": "Here it is"}.get(how, "Here it is"))
+        px.set_text(n["d_title"], r["title"])
+        px.set_text(n["d_want"], "%s shows \"%s\". It should be \"%s\"." % (r["label"], r["shown"], r["want"]))
+        px.set_text(n["d_rule"], "%s: %s" % (r["rule"], r["rule_text"]))
+        px.set_text(n["d_cause"], r["cause"])
+        px.set_text(n["d_how"], r["how"])
+        px.set_text(n["d_mod"], r["module_title"])
+        n["d_mod"].setAttribute("href", "#module/" + r["module"])
 
     # ------------------------------------------------------------------------------------------- playing
     def _missing(self, head, text, offer=False):

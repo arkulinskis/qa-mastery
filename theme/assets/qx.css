@@ -189,3 +189,7 @@
 .lab-pyr .lab-checks { gap: 0; } .lab-pyr .lab-checks li { border: 0; border-top: 1px solid var(--c-line); border-radius: 0; padding: 10px 0 10px 26px; } .lab-pyr .lab-checks li::before { left: 0; }
 .lab-pyr .lab-out, .lab-pyr .lab-ctl { border: 0; padding: 0; background: transparent; }
 .qx-pointline { position: sticky; top: calc(var(--header-h) + 6px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+/* the bug of the day */
+.ui .qx-side .qx-dayh { font-size: 1.1rem; margin: 26px 0 6px; } .ui .qx-side h2 { font-size: 1.5rem; font-weight: 800; margin: 0 0 8px; }
+.qx-dayans { background: var(--c-good-soft); padding: 18px 20px; border-radius: 4px; } .qx-dayans p { margin: 0 0 8px; }
+.qx-daydev :is(.qx-b, input, select) { pointer-events: none; opacity: .6; }

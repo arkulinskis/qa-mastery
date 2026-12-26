@@ -31,7 +31,8 @@ components, RepeatingPanels).
   steps. The server replays the steps on the build and on a correct one and says reproduced, not reproduced, works as specified or
   already filed, with five marks (40/20/10/20/10). The debrief shows all six bugs, which ones were on the screen and walked past,
   the shortest route, and the reports as failing tests; Markdown export. Visitors play too (kept in the browser, joins the account
-  after sign-up). The build of the week is the same for everyone. No AI: the same steps always give the same verdict.
+  after sign-up). The build of the week is the same for everyone, and so is the bug of the day (`#hunt/today`): one screen, one wrong
+  value to point at, with the rule and the cause behind it. No AI: the same steps always give the same verdict.
 - **Programs** (`#tracks`, `#tracks/<id>`): 10 programs x 4 modules + a capstone each (40 modules, 400 drills:
   6 recall cards + 4 "green or red?" calls per module, 50 challenges):
   1. *Quality Foundations* (core): the whole testing toolkit in one sitting; risk-based testing; exploratory testing

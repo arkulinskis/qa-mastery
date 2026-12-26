@@ -10,7 +10,7 @@
 (async function () {
   /*AXE*/
   const PUBLIC = ['#landing', '#auth', '#auth/signup', '#tracks', '#tracks/aut', '#module/aut-flaky', '#cases', '#cases/crowdstrike',
-                  '#verify/QAM-AUT-2026-T4WX9N', '#certificate/QAM-QAR-2026-D9RV3C', '#library', '#hunt', '#hunt/kettle/1', '#labs', '#labs/pyramid', '#labs/flaky', '#labs/mutant', '#labs/evals', '#labs/census', '#check', '#studio', '#studio/practice/checkout', '#studio/own/plan'];
+                  '#verify/QAM-AUT-2026-T4WX9N', '#certificate/QAM-QAR-2026-D9RV3C', '#library', '#hunt', '#hunt/today', '#hunt/kettle/1', '#labs', '#labs/pyramid', '#labs/flaky', '#labs/mutant', '#labs/evals', '#labs/census', '#check', '#studio', '#studio/practice/checkout', '#studio/own/plan'];
   const MEMBER = ['#home', '#loop', '#tracks/core', '#module/core-explore', '#study/core-bugs', '#challenge/ch-aut-flaky', '#exam/core',
                   '#credentials', '#profile', '#plan'];
   const log = [], bad = [];

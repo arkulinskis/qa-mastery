@@ -452,7 +452,7 @@ wk = H.week_build()
 ok(call("get_hunt", H.week_app(wk), wk))
 del anvil.secrets.SECRETS["stripe_secret_key"]
 
-PUBLIC = {"get_hunts", "get_hunt", "hunt_report", "hunt_finish", "hunt_state", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
+PUBLIC = {"get_hunts", "get_bug_today", "answer_bug_today", "get_hunt", "hunt_report", "hunt_finish", "hunt_state", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs",
           "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}

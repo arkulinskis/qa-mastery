@@ -2,11 +2,38 @@
   <anvil-block slot="content">
     <div class="qx-hunt">
 
+      <div class="qx-play" anvil:name="day_part">
+        <div class="qx-bar"><div><h1>Bug of the day</h1><p>One screen, one wrong value. <span anvil:dom-node="d_where"></span></p></div></div>
+        <div class="qx-cols">
+          <div class="qx-daydev"><anvil-component type="QA_Mastery.Components.Bench" name="day_bench"></anvil-component></div>
+          <div class="qx-side">
+            <div anvil:name="day_ask">
+              <h2>Which value breaks a rule?</h2>
+              <p role="status" anvil:dom-node="d_say">Click it on the screen. Everybody gets the same screen today, and a new one tomorrow (midnight UTC).</p>
+              <button type="button" class="ui-btn sm" anvil:on-dom:click="self.day_give_up">Show me</button>
+            </div>
+            <div class="qx-dayans" anvil:name="day_answer" role="status">
+              <h2 anvil:dom-node="d_head"></h2>
+              <p><b anvil:dom-node="d_title"></b></p>
+              <p anvil:dom-node="d_want"></p>
+              <p class="muted" anvil:dom-node="d_rule"></p>
+              <p class="muted" anvil:dom-node="d_cause"></p>
+              <p><b>How to find this kind:</b> <span anvil:dom-node="d_how"></span> <a anvil:dom-node="d_mod"></a></p>
+              <div class="ui-row"><a class="ui-btn primary" href="#hunt">Hunt for six more</a></div>
+            </div>
+            <h3 class="qx-dayh">What was done</h3>
+            <anvil-component type="RepeatingPanel" name="day_steps" prop:item_template="QA_Mastery.Items.HuntStep"></anvil-component>
+            <h3 class="qx-dayh">The rules</h3>
+            <anvil-component type="RepeatingPanel" name="day_rules" prop:item_template="QA_Mastery.Items.HuntRule"></anvil-component>
+          </div>
+        </div>
+      </div>
+
       <div anvil:name="list_part">
         <anvil-component type="QA_Mastery.Components.Hero" name="hero"></anvil-component>
         <section class="qx-week" anvil:name="week_box"><div class="qx-week-in">
           <div><h2 anvil:dom-node="week_head"></h2><p anvil:dom-node="week_text"></p></div>
-          <a class="ui-btn" anvil:dom-node="week_go">Open this week&rsquo;s build</a>
+          <div class="ui-row"><a class="ui-btn" anvil:dom-node="week_go">Open this week&rsquo;s build</a><a class="ui-btn" href="#hunt/today">Bug of the day, 30 seconds</a></div>
         </div></section>
         <div class="ui-wrap">
           <anvil-component type="RepeatingPanel" name="apps_panel" prop:item_template="QA_Mastery.Items.HuntApp" prop:role='["qx-apps"]'></anvil-component>

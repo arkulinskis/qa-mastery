@@ -528,3 +528,53 @@ def hunt_delete(app, build):
     if row is not None:
         row.delete()
     return C.ok()
+
+
+# ------------------------------------------------------------------------------------------- the bug of the day
+def day_pick(day):
+    """(app, bug code) of a date, the same for everyone. Bugs of the four first builds never come up, so it spoils no first hunt."""
+    n = (day - dt.date(2026, 1, 5)).days
+    app = ORDER[n % len(ORDER)]
+    # only bugs that leave most of the screen right, or any click would do
+    good = [b for b in A.pool(app) if b not in A.FIRST[app] and 2 * len(_bug_screen(app, b)[3]) <= len(_bug_screen(app, b)[2])]
+    return app, good[(n // len(ORDER)) % len(good)]
+
+
+def _bug_screen(app, bug):
+    """(state, what was done, {field: (label, text)}, {wrong field: what it should show}) after the proof steps of one bug."""
+    steps = A.ANSWERS[bug]["steps"]
+    s, _, says = B.run(app, [bug], steps)
+    shown, want = B.seen(app, s), B.seen(app, B.run(app, [], steps)[0])
+    return s, says, shown, dict((f, want[f][1] if f in want else "nothing") for f in shown if f not in want or want[f][1] != shown[f][1])
+
+
+def _day_screen(day):
+    app, bug = day_pick(day)
+    return (app, bug) + _bug_screen(app, bug)
+
+
+@anvil.server.callable
+def get_bug_today():
+    """Public: one screen with one bug on it, and the steps that led there."""
+    day = C.now().date()
+    app, _, s, says, _, _ = _day_screen(day)
+    return {"day": day.isoformat(), "app": _brief(app), "view": B.view(app, s), "says": says, "rules": [list(r) for r in B.APPS[app]["rules"]]}
+
+
+@anvil.server.callable
+def answer_bug_today(day, field, give_up=False):
+    """Public: is this the wrong value? Says why only when it is right, or when the learner gives up."""
+    today = C.now().date()
+    if day != today.isoformat():
+        return C.fail("A new bug is out. Reload the page.")
+    app, bug, _, _, shown, wrong = _day_screen(today)
+    if not give_up and field not in shown:
+        return C.fail("Point at a value on the screen.")
+    if not give_up and field not in wrong:
+        return C.ok(right=False, label=shown[field][0])
+    x = A.ANSWERS[bug]
+    if give_up or field not in wrong:
+        field = x["field"]
+    rule = [r for r in B.APPS[app]["rules"] if r[0] == x["rule"]][0]
+    return C.ok(right=not give_up, field=field, label=shown[field][0], shown=shown[field][1], want=wrong[field], title=x["title"], cause=x["cause"], how=x["how"],
+                rule=rule[1], rule_text=rule[2], module=x["module"], module_title=K.MODULES[x["module"]]["title"])

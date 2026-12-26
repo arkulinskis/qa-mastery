@@ -36,6 +36,16 @@ def check(M):
     acts = [["add", "pot"], ["add", "earl"], ["add", "earl"], ["add", "mint"], ["less", "mint"]]
     got = H.shortest("kettle", ["k1"], acts, "ship", "k1")
     assert got == acts[:3], got
+    # the bug of the day: something is wrong on the screen on every day of a year, and it never comes from a first build
+    import datetime as dt
+    used = set()
+    for i in range(120):
+        day = dt.date(2026, 12, 26) + dt.timedelta(days=i)
+        app, bug, _, _, shown, wrong = H._day_screen(day)
+        assert H.A.ANSWERS[bug]["field"] in wrong and bug not in H.A.FIRST[app], (day, bug)
+        assert 2 * len(wrong) <= len(shown), (day, bug, "everything is wrong")
+        used.add(bug)
+    assert len(used) >= 12, used
     return len(seen)
 
 
