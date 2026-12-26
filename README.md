@@ -20,12 +20,18 @@ components, RepeatingPanels).
 ## What it does
 
 **For everyone (no account needed):**
-- **Landing page** (`#landing`): the hero is a specimen tray: twelve bug species pinned in a collector's box (off-by-one,
-  race condition, flaky wait, prompt injection, invented policy, double charge, timezone drift, missing alt text, retry
-  storm, stale cache, unit mix-up, healed-over bug) that a test run turns from bug red to beetle green; each links to the
-  module that teaches how to catch it. Then a Watch section (the pitch video https://youtu.be/IpJGW0sR5jI: local cover
-  `yt-cover.jpg`, youtube-nocookie loads only on press, legal-kit provider `youtube_play`), then "running tests vs owning quality", how learning works, the 10 programs, the 5
-  labs, 3 case files, a sample certificate with a credential lookup, the Honour Roll and an honest FAQ.
+- **Landing page** (`#landing`): the hero is a test budget (Components/Budget): a labelled example team with 40 bugs spends 15
+  pipeline minutes on three layers of tests, and the bugs that get through fall out of the 3D sieve (the numbers come from the
+  Suite shape lab's model). Then the Bug Hunt with a real practice app, the practice rooms, the specimen tray (twelve kinds of
+  bug that turn green), running tests vs owning quality, how learning works, the 10 programs, the 5 labs, 3 case files, a sample
+  certificate with a credential lookup, the Honour Roll, an honest FAQ and the two videos.
+- **Bug Hunt** (`#hunt`, `#hunt/<app>/<build>`): four practice apps that really run (Corner Kettle, a tea shop; Roomlight, meeting
+  rooms; Copper, sending money; Fern, a scripted support assistant in EN/FR/ES), each build with six planted bugs and a team suite
+  that is all green. Every tap is a step; the learner points at what is wrong, names the rule, the expected value and the fewest
+  steps. The server replays the steps on the build and on a correct one and says reproduced, not reproduced, works as specified or
+  already filed, with five marks (40/20/10/20/10). The debrief shows all six bugs, which ones were on the screen and walked past,
+  the shortest route, and the reports as failing tests; Markdown export. Visitors play too (kept in the browser, joins the account
+  after sign-up). The build of the week is the same for everyone. No AI: the same steps always give the same verdict.
 - **Programs** (`#tracks`, `#tracks/<id>`): 10 programs x 4 modules + a capstone each (40 modules, 400 drills:
   6 recall cards + 4 "green or red?" calls per module, 50 challenges):
   1. *Quality Foundations* (core): the whole testing toolkit in one sitting; risk-based testing; exploratory testing
@@ -43,7 +49,7 @@ components, RepeatingPanels).
   7. *Quality Leadership* (lead): test strategy and whole-team quality; metrics that matter; building the quality org;
      leading quality through the AI shift.
   8. *High-Stakes and Regulated Quality* (reg): safety-critical assurance; testing AI under regulation (EU AI Act as of
-     Nov 2026); validation with critical thinking; learning from failure.
+     Dec 2026); validation with critical thinking; learning from failure.
   9. *Data and ML Model Quality* (dat, added 2026-11-28): testing data pipelines and ETL; testing ML models beyond
      accuracy; ML in production (drift, skew, model releases); fairness and robustness testing.
   10. *Testing Specialist Systems* (sys, added 2026-11-28): API testing in depth (OWASP API Top 10 2023); properties,
@@ -55,7 +61,7 @@ components, RepeatingPanels).
   there is one.
 - **Labs** (`#labs`, `#labs/<id>`), all in the browser (theme/assets/px-labs.js):
   - *Suite shape lab* (pyramid): spend a budget across unit, API and end-to-end tests; goal 36 of 40 seeded bugs, a
-    pipeline under 15 minutes, under one flaky red run a day. Starts as an ice-cream cone.
+    pipeline under 15 minutes, under one flaky red run a day. Starts as an ice-cream cone. The 3D sieve above it follows the sliders.
   - *Flaky suite simulator* (flaky): 400 tests at 0.5% flake give about 13% green runs; retries go green but hide a
     real race-condition bug; quarantine + fixing waits reaches 97% with the bug still visible.
   - *Mutant hunt* (mutant): a shipping-fee function and 8 mutants; kill them all with six tests or fewer (three boundary
@@ -84,6 +90,12 @@ enterprise), XP and ranks (Bug Spotter to Head of Quality), Honour Roll opt-in, 
 **For admins** (`#admin`): overview, credentials register (revoke), old feedback, users, demo data. New feedback goes to
 Prepsto (link `74jgzfe`). Payments (lifetime/subscription/items) come from the template and stay off until a Stripe
 secret is set.
+
+## Price
+The course is free: programs, drills, challenges, exams, certificates, labs, clinic, Interview Day. One payment of $39 (no
+subscription) opens Copper, Fern and every further build of the four Bug Hunt apps. Always free: builds 1 and 2 of Corner Kettle
+and Roomlight, and the build of the week. Accounts made before the sale starts keep everything. Nothing about prices shows until
+the Anvil secret `stripe_secret_key` is set (server_code/Lifetime.py, lifetime_config.py; admin page "Lifetime sales").
 
 ## Tables
 

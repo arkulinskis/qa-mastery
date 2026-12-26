@@ -38,6 +38,7 @@ around them with an offset instead of whole files.
 |---|---|---|---|---|---|
 | #landing | anyone | Pages/Landing | 53/210 | get_cases, get_catalog, get_honour_roll, get_labs | #auth #cases #check #home #loop #studio #tracks #verify |
 | #auth | guest | Pages/Auth | 134/45 | – | #auth #landing |
+| #hunt | anyone | Pages/Hunt | (2026-12-26, map not regenerated yet) | get_hunts, get_hunt, hunt_report, hunt_state, hunt_save, hunt_finish, hunt_result, hunt_delete | #auth #module |
 | #home | user | Pages/Home | 119/119 | claim_check, get_dashboard | #check #credentials #loop #plan #studio #study #tracks |
 | #tracks | anyone | Pages/Tracks | 77/66 | get_catalog, get_track | #auth #credentials #tracks |
 | #module | anyone | Pages/Module | 125/90 | get_module, mark_read | #auth #study #tracks |

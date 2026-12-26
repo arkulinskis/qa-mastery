@@ -153,7 +153,7 @@
 .qx-then { font-weight: 600; }
 .qx-hunthome { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 48px; align-items: center; }
 .ui .qx-hunthome h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); font-weight: 800; margin: 0 0 12px; text-wrap: balance; } .qx-hunthome .ui-row { gap: 10px 20px; margin-top: 18px; }
-.qx-on-blue { background: var(--c-hero); color: #fff; border-radius: 4px; overflow: hidden; } .qx-on-blue .qx-sieve { height: 400px; }
+.qx-on-blue { background: var(--c-hero); color: #fff; border-radius: 4px; overflow: hidden; } .qx-on-blue .qx-sieve { height: 370px; }
 .qx-small { font-size: .88rem; margin: 0; } .qx-on-blue > .qx-small, .qx-on-blue .qx-small { padding: 0 18px 14px; color: #dbeafe; }
 .anvil-role-qx-tracks > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
 .anvil-role-qx-tracks .hm-track { border: 0; border-top: 1px solid var(--c-line); border-radius: 0; padding: 16px 0; background: transparent; }

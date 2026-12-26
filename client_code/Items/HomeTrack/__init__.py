@@ -16,6 +16,7 @@ class HomeTrack(HomeTrackTemplate):
         n["th"].textContent = t.get("code") or ""
         n["title"].textContent = t["title"]
         n["sub"].textContent = "%s · %d/%d modules" % (t.get("role") or "", s["modules_done"], s["modules"])
+        self.bar.visible = bool(s["pct"])   # no rows of empty bars
         self.bar.pct = s["pct"]
         self.bar.label = "%s progress" % t["title"]
         if s.get("certified"):
@@ -23,4 +24,4 @@ class HomeTrack(HomeTrackTemplate):
         elif s.get("exam_ready"):
             self.state_label.text, self.state_label.role = "Exam open", ["badge", "badge-brand"]
         else:
-            self.state_label.text, self.state_label.role = "%d%%" % s["pct"], ["fine-print"]
+            self.state_label.text, self.state_label.role = "%d%%" % s["pct"] if s["pct"] else "Not started", ["fine-print"]

@@ -170,6 +170,17 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   environment, impact, evidence) and "plan" (PLAN_COLS deep / light / accept with Items/RiskCard: risk, test, why,
   signal). Studio.BRIEFS = practice briefs with their own title + situation + module (checkout, agent, payday): the
   `start` drafts must grade D and the models A or B (tested). "My own" never calls the server.
+- **Bug Hunt** (#hunt): client_code/bench.py = the four apps as pure Python (Skulpt-safe: no f-strings, no re), run by the browser
+  AND the server: `run(app, bugs, steps)`, `seen(app, state)`. A bug is a code (k1, r1, w1, h1) that bench.py checks; its title,
+  proof steps, severity, rule and module are in server_code/hunt_answers.py (server only). server_code/Hunt.py judges by replaying
+  with and without each bug; `shortest` drops steps singly, then in pairs. A new bug needs: the branch in bench.py, an ANSWERS
+  entry with proof steps, green team tests with the bug in, and `python tools/testing/test_hunt.py` (every bug of hundreds of builds must be
+  provable). Never renumber codes or change `planted`: saved hunts are worked out again from build numbers. Fern's lines are
+  scripted; say so. tools/ui/hunt.js plays one hunt through.
+- **The sieve** (Components/Sieve, theme/assets/qx-nd.js): 3D nets for the landing budget, the Suite shape lab, Home and the debrief. It
+  only draws numbers it is given; every use has the same numbers in text beside it.
+- **Model answers stay on the server** until something is written: `reveal_challenge` / `reveal_exam`; public data carries only the
+  number of criteria. Holder and member names come from a typed name (`common.typed_name`), never from the email address.
 - **Interview Day** (#loop): server_code/Loops.py (ROUNDS strategy / technical / release / exec; LOOPS scaleup,
   aistartup, enterprise with fictional personas and pools of module challenges).
 - **Feedback**: Prepsto link `74jgzfe` (made 2026-11-27; kinds listed Bug first), in anvil.yaml, state.py, Shell and
@@ -177,7 +188,7 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 
 ## Recipes
 
-- **Lifetime ($34) paid feature:** client handler starts with `if not lifetime.gate("<feature>"): return` (`from ... import lifetime`); the server function checks `if not Lifetime.unlocked(me): return C.fail(Lifetime.LOCKED_MESSAGE)` (`from . import Lifetime`); add it to `PAID` in `server_code/lifetime_config.py`. Gate off (no `stripe_secret_key`) = everything free, so show prices or locks only when `lifetime.gate_on()`.
+- **Lifetime ($39) paid feature:** client handler starts with `if not lifetime.gate("<feature>"): return` (`from ... import lifetime`); the server function checks `if not Lifetime.unlocked(me): return C.fail(Lifetime.LOCKED_MESSAGE)` (`from . import Lifetime`); add it to `PAID` in `server_code/lifetime_config.py`. Gate off (no `stripe_secret_key`) = everything free, so show prices or locks only when `lifetime.gate_on()`.
 - **New table or column:** `db_schema` in anvil.yaml (same shape as the existing tables, `client: none`), then add it
   to server tests. Deploy, then the Schema Mismatch step. Personal data -> the legal kit (below).
 - **New server function:** in a server module + tests in tools/testing/test_server.py (happy path, bad input,
