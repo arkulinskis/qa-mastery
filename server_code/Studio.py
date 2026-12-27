@@ -137,6 +137,41 @@ BRIEFS: list = [
 ]
 BRIEF_BY_ID = {b["id"]: b for b in BRIEFS}
 
+# Why each part of the strong bug reports is written the way it is, shown beside the learner's own words
+WHY = {
+    "checkout": {
+        "title": "Place, code, and the action that triggers it. Somebody who reads only the title already knows where to look.",
+        "steps": "Starts from an empty cart and a named account, gives the exact products and prices, and has one action on each line. Step 3 also says what was still right, so the developer knows where it turns wrong.",
+        "expected": "A number, and the ticket that says so. Nobody has to discuss whether this is a bug.",
+        "actual": "What the page shows, how often it happened, and that the wrong amount is really charged. No guess about the cause.",
+        "environment": "The build and the flag. Without the flag the developer may look at the old checkout and see nothing.",
+        "impact": "Who, how much, and by when. That is what a triage meeting decides on; the word critical alone is not.",
+        "evidence": "A recording for people, a request id for the log. Each saves a question.",
+    },
+    "agent": {
+        "title": "Says what is wrong, when, and how often. The count matters: with an assistant, once can be chance.",
+        "steps": "The exact sentence that was sent, a new conversation every time, and ten repeats. That is how a failure that comes and goes can be reproduced.",
+        "expected": "The policy, with its version and section. The English answers show that the assistant can get it right.",
+        "actual": "The wrong sentence word for word, 4 of 10, and the clue that no source supports it.",
+        "environment": "Model version, temperature and the date of the index. Change one of them and the result changes.",
+        "impact": "What it can cost the bank and how many customers are touched.",
+        "evidence": "All ten runs, also the good ones, and the trace of each bad one.",
+    },
+}
+NOT_YET = {"bug": "Write the title, the steps, the expected and the actual result in your own words first. Then you see yours beside a strong one.",
+           "plan": "Write at least one risk of your own with a test for it first. Then you can compare."}
+MUST_WRITE = ["title", "steps", "expected", "actual"]
+
+
+def wrote(b, clean):
+    """Did they really write their own? Only then is the strong answer shown. Bug report: the four main parts filled in and no longer the
+    company's draft. Plan: at least one risk with a test that wasn't in the draft."""
+    start = redpen.clean(b["kind"], b["start"])
+    if b["kind"] == "bug":
+        return all(len(clean[k].strip()) >= 12 and clean[k] != start[k] for k in MUST_WRITE)
+    old = [(x["risk"], x["test"]) for col, _ in redpen.PLAN_COLS for x in start[col]]
+    return any(x["risk"].strip() and x["test"].strip() and (x["risk"], x["test"]) not in old for col, _ in redpen.PLAN_COLS for x in clean[col])
+
 
 def brief_public(b, with_model=False):
     m = K.MODULES.get(b["module"])
@@ -145,6 +180,7 @@ def brief_public(b, with_model=False):
     if with_model:
         out["model"] = b["model"]
         out["model_result"] = redpen.grade(b["kind"], b["model"])
+        out["why"] = WHY.get(b["id"], {})
     return out
 
 
@@ -154,7 +190,7 @@ def _doc_public(row, full=False):
     if full:
         out["doc"] = row["doc"]
         b = BRIEF_BY_ID.get(row["brief"])
-        out["brief_data"] = brief_public(b, with_model=True) if b else None
+        out["brief_data"] = brief_public(b, with_model=wrote(b, redpen.clean(b["kind"], row["doc"]))) if b else None
     return out
 
 
@@ -169,6 +205,17 @@ def _own(doc_id, me):
 def get_studio_briefs():
     """Public: the practice briefs (situation, ask, the draft to red-pen), without their model answers."""
     return {"briefs": [brief_public(b) for b in BRIEFS]}
+
+
+@anvil.server.callable
+def compare_studio_doc(brief_id, doc):
+    """Public: the strong answer for a brief, for somebody who has written theirs. Nothing is stored."""
+    b = BRIEF_BY_ID.get(brief_id) if isinstance(brief_id, str) else None
+    if b is None:
+        return C.fail("That practice brief doesn't exist.")
+    if not wrote(b, redpen.clean(b["kind"], doc)):
+        return C.fail(NOT_YET[b["kind"]])
+    return C.ok(brief=brief_public(b, with_model=True))
 
 
 @anvil.server.callable(require_user=True)

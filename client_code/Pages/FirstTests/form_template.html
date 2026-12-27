@@ -1,0 +1,88 @@
+<anvil-form layout="QA_Mastery.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="qx-tests-page">
+
+      <div anvil:name="list_part">
+        <anvil-component type="QA_Mastery.Components.Hero" name="hero"></anvil-component>
+        <div class="ui-wrap">
+          <section class="qx-sec qx-ftcols">
+            <div>
+              <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="QA_Mastery.Items.FirstTestRow"></anvil-component>
+            </div>
+            <div>
+              <h2 anvil:dom-node="s_head">Your suite</h2>
+              <p anvil:dom-node="s_text"></p>
+              <div class="qx-tests" anvil:name="suite_box" tabindex="0" role="group" aria-label="Your suite's test run"><anvil-component type="RepeatingPanel" name="suite_panel" prop:item_template="QA_Mastery.Items.HuntTest"></anvil-component></div>
+              <div class="qx-under">
+                <anvil-component type="Button" name="suite_button" prop:text="Run my suite" prop:role='["btn", "btn-primary"]'></anvil-component>
+                <anvil-component type="Button" name="save_button" prop:text="Save as a Playwright file" prop:role='["btn", "ic-download"]' prop:tooltip="Your tests in Playwright's syntax. Shown for learning: the practice apps have no address of their own, so the file was never run."></anvil-component>
+              </div>
+              <p class="small muted" anvil:dom-node="s_kept"></p>
+            </div>
+          </section>
+          <section class="qx-sec">
+            <h2>What kind of code is this?</h2>
+            <p class="ui-measure">A small practice language with nine kinds of line, made for this page. It is not Python or JavaScript, and nothing you type is run as code: each line is looked up on the screen of a practice app, and the app does that step.
+              What carries over to a real tool is the thinking: get the app ready, do one thing, compare one value with the rule.</p>
+            <p class="ui-measure">Under every test you can open the same test in Playwright&rsquo;s syntax, so you know what you will meet at work.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="qx-play" anvil:name="work_part">
+        <div class="qx-bar">
+          <div><h1 anvil:dom-node="w_title"></h1><p anvil:dom-node="w_need"></p></div>
+          <div class="ui-row"><a class="ui-btn sm" href="#tests">All ten tests</a></div>
+        </div>
+        <div class="qx-cols">
+          <div>
+            <div class="qx-pointline" anvil:name="point_line" role="status"><span>Click the value your test should check.</span> <button type="button" class="ui-btn sm" anvil:on-dom:click="self.point_cancel">Never mind</button></div>
+            <anvil-component type="QA_Mastery.Components.Bench" name="bench"></anvil-component>
+            <div class="qx-under">
+              <anvil-component type="Button" name="check_button" prop:text="Check a value" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
+              <anvil-component type="Button" name="undo_button" prop:text="Remove last line" prop:role='["btn"]'></anvil-component>
+              <span class="small muted" anvil:dom-node="w_state"></span>
+            </div>
+            <p class="small muted">This is the correct build, after the lines you have so far. Use the app and each step becomes a line of code.</p>
+          </div>
+          <div class="qx-side" anvil:dom-node="side">
+            <div anvil:name="rule_part"><anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="QA_Mastery.Items.HuntRule"></anvil-component></div>
+            <p anvil:dom-node="w_learn"></p>
+
+            <div class="qx-report" anvil:name="manual_part">
+              <h2>1. Write it for a person</h2>
+              <label class="ui-field"><span>What does this test protect?</span><anvil-component type="TextBox" name="title_box"></anvil-component></label>
+              <label class="ui-field"><span>Steps <em>(one on each line)</em></span><anvil-component type="TextArea" name="steps_box" prop:height="110"></anvil-component></label>
+              <label class="ui-field"><span>What should you see at the end? <em>(from the rule, not from the screen)</em></span><anvil-component type="TextBox" name="expected_box"></anvil-component></label>
+              <div class="ui-row end"><anvil-component type="Button" name="turn_button" prop:text="Turn it into code" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component></div>
+            </div>
+
+            <div anvil:name="code_part">
+              <div class="qx-sech qx-tight"><h2>2. Turn it into code</h2><button type="button" class="ui-btn sm ghost" anvil:on-dom:click="self.edit_manual">Edit the test for a person</button></div>
+              <label class="sr-only" for="qx-code">Your test, one step on each line</label>
+              <anvil-component type="TextArea" name="code_box" prop:height="270" prop:role='["qx-code"]'></anvil-component>
+              <p class="qx-codesay" role="status" anvil:dom-node="c_say"></p>
+              <div class="qx-under">
+                <anvil-component type="Button" name="run_button" prop:text="Run on both builds" prop:role='["btn", "btn-primary"]' prop:tooltip="Once on the correct build, once on a build with the bug"></anvil-component>
+                <anvil-component type="Button" name="hint_button" prop:text="Give me a hint" prop:role='["btn"]'></anvil-component>
+                <anvil-component type="Button" name="way_button" prop:text="Show one way" prop:role='["btn"]'></anvil-component>
+              </div>
+              <ol class="qx-hints" anvil:dom-node="hints"></ol>
+              <div class="qx-verdict" anvil:name="verdict_box" role="status">
+                <h2 anvil:dom-node="v_head"></h2><p anvil:dom-node="v_text"></p>
+                <div anvil:name="bug_part"><p><b anvil:dom-node="b_title"></b></p><p anvil:dom-node="b_cause"></p><p><b>How to find this kind:</b> <span anvil:dom-node="b_how"></span></p>
+                  <div class="ui-row"><a class="ui-btn primary" anvil:dom-node="b_next"></a></div></div>
+              </div>
+              <div anvil:name="way_part"><h3 class="qx-dayh">One way to write it</h3><pre class="qx-pre" tabindex="0" anvil:dom-node="way"></pre></div>
+              <details class="qx-more"><summary>The words you can use</summary>
+                <pre class="qx-pre" tabindex="0" anvil:dom-node="words"></pre></details>
+              <details class="qx-more"><summary>The same test in Playwright</summary>
+                <p class="small muted">Shown, not run: the practice app has no address of its own. The syntax follows <a href="https://playwright.dev/docs/locators" target="_blank" rel="noopener">Playwright&rsquo;s documentation</a>, read on 27 December 2026. It assumes the app gives each list row the listitem role and each value a test id.</p>
+                <pre class="qx-pre" tabindex="0" anvil:dom-node="pw"></pre></details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -27,6 +27,7 @@ from . import hunt_answers as A
 MAX_REPORT_STEPS = 40
 MAX_SESSIONS, MAX_REPORTS, MAX_BUILD = 30, 25, 400
 WEEK_BASE = 1000                      # build number 1000 + n = the build of the week n
+CLASS_BASE, CLASS_TOP = 100000, 999999   # builds of one class each (Classroom.py): only the people in that class can open them
 FREE_APPS, FREE_BUILDS = ("kettle", "rooms"), 2
 XP_FINISH, XP_BUG = 10, 5
 GONE = "(not on the screen)"
@@ -61,7 +62,13 @@ def week_app(build):
     return FREE_APPS[build % 2]
 
 
+def is_class(build):
+    return build >= CLASS_BASE
+
+
 def is_free(app, build):
+    if is_class(build):
+        return False
     if build >= WEEK_BASE:
         return build == week_build() and app == week_app(build)
     return app in FREE_APPS and build <= FREE_BUILDS
@@ -70,10 +77,14 @@ def is_free(app, build):
 def valid(app, build):
     if app not in B.APPS or isinstance(build, bool) or not isinstance(build, int):
         return False
+    if is_class(build):
+        return build <= CLASS_TOP
     return 1 <= build <= MAX_BUILD or (WEEK_BASE < build <= week_build() and app == week_app(build))
 
 
 def build_name(build):
+    if is_class(build):
+        return "Your class's build"
     return "Build of the week" if build >= WEEK_BASE else "Build %d" % build
 
 
@@ -86,6 +97,11 @@ def _num(v):
 
 def _open_to(me, app, build):
     """None when this person may play the build, else the message that says why not."""
+    if is_class(build):
+        from . import Classroom
+        if me is None:
+            return "This build belongs to a class. Sign in to open it."
+        return None if Classroom.may_play(me, app, build) else "This build belongs to a class you are not in."
     if is_free(app, build) or not Lifetime.gate_on():
         return None
     if me is None:
@@ -211,7 +227,8 @@ def _marks(report, bug, need, right):
             ("title", "A title someone can triage", 10 if good_title else 0, 10, "" if good_title else "Say where it happens and what goes wrong, in five words or more.")]
 
 
-def judge(app, bugs, report, taken=()):
+def judge(app, bugs, report, taken=(), quick=False):
+    """quick: only the verdict and the bug, without the marks (looking for the shortest route is the slow part)."""
     steps, field = report["steps"], report["field"]
     if not steps or not field:
         return {"verdict": "blocked", "head": "There is nothing to replay yet", "text": "Pick the steps and point at what is wrong.", "marks": [], "score": 0}
@@ -238,6 +255,8 @@ def judge(app, bugs, report, taken=()):
                 "bug": causes[0]}
     new.sort(key=lambda b: A.ANSWERS[b]["rule"] != report["rule"])
     bug = new[0]
+    if quick:
+        return {"verdict": "found", "head": "Reproduced", "bug": bug, "marks": [], "score": 0}
     need = len(shortest(app, bugs, steps, field, bug))
     marks = _marks(report, bug, need, right)
     text = "On a fresh build it shows \"%s\", a correct build shows \"%s\"." % (shown, right)
@@ -247,10 +266,10 @@ def judge(app, bugs, report, taken=()):
             "marks": [{"id": m[0], "label": m[1], "got": m[2], "of": m[3], "note": m[4]} for m in marks], "score": sum(m[2] for m in marks)}
 
 
-def _judge_all(app, bugs, reports):
+def _judge_all(app, bugs, reports, quick=False):
     out, taken = [], []
     for r in reports:
-        v = judge(app, bugs, r, taken)
+        v = judge(app, bugs, r, taken, quick)
         if v["verdict"] == "found":
             taken.append(v["bug"])
         out.append(v)
@@ -331,8 +350,26 @@ def _open_row(me, app, build):
     return None
 
 
+def merge(old, new):
+    """Two devices (or two quick clicks) saving the same hunt lose nothing: sessions and reports only the stored copy has stay in."""
+    old = clean_data(old)
+    ses = [x for x in old["sessions"] if not any(y[:len(x)] == x for y in new["sessions"])]
+    reps = [r for r in old["reports"] if r not in new["reports"]]
+    return {"sessions": (ses + new["sessions"])[-MAX_SESSIONS:], "reports": (reps + new["reports"])[:MAX_REPORTS],
+            "seconds": max(old["seconds"], new["seconds"]), "timed": old["timed"] or new["timed"]}
+
+
+@tables.in_transaction
 def _keep(me, app, build, data):
+    me = C.lock(me)
+    return _put(me, app, build, data)
+
+
+def _put(me, app, build, data):
+    """Inside a transaction that has locked the member's row."""
     row = _open_row(me, app, build)
+    if row is not None:
+        data = merge(row["data"], data)
     if row is None:
         return app_tables.hunts.add_row(user=me, app=app, build=build, status="open", data=data, score=None, found=None, planted=A.PER_BUILD,
                                         started=C.now(), finished=None, created=C.now(), is_demo=False)
@@ -480,6 +517,30 @@ def hunt_save(app, build, data):
     return C.ok()
 
 
+@tables.in_transaction
+def _finish(me, app, build, data, client_day):
+    """Close the hunt once: (debrief, the data it was worked out from, XP). A second click on Finish finds the closed hunt."""
+    from . import Learning as L
+    me = C.lock(me)
+    done = list(app_tables.hunts.search(user=me, app=app, build=build, status="done"))
+    if _open_row(me, app, build) is None:
+        for r in done:
+            old = clean_data(r["data"])
+            if old["sessions"] == data["sessions"] and old["reports"] == data["reports"]:
+                return debrief(app, build, old), old, 0
+    row = _put(me, app, build, data)
+    data = clean_data(row["data"])
+    d = debrief(app, build, data)
+    lost = [i for i in d["items"] if i["state"] != "found"]
+    row["data"] = dict(data, past=d["past"], gaps=sorted(set(i["module"] for i in lost)))   # for Home; clean_data drops both
+    row.update(status="done", score=d["score"], found=d["found"], planted=d["planted"], finished=C.now())
+    if done:
+        return d, data, 0
+    gained = XP_FINISH + XP_BUG * d["found"]
+    L.add_xp(me, gained, L.today(client_day))
+    return d, data, gained
+
+
 @anvil.server.callable
 def hunt_finish(app, build, data, client_day=None):
     """The debrief: everything is worked out again from the raw steps. Members keep the result."""
@@ -494,18 +555,10 @@ def hunt_finish(app, build, data, client_day=None):
     data = clean_data(data)
     if not data["reports"]:
         return C.fail("File at least one report first. The answers are for people who have looked.")
-    d = debrief(app, build, data)
-    gained = 0
-    if me is not None:
-        from . import Learning as L
-        first = not _my_done(me, app, build)
-        row = _keep(me, app, build, data)
-        lost = [i for i in d["items"] if i["state"] != "found"]
-        row["data"] = dict(data, past=d["past"], gaps=sorted(set(i["module"] for i in lost)))   # for Home; clean_data drops both
-        row.update(status="done", score=d["score"], found=d["found"], planted=d["planted"], finished=C.now())
-        if first:
-            gained = XP_FINISH + XP_BUG * d["found"]
-            L.add_xp(me, gained, L.today(client_day))
+    if me is None:
+        d, gained = debrief(app, build, data), 0
+    else:
+        d, data, gained = _finish(me, app, build, data, client_day)
     return C.ok(debrief=d, data=data, xp_gained=gained, saved=me is not None)
 
 

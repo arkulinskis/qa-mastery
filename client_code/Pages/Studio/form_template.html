@@ -93,6 +93,7 @@
               <div class="sd-actions">
                 <anvil-component type="Button" name="pen_button" prop:text="Red pen it" prop:role='["btn", "btn-primary", "btn-lg", "ic-pen"]'></anvil-component>
                 <anvil-component type="Button" name="save_button" prop:text="Save and see the model answer" prop:role='["btn", "btn-lg", "ic-check"]'></anvil-component>
+                <anvil-component type="Button" name="compare_button" prop:text="Compare with a strong report" prop:role='["btn", "btn-lg", "ic-check"]'></anvil-component>
                 <a class="ui-btn lg" anvil:dom-node="signin_link" href="#auth/signup"><i class="ic ic-lock"></i>Sign up to save</a>
                 <anvil-component type="Button" name="download_button" prop:text=".md" prop:tooltip="Download as Markdown" prop:role='["btn", "btn-ghost", "ic-download"]'></anvil-component>
                 <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "btn-ghost", "ic-print"]'></anvil-component>
@@ -118,10 +119,11 @@
 
           <section class="ui-card sd-model no-print" anvil:name="model_box">
             <div class="ui-row between">
-              <h2 class="px-ph">The model answer</h2>
+              <h2 class="px-ph" anvil:dom-node="model_head">The model answer</h2>
               <span class="ui-badge good" anvil:dom-node="model_grade"></span>
             </div>
             <p class="small muted">One strong answer, not the only one. Compare the choices, not the wording.</p>
+            <anvil-component type="RepeatingPanel" name="compare_panel" prop:item_template="QA_Mastery.Items.StudioCompare"></anvil-component>
             <anvil-component type="RichText" name="model_text" prop:format="markdown" prop:enable_slots="false" prop:role='["sd-md"]'></anvil-component>
             <p class="small"><a anvil:dom-node="model_ch">Study the module</a></p>
           </section>

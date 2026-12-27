@@ -82,6 +82,7 @@ class Studio(StudioTemplate):
         practice = mode in ("practice", "doc")
         self.brief_box.visible = practice
         self.save_button.visible = practice and bool(me)
+        self.compare_button.visible = practice and not me
         self.dom_nodes["signin_link"].hidden = not (practice and not me)
         self.clear_button.visible = mode == "own"
         self.model_box.visible = False
@@ -159,6 +160,12 @@ class Studio(StudioTemplate):
 
     def _draw_model(self, b):
         self.model_box.visible = True
+        side = b["kind"] == "bug"
+        self.compare_panel.visible, self.model_text.visible = side, not side
+        px.set_text(self.dom_nodes["model_head"], "Yours, and one a developer would thank you for" if side else "The model answer")
+        if side:
+            mine, why = self._collect(), b.get("why") or {}
+            self.compare_panel.items = [{"label": label, "mine": mine.get(key) or "", "model": b["model"].get(key) or "", "why": why.get(key) or ""} for key, label, _hint in redpen.DOC_FIELDS]
         self.model_text.content = redpen.to_markdown(b["kind"], "Model answer", b["model"], None).split("\n", 2)[2]
         mr = b.get("model_result") or redpen.grade(b["kind"], b["model"])
         px.set_text(self.dom_nodes["model_grade"], "Red pen: %s · %d/100" % (mr["grade"], mr["score"]))
@@ -314,6 +321,16 @@ class Studio(StudioTemplate):
         self._remember()
         router.remember_after(window.location.hash)
 
+    @handle("compare_button", "click")
+    def compare_button_click(self, **event_args):
+        """Visitors: compare without an account. Nothing is stored."""
+        if not self._brief:
+            return
+        r = state.call("compare_studio_doc", self._brief["id"], self._pen())
+        if r:
+            self._draw_model(r["brief"])
+            anvil.js.get_dom_node(self.model_box).scrollIntoView({"behavior": "smooth", "block": "start"})
+
     @handle("save_button", "click")
     def save_button_click(self, **event_args):
         if not self._brief:
@@ -334,13 +351,20 @@ class Studio(StudioTemplate):
             router.replace("studio", "doc", d["id"])
         self._result = r["result"]
         self._draw_result()
-        if d.get("brief_data"):
+        shown = bool(d["brief_data"] and d["brief_data"].get("model"))
+        if shown:
             self._draw_model(d["brief_data"])
+        else:
+            self.model_box.visible = False
         msg = "Saved: %s (%d/100)." % (r["result"]["grade"], r["result"]["score"])
         if r.get("xp_gained"):
             msg += " +%d XP for your first B." % r["xp_gained"]
             px.confetti()
+        if not shown:
+            msg += " Write the title, steps, expected and actual result in your own words to compare it with a strong one."
         state.toast(msg, "ok")
+        if not shown:
+            return
         anvil.js.get_dom_node(self.model_box).scrollIntoView({"behavior": "smooth", "block": "start"})
 
     # ---- download / print

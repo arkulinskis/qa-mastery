@@ -12,7 +12,7 @@ import re
 
 import anvil.server
 import anvil.users
-from anvil.tables import app_tables
+from anvil.tables import TransactionConflict, app_tables
 
 
 def now():
@@ -80,6 +80,38 @@ def typed_name(user):
 NO_NAME = "QA Mastery member"
 
 
+def shown_name(user):
+    """The typed name for people outside, or "" when there is none that may be shown: never an email address or the start of one."""
+    name = typed_name(user)
+    return "" if from_email(name, user) else name
+
+
+def from_email(name, user):
+    """Is this name an email address, or just the part before the @ of this person's own?"""
+    def bare(s):
+        return "".join(ch for ch in s.lower() if ch.isalnum())
+    local = ((user["email"] if user is not None else "") or "").split("@")[0]
+    return "@" in name or (bool(bare(local)) and bare(name) == bare(local))
+
+
+def lock(user):
+    """First line of a transaction that changes one person's things: two at once then touch the same row, and Anvil runs the
+    second one again on what the first one saved. The user row always exists, so this also covers the very first save."""
+    user["last_seen"] = now()
+    return user
+
+
+def whole(v, default, lo, hi):
+    """A whole number from the browser, inside its limits (default when it is not a number)."""
+    if isinstance(v, bool):
+        return default
+    try:
+        x = float(v)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return int(max(lo, min(hi, x))) if x == x else default
+
+
 def name_of(user):
     """For admin screens only (it can fall back to the start of the email address). Never show it to other members."""
     if user is None:
@@ -94,6 +126,8 @@ def live_user(user):
     try:
         user["email"]
         return user
+    except TransactionConflict:
+        raise
     except Exception:
         return None
 
@@ -104,6 +138,8 @@ def row_by_id(table, row_id):
         return None
     try:
         return table.get_by_id(row_id)
+    except TransactionConflict:   # not a missing row: Anvil has to run the whole transaction again
+        raise
     except Exception:
         return None
 

@@ -20,7 +20,8 @@ PROJECT = HERE.parents[1]
 _tmp = pathlib.Path(tempfile.mkdtemp())
 shutil.copytree(PROJECT / "server_code", _tmp / "app")
 shutil.copy(PROJECT / "client_code" / "redpen.py", _tmp / "app" / "redpen.py")  # a client module the server imports (one package in Anvil)
-shutil.copy(PROJECT / "client_code" / "bench.py", _tmp / "app" / "bench.py")
+for _m in ("bench", "testscript", "flakydoctor", "careerwords"):
+    shutil.copy(PROJECT / "client_code" / (_m + ".py"), _tmp / "app" / (_m + ".py"))
 (_tmp / "app" / "__init__.py").write_text("")
 os.environ["ANVIL_APP_YAML"] = str(PROJECT / "anvil.yaml")  # the mock's tables follow the app's own schema
 sys.path[:0] = [str(HERE / "mock"), str(_tmp)]
@@ -31,7 +32,8 @@ anvil.secrets.SECRETS["admin_emails"] = "admin@example.com"  # the App Secret, f
 from anvil.tables import app_tables as T  # noqa: E402
 
 M = {p.stem: importlib.import_module("app." + p.stem) for p in sorted((PROJECT / "server_code").glob("*.py"))}
-M["bench"] = importlib.import_module("app.bench")
+for _m in ("bench", "testscript", "flakydoctor", "careerwords"):
+    M[_m] = importlib.import_module("app." + _m)
 now = dt.datetime.now(dt.timezone.utc)
 
 
@@ -452,7 +454,118 @@ wk = H.week_build()
 ok(call("get_hunt", H.week_app(wk), wk))
 del anvil.secrets.SECRETS["stripe_secret_key"]
 
-PUBLIC = {"get_hunts", "get_bug_today", "answer_bug_today", "get_hunt", "hunt_report", "hunt_finish", "hunt_state", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
+# ---------------------------------------------------------------------------------- round 2: first ten tests
+FT, CR, TP, ST = M["FirstTests"], M["Classroom"], M["Tester"], M["Studio"]
+as_user(None)
+d = call("get_first_tests")
+assert len(d["lessons"]) == 10 and '"way"' not in json.dumps(d["lessons"]) and not d["done"]
+plan = {"title": "Double click", "steps": "Add tea\nDouble-click order", "expected": "one order"}
+for x in FT.LESSONS:
+    r = ok(call("check_first_test", x["n"], x["way"], plan))
+    assert r["result"]["verdict"] == "passed" and not r["saved"], x["n"]
+way1 = FT.BY_N[1]["way"]
+bad(call("check_first_test", 1, way1, {"title": "x"})); bad(call("check_first_test", 11, way1, plan)); bad(call("check_first_test", "1; drop", way1, plan))
+assert ok(call("check_first_test", 1, "import os", plan))["result"]["verdict"] == "read", "only the fixed grammar"
+bad(call("show_first_test", 1, "# nothing")); ok(call("show_first_test", 1, way1))
+s = ok(call("first_suite", {"1": way1, "99": "x"}))
+assert len(s["tests"]) == 1 and s["apps"][0]["caught"] >= 1
+as_user(ana)
+r = ok(call("check_first_test", 1, way1, plan, today)); assert r["saved"] and r["xp_gained"] == 10
+assert ok(call("check_first_test", 1, way1, plan, today))["xp_gained"] == 0 and len(T.first_tests.search(user=ana)) == 1
+as_user(bob)
+assert not call("get_first_tests")["done"], "somebody else's tests"
+
+# ---------------------------------------------------------------------------------- round 2: release, clinic, flaky page
+as_user(None)
+rel = call("get_releases")
+assert '"why"' not in json.dumps(rel) and '"ours"' not in json.dumps(rel)
+for x in M["Release"].SCENARIOS:
+    mine = dict((r[0], r[3]) for r in x["risks"])
+    assert sum(mine.values()) == rel["total"]
+    assert all(r["say"] == "Same as ours." for r in ok(call("compare_release", x["id"], mine))["rows"])
+bad(call("compare_release", "shop", {})); bad(call("compare_release", "shop", {"pay": 60, "code": 60, "mail": 60})); bad(call("compare_release", ["shop"], None))
+b = ST.BRIEF_BY_ID["checkout"]
+bad(call("compare_studio_doc", "checkout", b["start"])); bad(call("compare_studio_doc", "checkout", dict(b["start"], title="A better title for this")))
+assert ok(call("compare_studio_doc", "checkout", b["model"]))["brief"]["why"]["title"]
+assert '"model"' not in json.dumps(call("get_studio_briefs"))
+page = M["FlakyPage"].page_html("https://x.test")
+assert page.count("<h2>") >= 12 and "/#flaky" in page and M["FlakyPage"].PATH in M["seo_routes"].sitemap_xml("https://x.test")
+
+# ---------------------------------------------------------------------------------- round 2: career words
+CW = M["careerwords"]
+r = CW.translate("I never used Selenium\nI fixed bugs\nI reported bugs in Jira")
+assert not r["lines"][0]["terms"] and not r["lines"][1]["terms"] and r["lines"][2]["terms"] == ["Defect reporting and tracking"]
+assert all(x["out"].endswith(x["text"]) for x in r["lines"]), "their sentence stays as it is"
+assert [a["said"] for a in r["asks"] if a["term"] == "Selenium"] == [[]]
+for x in CW.TERMS:
+    assert x[3] in K.MODULES, x[0]
+assert all(x[2] in K.MODULES for x in CW.TOOLS)
+
+# ---------------------------------------------------------------------------------- round 2: tester profile
+as_user(None)
+assert denied("my_tester_profile") and denied("save_tester_profile", True, ["bugs"]) and denied("delete_tester_profile")
+bad(call("get_tester_profile", "nope")); bad(call("get_tester_profile", None))
+as_user(bob)
+p0 = ok(call("my_tester_profile"))
+assert not p0["on"] and not p0["exists"] and not p0["code"], "off until chosen"
+bad(call("save_tester_profile", True, [])); bad(call("save_tester_profile", True, "bugs"))
+code = ok(call("save_tester_profile", True, ["bugs", "certs", "evil"]))["code"]
+as_user(None)
+c = ok(call("get_tester_profile", code))["card"]
+assert c["name"] == "Bob Stone" and list(c["sections"]) == ["bugs", "certs"] and len(c["sections"]["bugs"]) == 1 and "@" not in json.dumps(c)
+as_user(bob)
+ok(call("save_tester_profile", False, ["bugs"]))
+as_user(None)
+gone = bad(call("get_tester_profile", code))
+as_user(bob)
+ok(call("save_tester_profile", True, ["bugs"])); ok(call("delete_tester_profile"))
+as_user(None)
+assert bad(call("get_tester_profile", code)) == gone and not T.tester_profiles.search()
+eve = person("eve.stone@example.com", "Eve Stone"); as_user(eve)
+bad(call("save_tester_profile", True, ["bugs"]), "a name made from the email address")
+
+# ---------------------------------------------------------------------------------- round 2: classroom
+as_user(None)
+for fn, args in [("my_classes", ()), ("get_class", ("x",)), ("class_findings", ("x", "y")), ("class_invite", ("AAAA",)), ("create_class", ("A class",)), ("join_class", ("AAAA", True)), ("leave_class", ("x",)),
+                 ("reset_class", ("x", "kettle", 1)), ("remove_from_class", ("x", "y")), ("renew_class_code", ("x",)), ("close_class", ("x",))]:
+    assert denied(fn, *args), fn
+as_user(ana)
+cid = ok(call("create_class", "Monday group"))["id"]
+cl = ok(call("get_class", cid)); build = cl["round"]["build"]
+assert H.is_class(build) and len(cl["key"]) == 6 and cl["seats"] == 8 and not cl["sold"]
+as_user(bob)
+bad(call("get_class", cid)); bad(call("get_hunt", "kettle", build)); bad(call("reset_class", cid, "kettle", build)); bad(call("close_class", cid)); bad(call("renew_class_code", cid)); bad(call("class_findings", cid, "x"))
+inv = ok(call("class_invite", cl["code"].lower())); assert inv["my_name"] == "Bob Stone" and not inv["already"]
+bad(call("join_class", cl["code"], False), "nothing is shared without the tick"); bad(call("join_class", "ZZZZZZZZ", True))
+ok(call("join_class", cl["code"], True)); ok(call("join_class", cl["code"], True)); assert len(T.class_members.search()) == 1
+ok(call("get_hunt", "kettle", build))
+b1 = A.planted("kettle", build)[0]; an = A.ANSWERS[b1]
+_, _, _ = M["bench"].run("kettle", [], an["steps"])
+bads, _, _ = M["bench"].run("kettle", [b1], an["steps"]); rights, _, _ = M["bench"].run("kettle", [], an["steps"])
+fld = an["field"]
+rep = {"steps": an["steps"], "field": fld, "actual": M["bench"].seen("kettle", bads)[fld][1], "expected": M["bench"].seen("kettle", rights)[fld][1], "rule": an["rule"], "title": "Found in class, quite clear", "impact": "", "sev": an["sev"]}
+hd = {"sessions": [an["steps"]], "reports": [rep], "seconds": 60, "timed": False}
+assert ok(call("hunt_report", "kettle", build, dict(hd, reports=[]), rep))["result"]["verdict"] == "found"
+ok(call("hunt_save", "kettle", build, hd))
+mine = ok(call("get_class", cid)); assert "people" not in mine and "key" not in mine and "code" not in mine and len(mine["reports"]) == 1
+as_user(ana)
+cl = ok(call("get_class", cid)); who = cl["people"][0]
+assert len(who["bugs"]) == 1 and "@" not in json.dumps(cl["people"])
+seen = ok(call("class_findings", cid, who["id"])); assert seen["reports"] == mine["reports"] and seen["line"] == mine["line"], "the learner sees exactly what the instructor sees"
+assert ok(call("reset_class", cid, "rooms", build))["changed"] and not ok(call("reset_class", cid, "rooms", build))["changed"], "two clicks, one round"
+bad(call("reset_class", cid, "nope", build))
+assert len(T.hunts.search(user=bob, build=build)) == 1, "a reset never touches a hunt"
+as_user(bob)
+ok(call("get_hunt", "kettle", build)); ok(call("leave_class", cid)); bad(call("get_class", cid)); ok(call("get_hunt", "kettle", build), "their own hunt stays theirs")
+as_user(ana)
+assert not ok(call("get_class", cid, 1))["people"]
+for i in range(9):
+    u = person("learner%d@example.com" % i, "Learner Number %d" % i); as_user(u)
+    (bad if i == 8 else ok)(call("join_class", cl["code"], True), "seat %d" % i)
+as_user(ana)
+ok(call("close_class", cid)); assert not T.classes.search() and not T.class_members.search()
+
+PUBLIC = {"get_first_tests", "check_first_test", "show_first_test", "first_suite", "get_releases", "compare_release", "compare_studio_doc", "get_tester_profile", "get_hunts", "get_bug_today", "answer_bug_today", "get_hunt", "hunt_report", "hunt_finish", "hunt_state", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs",
           "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}

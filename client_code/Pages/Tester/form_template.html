@@ -1,0 +1,54 @@
+<anvil-form layout="QA_Mastery.Layouts.Shell">
+  <anvil-block slot="content">
+    <div>
+      <div anvil:name="mine_part">
+        <anvil-component type="QA_Mastery.Components.Hero" name="hero"></anvil-component>
+        <div class="ui-wrap">
+          <section class="qx-sec qx-ftcols">
+            <div>
+              <h2 anvil:dom-node="m_head"></h2>
+              <p anvil:dom-node="m_text"></p>
+              <fieldset class="qx-signs"><legend>What should be on it?</legend>
+                <anvil-component type="CheckBox" name="show_bugs" prop:text="Bugs I found in Bug Hunt, with my reports" prop:role='["px-check"]'></anvil-component>
+                <anvil-component type="CheckBox" name="show_tests" prop:text="Automated tests I wrote" prop:role='["px-check"]'></anvil-component>
+                <anvil-component type="CheckBox" name="show_labs" prop:text="Labs I completed" prop:role='["px-check"]'></anvil-component>
+                <anvil-component type="CheckBox" name="show_certs" prop:text="My certificates" prop:role='["px-check"]'></anvil-component>
+              </fieldset>
+              <div class="qx-under">
+                <anvil-component type="Button" name="on_button" prop:role='["btn", "btn-primary"]'></anvil-component>
+                <anvil-component type="Button" name="off_button" prop:text="Turn it off" prop:role='["btn"]'></anvil-component>
+                <anvil-component type="Button" name="delete_button" prop:text="Delete it" prop:role='["btn", "btn-ghost"]'></anvil-component>
+              </div>
+              <div class="qx-verdict qx-ok" anvil:name="link_box"><p>Anyone with this address can see it:</p><p><a anvil:dom-node="link"></a></p><anvil-component type="Button" name="copy_button" prop:text="Copy the address" prop:role='["btn", "btn-sm"]'></anvil-component></div>
+            </div>
+            <div>
+              <h2>Before you turn it on</h2>
+              <ul class="qx-plain">
+                <li>The name on it is the one you typed in <a href="#profile">your profile</a>. Your email address is never on it.</li>
+                <li>Report titles, steps and values are shown as you wrote them. Read the preview below.</li>
+                <li>A certificate&rsquo;s own page shows the name that was printed on it.</li>
+                <li>Your bug reports give away where the bugs of that build are. That is fine for a portfolio, less so in a class.</li>
+                <li>Hunts from a class are never shown. That stays between you and the instructor.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div anvil:name="card_part">
+        <section class="qx-result"><div class="ui-wrap qx-tphead">
+          <p anvil:dom-node="c_note"></p>
+          <h1 anvil:dom-node="c_name"></h1>
+          <p>Practice results from QA Mastery, a free course in software testing. The products and their bugs are invented. This page lists what this app recorded; it is not a job reference.</p>
+        </div></section>
+        <div class="ui-wrap">
+          <section class="qx-sec" anvil:name="bugs_part"><h2>Bugs found</h2><p class="ui-measure muted">Each report was run again on a fresh copy when this page was opened, and still shows the bug.</p><anvil-component type="RepeatingPanel" name="bugs_panel" prop:item_template="QA_Mastery.Items.TesterItem" prop:role='["qx-tplist"]'></anvil-component></section>
+          <section class="qx-sec" anvil:name="tests_part"><h2>Automated tests written</h2><p class="ui-measure muted">In a small practice language. Each one was run again when this page was opened: green on the correct build, red on one with a bug.</p><anvil-component type="RepeatingPanel" name="tests_panel" prop:item_template="QA_Mastery.Items.TesterItem" prop:role='["qx-tplist"]'></anvil-component></section>
+          <section class="qx-sec" anvil:name="certs_part"><h2>Certificates</h2><p class="ui-measure muted">Given by this app after an examination. Each has a page that confirms it.</p><anvil-component type="RepeatingPanel" name="certs_panel" prop:item_template="QA_Mastery.Items.TesterItem" prop:role='["qx-tplist"]'></anvil-component></section>
+          <section class="qx-sec" anvil:name="labs_part"><h2>Labs completed</h2><p class="ui-measure muted">Reported by the browser when the goal was reached. Not checked again.</p><anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="QA_Mastery.Items.TesterItem" prop:role='["qx-tplist"]'></anvil-component></section>
+          <section class="qx-sec" anvil:name="empty_part"><p>Nothing recorded yet for the chosen sections.</p></section>
+        </div>
+      </div>
+      <div class="ui-wrap ui-narrow" anvil:name="missing_part"><div class="ui-empty"><i class="ic ic-bug"></i><h1 class="ce-missing">No profile here</h1><p anvil:dom-node="x_text"></p><a class="ui-btn" href="#landing">What is QA Mastery?</a></div></div>
+    </div>
+  </anvil-block>
+</anvil-form>

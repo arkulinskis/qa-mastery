@@ -12,4 +12,6 @@ APP_NAME = "QA Mastery"
 PRODUCTS = {
     "thanks5": {"name": "Say thanks", "price": 5, "kind": "support",
                 "description": "Helps keep this app free. Unlocks nothing."},
+    "classpack": {"name": "Class pack", "price": 79, "per_ref": True,
+                  "description": "One payment for one class: up to 40 learners, and all four practice apps for that class."},
 }

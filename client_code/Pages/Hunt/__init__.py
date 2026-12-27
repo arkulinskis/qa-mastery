@@ -64,6 +64,7 @@ class Hunt(HuntTemplate):
         if not d:
             return
         self.today, self.tries, n = d, 0, self.dom_nodes
+        self.day_from = window.Date.now()
         px.title("Bug of the day")
         px.set_text(n["d_where"], "%s, %s" % (d["app"]["name"], d["app"]["who"][0].lower() + d["app"]["who"][1:]))
         self.day_steps.items = [{"n": i + 1, "say": t} for i, t in enumerate(d["says"])]
@@ -73,8 +74,8 @@ class Hunt(HuntTemplate):
         self.day_answer.visible = False
         self._show("day_part")
         kept = str(state.store_get("bug-today") or "").split("|")
-        if len(kept) == 2 and kept[0] == d["day"]:
-            self._day_result(anvil.server.call("answer_bug_today", d["day"], "", True), kept[1])
+        if len(kept) >= 2 and kept[0] == d["day"]:
+            self._day_result(anvil.server.call("answer_bug_today", d["day"], "", True), kept[1], int(kept[2]) if len(kept) > 2 and kept[2].isdigit() else 0)
 
     @handle("day_bench", "pointed")
     def day_bench_pointed(self, field, **event_args):
@@ -84,8 +85,9 @@ class Hunt(HuntTemplate):
         self.tries += 1
         if r["right"]:
             how = "first" if self.tries == 1 else "later"
-            state.store_set("bug-today", "%s|%s" % (self.today["day"], how))
-            self._day_result(r, how)
+            secs = max(1, int(round((window.Date.now() - self.day_from) / 1000)))
+            state.store_set("bug-today", "%s|%s|%d" % (self.today["day"], how, secs))
+            self._day_result(r, how, secs)
         else:
             px.set_text(self.dom_nodes["d_say"], "%s is right. Check the numbers against the rules and point again." % r["label"])
 
@@ -95,14 +97,14 @@ class Hunt(HuntTemplate):
             state.store_set("bug-today", self.today["day"] + "|shown")
             self._day_result(r, "shown")
 
-    def _day_result(self, r, how):
+    def _day_result(self, r, how, secs=0):
         if not r.get("ok"):
             return
         n = self.dom_nodes
         self.day_bench.point(False)
         self.day_bench.mark(r["field"])
         self.day_ask.visible, self.day_answer.visible = False, True
-        px.set_text(n["d_head"], {"first": "Found on the first try", "later": "Found it", "shown": "Here it is"}.get(how, "Here it is"))
+        px.set_text(n["d_head"], {"first": "Found on the first try", "later": "Found it", "shown": "Here it is"}.get(how, "Here it is") + (" in %s" % state.plural(secs, "second") if secs and secs < 600 else ""))
         px.set_text(n["d_title"], r["title"])
         px.set_text(n["d_want"], "%s shows \"%s\". It should be \"%s\"." % (r["label"], r["shown"], r["want"]))
         px.set_text(n["d_rule"], "%s: %s" % (r["rule"], r["rule_text"]))

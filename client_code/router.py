@@ -34,6 +34,12 @@ PAGES = {
     "studio": (None, "Bug Report Clinic"),
     "loop": ("user", "Interview Day"),
     "hunt": (None, "Bug Hunt"),
+    "tests": (None, "Your first ten automated tests"),
+    "flaky": (None, "Flaky test doctor"),
+    "release": (None, "Two hours before release"),
+    "translate": (None, "Career translator"),
+    "class": ("user", "Classroom"),
+    "tester": (None, "Tester profile"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
@@ -105,6 +111,24 @@ def _form(name):
     if name == "hunt":
         from .Pages.Hunt import Hunt
         return Hunt
+    if name == "tests":
+        from .Pages.FirstTests import FirstTests
+        return FirstTests
+    if name == "flaky":
+        from .Pages.FlakyDoctor import FlakyDoctor
+        return FlakyDoctor
+    if name == "release":
+        from .Pages.Release import Release
+        return Release
+    if name == "translate":
+        from .Pages.Translate import Translate
+        return Translate
+    if name == "class":
+        from .Pages.Classroom import Classroom
+        return Classroom
+    if name == "tester":
+        from .Pages.Tester import Tester
+        return Tester
     if name == "loop":
         from .Pages.Loop import Loop
         return Loop

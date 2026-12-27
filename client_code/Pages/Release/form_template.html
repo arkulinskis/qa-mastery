@@ -1,0 +1,29 @@
+<anvil-form layout="QA_Mastery.Layouts.Shell">
+  <anvil-block slot="content">
+    <div>
+      <anvil-component type="QA_Mastery.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap">
+        <section class="qx-sec" anvil:name="plan_part">
+          <div class="ui-seg qx-relpick" role="group" aria-label="Choose a release" anvil:dom-node="pick"></div>
+          <h2 anvil:dom-node="r_title"></h2>
+          <p class="ui-measure" anvil:dom-node="r_story"></p>
+          <div class="qx-relleft" role="status"><b anvil:dom-node="left"></b><div class="qx-meter qx-relmeter"><i anvil:dom-node="meter"></i></div></div>
+          <anvil-component type="RepeatingPanel" name="risks_panel" prop:item_template="QA_Mastery.Items.ReleaseRisk" prop:role='["qx-risks"]'></anvil-component>
+          <div class="qx-under">
+            <anvil-component type="Button" name="compare_button" prop:text="Compare" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <anvil-component type="Button" name="reset_button" prop:text="Start over" prop:role='["btn"]'></anvil-component>
+          </div>
+          <p class="small muted">Your split stays in this browser. The products and numbers are invented.</p>
+        </section>
+        <section class="qx-sec" anvil:name="answer_part">
+          <h2 anvil:dom-node="a_head" tabindex="-1">Your split and this course&rsquo;s worked answer</h2>
+          <p class="ui-measure">There is no score here. The worked answer was written for this course; another experienced tester would move minutes around, and could tell you why. That reason is the part to compare.</p>
+          <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="QA_Mastery.Items.ReleaseRow"></anvil-component>
+          <h3 class="qx-dayh">What the reasoning leans on</h3>
+          <ul class="qx-plain" anvil:dom-node="sources"></ul>
+          <p>Read on: <a href="#module/core-risk">Risk-based testing: what to test first</a></p>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>
