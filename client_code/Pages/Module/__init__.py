@@ -6,8 +6,11 @@ from ._anvil_designer import ModuleTemplate
 from ... import px, router, state
 
 
-# modules whose skill can be practised on a running app
-HUNT_FOR = {"core-toolkit": ("kettle", "Corner Kettle"), "core-risk": ("kettle", "Corner Kettle"), "core-explore": ("rooms", "Roomlight"), "core-bugs": ("kettle", "Corner Kettle")}
+# modules whose skill can be practised at once: (address, name, one line)
+TRY = {"core-toolkit": ("#hunt/kettle/1", "Bug Hunt", "Try it on Corner Kettle, with six planted bugs"), "core-explore": ("#hunt/rooms/1", "Bug Hunt", "Try it on Roomlight, with six planted bugs"),
+       "core-bugs": ("#hunt/kettle/1", "Bug Hunt", "Try it on Corner Kettle, with six planted bugs"), "core-risk": ("#release", "Two hours before release", "Split 120 minutes over the risks, then compare"),
+       "aut-shape": ("#tests", "Your first ten automated tests", "Build a small suite and see what it catches"), "aut-ui": ("#tests", "Your first ten automated tests", "From a test for a person to code that runs"),
+       "aut-flaky": ("#flaky", "Flaky test doctor", "Paste a test, get the likely causes in order")}
 
 
 class Module(ModuleTemplate):
@@ -57,11 +60,12 @@ class Module(ModuleTemplate):
         self.dom_nodes["library_link"].setAttribute("href", "#library/" + t["id"])
         lab = m.get("lab")
         self.lab_card.visible = bool(lab)
-        self.hunt_card.visible = m["id"] in HUNT_FOR
-        if m["id"] in HUNT_FOR:
-            app, name = HUNT_FOR[m["id"]]
-            self.dom_nodes["hunt_link"].setAttribute("href", "#hunt/%s/1" % app)
-            px.set_text(self.dom_nodes["hunt_text"], "Try it on %s, with six planted bugs" % name)
+        self.hunt_card.visible = m["id"] in TRY
+        if m["id"] in TRY:
+            href, name, text = TRY[m["id"]]
+            self.dom_nodes["hunt_link"].setAttribute("href", href)
+            px.set_text(self.dom_nodes["hunt_name"], name)
+            px.set_text(self.dom_nodes["hunt_text"], text)
         if lab:
             self.dom_nodes["lab_link"].setAttribute("href", "#labs/" + lab)
             px.set_text(self.dom_nodes["lab_text"], {"pyramid": "Suite shape lab", "flaky": "Flaky suite simulator", "mutant": "Mutant hunt",

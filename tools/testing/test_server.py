@@ -564,6 +564,16 @@ for i in range(9):
     (bad if i == 8 else ok)(call("join_class", cl["code"], True), "seat %d" % i)
 as_user(ana)
 ok(call("close_class", cid)); assert not T.classes.search() and not T.class_members.search()
+# the class pack: 40 places and all four apps for that one class; hidden, and 8 places, without the Stripe key
+paid, free = ok(call("create_class", "Paid class"))["id"], ok(call("create_class", "Free class"))["id"]
+bad(call("create_class", "x")); bad(call("create_class", "Wrong app", "nope"))
+anvil.secrets.SECRETS["stripe_secret_key"] = "sk_test_x"
+c1 = ok(call("get_class", paid)); assert c1["sold"] and c1["seats"] == 8
+as_user(admin); ok(call("admin_items_grant", "ana@example.com", "classpack", paid)); as_user(ana)
+c1, c2 = ok(call("get_class", paid)), ok(call("get_class", free))
+assert c1["seats"] == 40 and len(c1["apps"]) == 4 and c2["seats"] == 8
+assert ok(call("close_class", paid))["kept"] and not ok(call("close_class", free))["kept"] and len(T.classes.search()) == 1
+anvil.secrets.SECRETS.pop("stripe_secret_key")
 
 PUBLIC = {"get_first_tests", "check_first_test", "show_first_test", "first_suite", "get_releases", "compare_release", "compare_studio_doc", "get_tester_profile", "get_hunts", "get_bug_today", "answer_bug_today", "get_hunt", "hunt_report", "hunt_finish", "hunt_state", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",

@@ -32,7 +32,20 @@
     await sleep(2500);
     window.UI_READY = false; location.hash = '#home';
     await until(() => window.UI_READY && $('.hm-top h1'), 'home again');
-    window.SEED = { home: '#home' };
+    // a class of one's own and a public tester profile
+    const button = (rx) => $$('button').find((b) => rx.test(b.textContent) && b.getBoundingClientRect().width);
+    window.UI_READY = false; location.hash = '#class';
+    await until(() => window.UI_READY && button(/Open a class/), 'classes');
+    await sleep(600);
+    type($$('.ui-field').find((f) => /Name of a new class/.test(f.textContent)).querySelector('input'), 'Evening group for people who change careers');
+    button(/Open a class/).click();
+    await until(() => $('.qx-code-big') && $('.qx-code-big').textContent, 'class');
+    const cls = location.hash;
+    window.UI_READY = false; location.hash = '#tester';
+    await until(() => window.UI_READY && button(/Turn it on/), 'tester');
+    button(/Turn it on/).click();
+    const link = await until(() => $$('a').find((a) => a.hash.indexOf('#tester/') === 0 && a.getBoundingClientRect().width), 'tester on');
+    window.SEED = { home: '#home', cls: cls, tester: link.hash };
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

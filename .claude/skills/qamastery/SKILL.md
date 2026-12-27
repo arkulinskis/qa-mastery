@@ -177,6 +177,18 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   entry with proof steps, green team tests with the bug in, and `python tools/testing/test_hunt.py` (every bug of hundreds of builds must be
   provable). Never renumber codes or change `planted`: saved hunts are worked out again from build numbers. Fern's lines are
   scripted; say so. tools/ui/hunt.js plays one hunt through.
+- **First ten tests** (#tests): client_code/testscript.py (grammar, runner, `judge`, `playwright`) is shared by browser and server like bench.py;
+  LESSONS with one model answer each are in server_code/FirstTests.py. No lesson bug may be in build 1 of a hunt. A bench.py label is part of
+  the language: renaming a button or a value breaks saved tests.
+- **Classroom** (#class): server_code/Classroom.py. A round is a build number from Hunt.CLASS_BASE (100000) up; only the class, or somebody who
+  already has a hunt on it, may open it (`may_play`). `line()` and `findings()` are all an instructor sees, and the learner's own page is
+  made by the same two: anything new that is shared goes there and into SEES in Pages/Classroom. Never delete a hunt in a reset.
+- **Tester profile** (#tester): server_code/Tester.py `card()` makes both the preview and the public page. Off, deleted and unknown give the
+  same answer. Class builds are left out.
+- **On the device only**: client_code/flakydoctor.py (#flaky; server_code/FlakyPage.py prints the same rules at /flaky-test-doctor and adds the
+  address to the sitemap) and client_code/careerwords.py (#translate). Never send what people paste there. No f-strings, no re.
+- **Release planner** (#release): server_code/Release.py; the worked minutes of a scenario must add up to 120 (tested).
+- **Saving at the same moment**: `C.lock(me)` first in an `@tables.in_transaction` function; Hunt.py merges two copies of a hunt (`merge`).
 - **The sieve** (Components/Sieve, theme/assets/qx-nd.js): 3D nets for the landing budget, the Suite shape lab, Home and the debrief. It
   only draws numbers it is given; every use has the same numbers in text beside it.
 - **Model answers stay on the server** until something is written: `reveal_challenge` / `reveal_exam`; public data carries only the

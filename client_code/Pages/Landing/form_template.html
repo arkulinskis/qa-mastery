@@ -67,6 +67,7 @@
 .lpc-root .lp-practice .lp-h { color: #FFFFFF; }
 .lpc-root .lp-practice .lp-sub { color: #CBD5E1; }
 .lpc-root .lp-pr-grid { gap: 16px; }
+@media (min-width: 761px) { .lpc-root .lp-pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lpc-root .lp-pr { gap: 16px; padding: 32px 24px; border: 0; border-radius: 4px; box-shadow: none; background: #1D4ED8; color: #FFFFFF !important; }
 .lpc-root .lp-pr:nth-child(2) { background: #06B6D4; color: #0F172A !important; }
 .lpc-root .lp-pr:nth-child(3) { background: var(--c-surface); color: var(--c-ink) !important; }
@@ -244,8 +245,14 @@
       <section class="lp-section lp-practice" id="practice">
         <div class="ui-wrap">
           <h2 class="lp-h">Practise the job, not just the theory</h2>
-          <p class="lp-sub">Three ways to test yourself the way hiring panels, developers and incident reviews will.</p>
+          <p class="lp-sub">Four ways to test yourself the way hiring panels, developers and incident reviews will.</p>
           <div class="lp-pr-grid">
+            <a class="lp-pr" href="#tests">
+              <i class="ic ic-check"></i>
+              <b>Your first ten automated tests</b>
+              <span>Write a test for a person, then turn it into code, ten times. Each one really runs: green on a working app, red on the same app with a bug in it.</span>
+              <span class="go">Write the first one <i class="ic ic-arrow"></i></span>
+            </a>
             <a class="lp-pr" href="#check">
               <i class="ic ic-target"></i>
               <b>Bug Sense Check</b>

@@ -33,6 +33,20 @@ components, RepeatingPanels).
   the shortest route, and the reports as failing tests; Markdown export. Visitors play too (kept in the browser, joins the account
   after sign-up). The build of the week is the same for everyone, and so is the bug of the day (`#hunt/today`): one screen, one wrong
   value to point at, with the rule and the cause behind it. No AI: the same steps always give the same verdict.
+- **Your first ten automated tests** (`#tests`, `#tests/<n>`): write a test for a person, turn it into code, ten times. The code is a small
+  practice language with a fixed grammar (client_code/testscript.py): lines are looked up on the screen of a practice app, nothing typed is
+  run as code. A test counts when it is green on the correct build and a check goes red on the build with the bug (server_code/FirstTests.py).
+  The ten make a suite that runs against every known bug. The same test is shown in Playwright's syntax, labelled as shown and not run.
+- **Flaky test doctor** (`#flaky`, and `/flaky-test-doctor` as a plain page for search engines): likely causes in order by stated rules, on
+  the device; nothing is sent or stored.
+- **Two hours before release** (`#release`): split 120 minutes over the risks of three invented releases, then compare with this course's
+  worked answer and its reasons. No score.
+- **Career translator** (`#translate`): own experience with the job ads' term in front, by word rules on the device; what nobody said is
+  listed as still to learn.
+- **Public tester profile** (`#tester` own settings, `#tester/<code>` public): off by default; bugs, tests, labs and certificates the server
+  recorded, each with its evidence. Typed name only.
+- **Classroom** (`#class`, members): an instructor opens a class, learners join with a code after reading what will be shared, every round
+  is a build of its own. Eight places are free; the class pack ($79 once per class, hidden without the Stripe key) gives 40 and all four apps.
 - **Programs** (`#tracks`, `#tracks/<id>`): 10 programs x 4 modules + a capstone each (40 modules, 400 drills:
   6 recall cards + 4 "green or red?" calls per module, 50 challenges):
   1. *Quality Foundations* (core): the whole testing toolkit in one sitting; risk-based testing; exploratory testing
@@ -79,7 +93,7 @@ components, RepeatingPanels).
   close the gaps; results get a public code.
 - **Bug Report Clinic** (`#studio`): rule-based margin notes (client_code/redpen.py, no AI) on a bug report (title,
   steps, expected, actual, environment, impact, evidence) or a risk-based test plan (Test deep / Test light / Accept and
-  watch). Three practice briefs (a stacked discount, an AI assistant inventing a refund policy, instant payouts); "My
+  watch). Once the learner has really written theirs, it stands beside a strong report, part by part, with the reason. Three practice briefs (a stacked discount, an AI assistant inventing a refund policy, instant payouts); "My
   own" mode never leaves the browser.
 - **Verify** (`#verify`, `#certificate/<code>`): anyone can check a credential code.
 
@@ -101,7 +115,7 @@ the Anvil secret `stripe_secret_key` is set (server_code/Lifetime.py, lifetime_c
 ## Tables
 
 users (+ xp, streak, last_study, job_title, honour_roll, plan), card_state, module_progress, attempts, exams,
-credentials, bookmarks, lab_runs, checks, studio_docs, loops, feedback, app_settings, error_log, plus the template's
+credentials, bookmarks, lab_runs, hunts, first_tests, tester_profiles, classes, class_members, checks, studio_docs, loops, feedback, app_settings, error_log, plus the template's
 payment tables (lifetime_purchases, subscriptions, item_purchases).
 
 ## Content

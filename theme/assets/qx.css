@@ -239,3 +239,6 @@
 .qx-code-big { font: 800 2.2rem/1.1 var(--font-mono); letter-spacing: .06em; margin: 0 0 8px; } .qx-roundpick { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
 .qx-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-bottom: 36px; } .ui a.qx-tool, a.qx-tool { display: block; padding: 16px 0; border-top: 1px solid var(--c-line); color: var(--c-ink); text-decoration: none; } .qx-tool b { font-size: 1.15rem; } .qx-tool span { display: block; color: var(--c-muted); } .qx-tool:hover b { color: var(--c-brand-text); text-decoration: underline; }
 @media (max-width: 760px) { .qx-rel, .qx-cmp, .qx-ask2, .qx-tools, .anvil-role-qx-tplist > div { grid-template-columns: minmax(0, 1fr); } .qx-person { grid-template-columns: minmax(0, 1fr) auto; } .qx-person .ui-row { grid-column: 1 / -1; } .qx-cause { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; } }
+.ui .qx-sec > h2 { margin-bottom: 10px; } .ui h3.qx-dayh { font-size: 1.2rem; margin: 28px 0 6px; }
+.qx-signs input[type=checkbox], .qx-join input[type=checkbox] { margin-right: 10px; }
+.qx-under + p { margin-top: 12px; } .qx-under + .qx-verdict { margin-top: 16px; }

@@ -10,7 +10,8 @@
 APP_NAME = "QA Mastery"
 PRICE = 39
 FREE = ["All ten programs, drills, challenges, examinations and certificates", "Every lab, the Bug Report Clinic, Interview Day, cases and the Library",
-        "Bug Hunt: two builds of Corner Kettle and Roomlight, and the build of the week"]
+        "Bug Hunt: two builds of Corner Kettle and Roomlight, and the build of the week",
+        "The first ten automated tests, the flaky test doctor, the release planner, the career translator and small classes"]
 PAID = ["Bug Hunt: Copper, an app that sends money, and Fern, a support assistant in three languages",
         "Every further build of all four apps: the same app with six other bugs"]
 CAPS = {}
