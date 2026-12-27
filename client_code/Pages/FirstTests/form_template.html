@@ -50,7 +50,7 @@
             <p anvil:dom-node="w_learn"></p>
 
             <div class="qx-report" anvil:name="manual_part">
-              <h2>1. Write it for a person</h2>
+              <h2>First, write it for a person</h2>
               <label class="ui-field"><span>What does this test protect?</span><anvil-component type="TextBox" name="title_box"></anvil-component></label>
               <label class="ui-field"><span>Steps <em>(one on each line)</em></span><anvil-component type="TextArea" name="steps_box" prop:height="110"></anvil-component></label>
               <label class="ui-field"><span>What should you see at the end? <em>(from the rule, not from the screen)</em></span><anvil-component type="TextBox" name="expected_box"></anvil-component></label>
@@ -58,7 +58,7 @@
             </div>
 
             <div anvil:name="code_part">
-              <div class="qx-sech qx-tight"><h2>2. Turn it into code</h2><button type="button" class="ui-btn sm ghost" anvil:on-dom:click="self.edit_manual">Edit the test for a person</button></div>
+              <div class="qx-sech qx-tight"><h2>Then turn it into code</h2><button type="button" class="ui-btn sm ghost" anvil:on-dom:click="self.edit_manual">Edit the test for a person</button></div>
               <label class="sr-only" for="qx-code">Your test, one step on each line</label>
               <anvil-component type="TextArea" name="code_box" prop:height="270" prop:role='["qx-code"]'></anvil-component>
               <p class="qx-codesay" role="status" anvil:dom-node="c_say"></p>

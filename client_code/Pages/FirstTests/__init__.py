@@ -159,6 +159,7 @@ class FirstTests(FirstTestsTemplate):
 
     def _stage(self, coding):
         self.manual_part.visible, self.code_part.visible = not coding, coding
+        self.dom_nodes["side"].classList.toggle("qx-first", not coding)  # on a phone the form comes before the shop while writing for a person
         self.turn_button.text = "Go to the code" if (self.code_box.text or "").strip() else "Turn it into code"
 
     def _manual(self):
