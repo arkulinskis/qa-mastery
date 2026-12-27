@@ -160,6 +160,7 @@ class FirstTests(FirstTestsTemplate):
 
     def _stage(self, coding):
         self.manual_part.visible, self.code_part.visible = not coding, coding
+        self.newest.visible = False   # _refresh shows it again when there is a line
         self.dom_nodes["side"].classList.toggle("qx-first", not coding)  # on a phone the form comes before the shop while writing for a person
         self.turn_button.text = "Go to the code" if (self.code_box.text or "").strip() else "Turn it into code"
 
@@ -199,6 +200,9 @@ class FirstTests(FirstTestsTemplate):
         self.bench.draw(bench.view(app, self.s))
         n, many = self.dom_nodes, len([x for x in T.steps(test) if x["kind"] != "expect"])
         px.set_text(n["w_state"], state.plural(many, "step") + " so far" if many else "A fresh start")
+        written = [t.strip() for t in (self.code_box.text or "").split("\n") if t.strip() and not t.strip().startswith("#") and not t.strip().lower().startswith("test ")]
+        self.newest.visible = bool(written) and self.code_part.visible   # css shows it on narrow screens only, where the code is out of view
+        px.set_text(n["w_last"], written[-1] if written else "")
         at, why = T.why(r)
         bad = bool(test["errors"]) or bool(at)
         if test["errors"]:
@@ -262,10 +266,13 @@ class FirstTests(FirstTestsTemplate):
     def check_button_click(self, **event_args):
         self.bench.flush()
         if self.manual_part.visible:
-            state.toast("Write the test for a person first, on the right.")
+            state.toast("Write the test for a person first.")
             return
         self.point_line.visible = True
         self.bench.point(True)
+
+    def see_code(self, event):
+        self.code_box.scroll_into_view(smooth=True)
 
     def point_cancel(self, event):
         self.point_line.visible = False

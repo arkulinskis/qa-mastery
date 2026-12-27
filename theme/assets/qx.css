@@ -209,7 +209,10 @@
 .qx-hints { margin: 12px 0 0; padding-left: 22px; } .qx-hints li { padding: 3px 0; }
 .qx-tight { margin-bottom: 8px; align-items: center; } .qx-side .qx-verdict { margin-top: 16px; } .qx-side .qx-verdict p { margin: 6px 0 0; }
 .qx-side .qx-under { position: static; padding: 0; background: transparent; flex-wrap: wrap; }
-@media (max-width: 980px) { .qx-side.qx-first { order: -1; } }
+.qx-newest { display: none; }
+@media (max-width: 980px) { .qx-side.qx-first { order: -1; }
+  .qx-cols .qx-under.qx-under-ft { flex-wrap: wrap; }
+  .qx-newest { display: flex; align-items: center; gap: 12px; flex: 1 0 100%; min-width: 0; } .qx-newest code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; } }
 @media (max-width: 860px) { .qx-ftcols { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---- round 2: the doctor, the release, the translator, the profile, the classroom */

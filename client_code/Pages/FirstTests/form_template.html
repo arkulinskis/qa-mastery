@@ -38,7 +38,8 @@
           <div>
             <div class="qx-pointline" anvil:name="point_line" role="status"><span>Click the value your test should check.</span> <button type="button" class="ui-btn sm" anvil:on-dom:click="self.point_cancel">Never mind</button></div>
             <anvil-component type="QA_Mastery.Components.Bench" name="bench"></anvil-component>
-            <div class="qx-under">
+            <div class="qx-under qx-under-ft">
+              <div class="qx-newest" anvil:name="newest"><code anvil:dom-node="w_last"></code><button type="button" class="ui-btn sm" anvil:on-dom:click="self.see_code">See the code</button></div>
               <anvil-component type="Button" name="check_button" prop:text="Check a value" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
               <anvil-component type="Button" name="undo_button" prop:text="Remove last line" prop:role='["btn"]'></anvil-component>
               <span class="small muted" anvil:dom-node="w_state"></span>
