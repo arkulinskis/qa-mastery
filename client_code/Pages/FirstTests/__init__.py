@@ -3,6 +3,7 @@ import json
 import anvil.media
 import anvil.server
 from anvil import *
+from anvil.js import window
 
 from ._anvil_designer import FirstTestsTemplate
 from ... import bench, px, router, state
@@ -184,7 +185,10 @@ class FirstTests(FirstTestsTemplate):
         self._keep(manual=m, code=self.code_box.text)
         self._stage(True)
         self._refresh()
-        state.focus(self.code_box)
+        if window.innerWidth <= 980:   # one column: the shop is above the code, so go there first
+            window.scrollTo(0, 0)
+        else:
+            state.focus(self.code_box)
 
     def _refresh(self):
         """Run the lines so far on the correct build and show where they lead."""
